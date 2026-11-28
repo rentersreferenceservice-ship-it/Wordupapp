@@ -48,10 +48,15 @@ export default async function InvoicePage({ params }: { params: Promise<{ invoic
     student?.default_mileage ? { miles: parseFloat(student.default_mileage), label: student.default_mileage_label ?? 'Regular trip' } : null,
     student?.alt_mileage ? { miles: parseFloat(student.alt_mileage), label: student.alt_mileage_label ?? 'Second trip' } : null,
   ].filter((o): o is { miles: number; label: string } => o !== null)
-  type MileageRow = { miles: string; is_trip_home?: boolean }
+  type MileageRow = { miles: string; is_trip_home?: boolean; tolls?: string | number | null }
   const currentMiles = ((mileageRows ?? []) as MileageRow[]).filter(r => !r.is_trip_home).reduce((sum, r) => sum + parseFloat(r.miles), 0)
   const homeAdded = ((mileageRows ?? []) as MileageRow[]).some(r => r.is_trip_home)
   const homeMiles = student?.home_mileage ? parseFloat(student.home_mileage) : null
+  const rows = (mileageRows ?? []) as MileageRow[]
+  // null = the tolls column doesn't exist yet (database step not run)
+  const tollsReady = rows.length === 0 ? student != null && 'default_tolls' in student : 'tolls' in rows[0]
+  const tripTolls = parseFloat(String(rows.find(r => !r.is_trip_home)?.tolls ?? 0)) || 0
+  const homeTolls = parseFloat(String(rows.find(r => r.is_trip_home)?.tolls ?? 0)) || 0
 
   const outstandingBalance = (unpaid ?? []).reduce((sum: number, inv: { amount: string; amount_paid: string }) => {
     return sum + Math.max(0, parseFloat(inv.amount) - parseFloat(inv.amount_paid ?? '0'))
@@ -78,7 +83,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ invoic
   return (
     <div className="min-h-screen bg-white px-4 py-8">
       {(mileageOptions.length > 0 || homeMiles) && (
-        <InvoiceMileagePicker invoiceId={invoiceId} options={mileageOptions} currentMiles={currentMiles} homeMiles={homeMiles} homeAdded={homeAdded} />
+        <InvoiceMileagePicker invoiceId={invoiceId} options={mileageOptions} currentMiles={currentMiles} homeMiles={homeMiles} homeAdded={homeAdded}
+          tollsReady={tollsReady} tripTolls={tripTolls} homeTolls={homeTolls} />
       )}
 
       {/* Nav — hidden on print */}

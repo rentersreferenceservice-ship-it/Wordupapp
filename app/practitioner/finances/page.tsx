@@ -37,7 +37,7 @@ export default async function FinancesPage({ searchParams }: { searchParams: Pro
       .order('date', { ascending: false }),
     supabase
       .from('mileage_log')
-      .select('miles, trip_date, invoice_id')
+      .select('*')
       .eq('practitioner_id', userId)
       .gte('trip_date', startDate)
       .lte('trip_date', endDate)
@@ -64,9 +64,11 @@ export default async function FinancesPage({ searchParams }: { searchParams: Pro
     if (inv.id && inv.invoice_number) invoiceNumberMap[inv.id] = String(inv.invoice_number)
   }
 
-  type MileageRow = { miles: unknown; trip_date: string; invoice_id: string | null }
+  type MileageRow = { miles: unknown; trip_date: string; invoice_id: string | null; tolls?: unknown; is_trip_home?: boolean }
   const mileageEntries = (mileageRaw ?? []).map((m: MileageRow) => ({
     miles: parseFloat(String(m.miles)),
+    tolls: parseFloat(String(m.tolls ?? 0)) || 0,
+    home: m.is_trip_home === true,
     trip_date: m.trip_date,
     invoice_number: m.invoice_id ? (invoiceNumberMap[m.invoice_id] ?? null) : null,
   }))

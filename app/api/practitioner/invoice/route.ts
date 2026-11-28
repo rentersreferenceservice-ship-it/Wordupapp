@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
   }
 
   const [{ data: student }, { data: settings }] = await Promise.all([
-    supabase.from('students').select('name, guardian_email, funder_name, funder_email, session_rate, default_mileage').eq('id', studentId).eq('practitioner_id', userId).single(),
+    supabase.from('students').select('*').eq('id', studentId).eq('practitioner_id', userId).single(),
     supabase.from('practitioner_settings').select('*').eq('practitioner_id', userId).single(),
   ])
   if (!student) return Response.json({ error: 'Student not found' }, { status: 404 })
@@ -139,6 +139,8 @@ export async function POST(req: NextRequest) {
         student_id: studentId,
         invoice_id: invoice.id,
         miles: parseFloat(String(student.default_mileage)),
+        // Tolls only once that column exists (sql/2026-11-28_tolls.sql).
+        ...(student.default_tolls != null ? { tolls: parseFloat(String(student.default_tolls)) } : {}),
         trip_date: session.session_date ?? invoiceDate,
       })
     }

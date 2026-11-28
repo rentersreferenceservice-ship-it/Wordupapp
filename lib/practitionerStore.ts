@@ -28,6 +28,8 @@ export interface Student {
   altMileage: number | null
   altMileageLabel: string
   homeMileage: number | null
+  defaultTolls: number | null
+  homeTolls: number | null
   createdAt: string
 }
 
@@ -126,6 +128,8 @@ export async function getStudents(practitionerId: string): Promise<Student[]> {
     altMileage: d.alt_mileage ?? null,
     altMileageLabel: d.alt_mileage_label ?? '',
     homeMileage: d.home_mileage ?? null,
+    defaultTolls: d.default_tolls ?? null,
+    homeTolls: d.home_tolls ?? null,
     createdAt: d.created_at,
   }))
 }
@@ -148,6 +152,8 @@ export async function getStudent(id: string): Promise<Student | null> {
     altMileage: data.alt_mileage ?? null,
     altMileageLabel: data.alt_mileage_label ?? '',
     homeMileage: data.home_mileage ?? null,
+    defaultTolls: data.default_tolls ?? null,
+    homeTolls: data.home_tolls ?? null,
     createdAt: data.created_at,
   }
 }
@@ -175,6 +181,8 @@ export async function createStudent(practitionerId: string, name: string, ageGro
     altMileage: data.alt_mileage ?? null,
     altMileageLabel: data.alt_mileage_label ?? '',
     homeMileage: data.home_mileage ?? null,
+    defaultTolls: data.default_tolls ?? null,
+    homeTolls: data.home_tolls ?? null,
     createdAt: data.created_at,
   }
 }
@@ -196,13 +204,15 @@ export async function updateStudent(id: string, name: string, ageGroup: string, 
 // before sql/2026-11-21_alt_mileage.sql has been run.
 export async function updateStudentMileageOptions(
   id: string,
-  opts: { defaultMileageLabel: string; altMileage: number | null; altMileageLabel: string; homeMileage: number | null }
+  opts: { defaultMileageLabel: string; altMileage: number | null; altMileageLabel: string; homeMileage: number | null; defaultTolls?: number | null; homeTolls?: number | null }
 ): Promise<string | null> {
   const { error } = await getSupabase().from('students').update({
     default_mileage_label: opts.defaultMileageLabel || null,
     alt_mileage: opts.altMileage,
     alt_mileage_label: opts.altMileageLabel || null,
     home_mileage: opts.homeMileage,
+    ...(opts.defaultTolls !== undefined ? { default_tolls: opts.defaultTolls } : {}),
+    ...(opts.homeTolls !== undefined ? { home_tolls: opts.homeTolls } : {}),
   }).eq('id', id)
   return error ? error.message : null
 }

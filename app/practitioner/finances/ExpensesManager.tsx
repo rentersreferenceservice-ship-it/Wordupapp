@@ -29,6 +29,8 @@ type Expense = {
 
 type MileageEntry = {
   miles: number
+  tolls: number
+  home: boolean
   trip_date: string
   invoice_number: string | null
 }
@@ -67,7 +69,9 @@ export default function ExpensesManager({
   const totalMiles = mileageEntries.reduce((s, e) => s + e.miles, 0)
   const mileageDeduction = mileageEntries.reduce((s, e) => s + e.miles * irsRateFor(e.trip_date), 0)
   const netIncome = yearlyIncome - totalExpenses
-  const taxableIncome = netIncome - mileageDeduction
+  // Tolls for business driving are deductible on top of the mileage rate.
+  const totalTolls = mileageEntries.reduce((s, e) => s + (e.tolls || 0), 0)
+  const taxableIncome = netIncome - mileageDeduction - totalTolls
 
   async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
@@ -150,11 +154,15 @@ export default function ExpensesManager({
           <span className="text-gray-500">Mileage deduction ({totalMiles.toFixed(1)} mi at IRS rates — 76¢/mi from July 1, 2026)</span>
           <span className="font-medium text-blue-600">−${mileageDeduction.toFixed(2)}</span>
         </div>
+        <div className="flex justify-between text-sm">
+          <span className="text-gray-500">Tolls</span>
+          <span className="font-medium text-blue-600">−${totalTolls.toFixed(2)}</span>
+        </div>
         <div className={`flex justify-between font-bold text-sm ${taxableIncome >= 0 ? 'text-gray-700' : 'text-orange-700'}`}>
           <span>Est. taxable income</span>
           <span>${taxableIncome.toFixed(2)}</span>
         </div>
-        <p className="text-xs text-gray-400">Net = collected − expenses. Mileage reduces taxable income at tax time. Outstanding invoices not included until paid.</p>
+        <p className="text-xs text-gray-400">Net = collected − expenses. Mileage and tolls reduce taxable income at tax time. Outstanding invoices not included until paid.</p>
       </div>
 
       {/* Expense breakdown by category */}
@@ -179,7 +187,7 @@ export default function ExpensesManager({
           className="flex items-center justify-between w-full text-left"
         >
           <p className="text-sm font-semibold text-gray-700">
-            Mileage Log — {totalMiles.toFixed(1)} miles · ${mileageDeduction.toFixed(2)} deduction
+            Mileage Log — {totalMiles.toFixed(1)} miles · ${mileageDeduction.toFixed(2)} deduction · ${totalTolls.toFixed(2)} tolls
           </p>
           <span className="text-xs text-gray-400">{showMileage ? '▲ hide' : '▼ show'}</span>
         </button>
@@ -194,14 +202,16 @@ export default function ExpensesManager({
                     <th className="pb-1">Date</th>
                     <th className="pb-1">Invoice</th>
                     <th className="pb-1 text-right">Miles</th>
+                    <th className="pb-1 text-right">Tolls</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-50">
                   {mileageEntries.map((m, i) => (
                     <tr key={i}>
                       <td className="py-1.5 text-gray-500 text-xs">{new Date(m.trip_date + 'T00:00:00').toLocaleDateString()}</td>
-                      <td className="py-1.5 text-gray-700">{m.invoice_number ? `#${m.invoice_number}` : '—'}</td>
+                      <td className="py-1.5 text-gray-700">{m.invoice_number ? `#${m.invoice_number}` : '—'}{m.home ? ' (drive home)' : ''}</td>
                       <td className="py-1.5 text-right font-medium">{m.miles}</td>
+                      <td className="py-1.5 text-right text-gray-600">{m.tolls ? `$${m.tolls.toFixed(2)}` : '—'}</td>
                     </tr>
                   ))}
                 </tbody>

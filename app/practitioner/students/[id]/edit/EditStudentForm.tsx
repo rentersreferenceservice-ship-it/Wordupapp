@@ -20,6 +20,8 @@ interface StudentData {
   altMileage?: number | null
   altMileageLabel?: string
   homeMileage?: number | null
+  defaultTolls?: number | null
+  homeTolls?: number | null
 }
 
 export default function EditStudentForm({ student }: { student: StudentData }) {
@@ -36,6 +38,8 @@ export default function EditStudentForm({ student }: { student: StudentData }) {
   const [altMileage, setAltMileage] = useState(student.altMileage != null ? String(student.altMileage) : '')
   const [altMileageLabel, setAltMileageLabel] = useState(student.altMileageLabel ?? '')
   const [homeMileage, setHomeMileage] = useState(student.homeMileage != null ? String(student.homeMileage) : '')
+  const [defaultTolls, setDefaultTolls] = useState(student.defaultTolls != null ? String(student.defaultTolls) : '')
+  const [homeTolls, setHomeTolls] = useState(student.homeTolls != null ? String(student.homeTolls) : '')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
@@ -54,6 +58,8 @@ export default function EditStudentForm({ student }: { student: StudentData }) {
         altMileage: altMileage ? parseFloat(altMileage) : null,
         altMileageLabel,
         homeMileage: homeMileage ? parseFloat(homeMileage) : null,
+        defaultTolls: defaultTolls ? parseFloat(defaultTolls) : null,
+        homeTolls: homeTolls ? parseFloat(homeTolls) : null,
       }),
     })
     const data = await res.json()
@@ -152,6 +158,14 @@ export default function EditStudentForm({ student }: { student: StudentData }) {
               <input type="text" value={altMileageLabel} onChange={e => setAltMileageLabel(e.target.value)} placeholder="Second trip (optional) — e.g. from Joey's" aria-label="Second trip description" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
               <input type="number" min="0" step="0.1" value={homeMileage} onChange={e => setHomeMileage(e.target.value)} placeholder="Miles" aria-label="Miles home" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
               <p className="text-xs text-gray-500 self-center">Drive home / to your office from here — added on the invoice page with &quot;Add drive home&quot; when this is your last stop</p>
+            </div>
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <label className="text-xs text-gray-600">Tolls on the way there ($)
+                <input type="number" min="0" step="0.01" value={defaultTolls} onChange={e => setDefaultTolls(e.target.value)} placeholder="0.00" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </label>
+              <label className="text-xs text-gray-600">Tolls on the drive home ($)
+                <input type="number" min="0" step="0.01" value={homeTolls} onChange={e => setHomeTolls(e.target.value)} placeholder="0.00" className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </label>
             </div>
           </div>
 

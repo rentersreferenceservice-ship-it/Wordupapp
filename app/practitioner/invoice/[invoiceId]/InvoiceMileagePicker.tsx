@@ -4,12 +4,36 @@ import { useState } from 'react'
 
 interface Option { miles: number; label: string }
 
-export default function InvoiceMileagePicker({ invoiceId, options, currentMiles, homeMiles, homeAdded }: {
+// A toll box that saves when you leave it.
+function TollInput({ invoiceId, forHome, initial, label }: { invoiceId: string; forHome: boolean; initial: number; label: string }) {
+  const [value, setValue] = useState(initial ? initial.toFixed(2) : '')
+  const [saved, setSaved] = useState(false)
+  async function save() {
+    const res = await fetch(`/api/practitioner/invoice/${invoiceId}/mileage`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tolls: value || 0, forHome }),
+    }).catch(() => null)
+    if (res?.ok) { setSaved(true); setTimeout(() => setSaved(false), 1500) }
+  }
+  return (
+    <label className="inline-flex items-center gap-2 text-sm text-blue-900">
+      {label} $
+      <input type="number" min="0" step="0.01" value={value} onChange={e => setValue(e.target.value)} onBlur={save} placeholder="0.00"
+        className="w-24 border border-blue-200 rounded-lg px-2 py-1 text-sm bg-white" />
+      {saved && <span className="text-xs text-green-700">✓ Saved</span>}
+    </label>
+  )
+}
+
+export default function InvoiceMileagePicker({ invoiceId, options, currentMiles, homeMiles, homeAdded, tollsReady, tripTolls, homeTolls }: {
   invoiceId: string
   options: Option[]
   currentMiles: number
   homeMiles: number | null
   homeAdded: boolean
+  tollsReady: boolean
+  tripTolls: number
+  homeTolls: number
 }) {
   const [selected, setSelected] = useState(currentMiles)
   const [home, setHome] = useState(homeAdded)
@@ -94,6 +118,14 @@ export default function InvoiceMileagePicker({ invoiceId, options, currentMiles,
         </div>
       ) : (
         <p className="text-xs text-blue-700 mt-2">To add the drive home after this session, set &quot;miles home&quot; on this speller&apos;s Edit page.</p>
+      )}
+      {tollsReady ? (
+        <div className="mt-3 pt-3 border-t border-blue-200 flex items-center gap-4 flex-wrap">
+          <TollInput invoiceId={invoiceId} forHome={false} initial={tripTolls} label="Tolls on the way there" />
+          {home && <TollInput invoiceId={invoiceId} forHome initial={homeTolls} label="Tolls on the drive home" />}
+        </div>
+      ) : (
+        <p className="text-xs text-blue-700 mt-2">Tolls will appear here once the tolls database step is done.</p>
       )}
       {error && <p className="text-xs text-red-600 mt-1">{error}</p>}
     </div>
