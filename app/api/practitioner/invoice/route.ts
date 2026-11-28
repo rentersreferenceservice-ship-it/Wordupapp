@@ -132,16 +132,34 @@ export async function POST(req: NextRequest) {
       captured_answer: `/practitioner/invoice/${invoice.id}`,
     })
 
-    // Auto-log mileage if student has a default trip mileage set
-    if (student?.default_mileage) {
+    // Auto-log the trip: mileage and the toll getting there.
+    const tripDate = session.session_date ?? invoiceDate
+    const thereToll = student?.default_tolls != null ? parseFloat(String(student.default_tolls)) : 0
+    if (student?.default_mileage || thereToll > 0) {
       await supabase.from('mileage_log').insert({
         practitioner_id: userId,
         student_id: studentId,
         invoice_id: invoice.id,
-        miles: parseFloat(String(student.default_mileage)),
+        miles: student?.default_mileage ? parseFloat(String(student.default_mileage)) : 0,
         // Tolls only once that column exists (sql/2026-11-28_tolls.sql).
-        ...(student.default_tolls != null ? { tolls: parseFloat(String(student.default_tolls)) } : {}),
-        trip_date: session.session_date ?? invoiceDate,
+        ...(student?.default_tolls != null ? { tolls: thereToll } : {}),
+        trip_date: tripDate,
+      })
+    }
+    // The toll when leaving this speller (heading home OR to the next
+    // speller) is logged on every visit too — it's about the route out,
+    // not about going home. Stored on the drive-home row (0 miles unless
+    // "Add drive home" adds miles later).
+    const leavingToll = student?.home_tolls != null ? parseFloat(String(student.home_tolls)) : 0
+    if (leavingToll > 0) {
+      await supabase.from('mileage_log').insert({
+        practitioner_id: userId,
+        student_id: studentId,
+        invoice_id: invoice.id,
+        miles: 0,
+        tolls: leavingToll,
+        trip_date: tripDate,
+        is_trip_home: true,
       })
     }
   }

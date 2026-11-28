@@ -50,7 +50,9 @@ export default async function InvoicePage({ params }: { params: Promise<{ invoic
   ].filter((o): o is { miles: number; label: string } => o !== null)
   type MileageRow = { miles: string; is_trip_home?: boolean; tolls?: string | number | null }
   const currentMiles = ((mileageRows ?? []) as MileageRow[]).filter(r => !r.is_trip_home).reduce((sum, r) => sum + parseFloat(r.miles), 0)
-  const homeAdded = ((mileageRows ?? []) as MileageRow[]).some(r => r.is_trip_home)
+  // The drive-home row can hold just the toll when leaving (0 miles); only
+  // count the drive home as "added" when it has miles.
+  const homeAdded = ((mileageRows ?? []) as MileageRow[]).some(r => r.is_trip_home && parseFloat(r.miles) > 0)
   const homeMiles = student?.home_mileage ? parseFloat(student.home_mileage) : null
   const rows = (mileageRows ?? []) as MileageRow[]
   // null = the tolls column doesn't exist yet (database step not run)

@@ -104,7 +104,7 @@ export default function InvoiceMileagePicker({ invoiceId, options, currentMiles,
           </button>
         ))}
       </div>
-      {homeMiles || homeTollDefault > 0 ? (
+      {homeMiles ? (
         <div className="mt-3 pt-3 border-t border-blue-200 flex items-center gap-3 flex-wrap">
           <button
             type="button"
@@ -114,10 +114,7 @@ export default function InvoiceMileagePicker({ invoiceId, options, currentMiles,
               home ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-blue-200 text-blue-800 hover:border-blue-400'
             }`}
           >
-            {(() => {
-              const what = [homeMiles ? `${homeMiles} mi` : '', homeTollDefault > 0 ? `$${homeTollDefault.toFixed(2)} toll` : ''].filter(Boolean).join(' + ')
-              return home ? `✓ Drive home added — ${what}` : `+ Add drive home — ${what}`
-            })()}
+            {home ? `✓ Drive home added — ${homeMiles} mi` : `+ Add drive home — ${homeMiles} mi`}
           </button>
           <span className="text-xs text-blue-700">{home ? 'Tap again to remove it.' : 'Use when this was your last stop of the day.'}</span>
         </div>
@@ -126,8 +123,8 @@ export default function InvoiceMileagePicker({ invoiceId, options, currentMiles,
       )}
       {tollsReady ? (
         <div className="mt-3 pt-3 border-t border-blue-200 flex items-center gap-4 flex-wrap">
-          <TollInput invoiceId={invoiceId} forHome={false} initial={tripTolls} label="Tolls on the way there" />
-          {home && <TollInput invoiceId={invoiceId} forHome initial={homeTolls} label="Tolls on the drive home" />}
+          <TollInput invoiceId={invoiceId} forHome={false} initial={tripTolls} label="Tolls getting there" />
+          <TollInput invoiceId={invoiceId} forHome initial={homeTolls} label="Tolls when leaving" />
         </div>
       ) : (
         <p className="text-xs text-blue-700 mt-2">Tolls will appear here once the tolls database step is done.</p>

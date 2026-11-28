@@ -209,7 +209,7 @@ export default function ExpensesManager({
                   {mileageEntries.map((m, i) => (
                     <tr key={i}>
                       <td className="py-1.5 text-gray-500 text-xs">{new Date(m.trip_date + 'T00:00:00').toLocaleDateString()}</td>
-                      <td className="py-1.5 text-gray-700">{m.invoice_number ? `#${m.invoice_number}` : '—'}{m.home ? ' (drive home)' : ''}</td>
+                      <td className="py-1.5 text-gray-700">{m.invoice_number ? `#${m.invoice_number}` : '—'}{m.home ? (m.miles > 0 ? ' (drive home)' : ' (toll when leaving)') : ''}</td>
                       <td className="py-1.5 text-right font-medium">{m.miles}</td>
                       <td className="py-1.5 text-right text-gray-600">{m.tolls ? `$${m.tolls.toFixed(2)}` : '—'}</td>
                     </tr>
