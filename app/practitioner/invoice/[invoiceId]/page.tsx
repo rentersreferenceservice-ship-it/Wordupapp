@@ -57,6 +57,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ invoic
   const tollsReady = rows.length === 0 ? student != null && 'default_tolls' in student : 'tolls' in rows[0]
   const tripTolls = parseFloat(String(rows.find(r => !r.is_trip_home)?.tolls ?? 0)) || 0
   const homeTolls = parseFloat(String(rows.find(r => r.is_trip_home)?.tolls ?? 0)) || 0
+  const homeTollDefault = student?.home_tolls ? parseFloat(student.home_tolls) : 0
 
   const outstandingBalance = (unpaid ?? []).reduce((sum: number, inv: { amount: string; amount_paid: string }) => {
     return sum + Math.max(0, parseFloat(inv.amount) - parseFloat(inv.amount_paid ?? '0'))
@@ -82,9 +83,9 @@ export default async function InvoicePage({ params }: { params: Promise<{ invoic
 
   return (
     <div className="min-h-screen bg-white px-4 py-8">
-      {(mileageOptions.length > 0 || homeMiles) && (
+      {(mileageOptions.length > 0 || homeMiles || homeTollDefault > 0) && (
         <InvoiceMileagePicker invoiceId={invoiceId} options={mileageOptions} currentMiles={currentMiles} homeMiles={homeMiles} homeAdded={homeAdded}
-          tollsReady={tollsReady} tripTolls={tripTolls} homeTolls={homeTolls} />
+          tollsReady={tollsReady} tripTolls={tripTolls} homeTolls={homeTolls} homeTollDefault={homeTollDefault} />
       )}
 
       {/* Nav — hidden on print */}

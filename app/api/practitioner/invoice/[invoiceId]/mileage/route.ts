@@ -69,8 +69,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ inv
     .eq('invoice_id', invoiceId).eq('practitioner_id', userId).eq('is_trip_home', isHome)
   if (deleteError) return Response.json({ error: deleteError.message }, { status: 500 })
 
-  // Removing the trip (or the drive home) removes its toll too.
-  if (value > 0) {
+  // Removing the trip (or the drive home) removes its toll too. Adding the
+  // drive home logs it even with no miles home, when it has a toll.
+  if (value > 0 || (isHome && body.home && (keepTolls ?? 0) > 0)) {
     const { error } = await supabase.from('mileage_log').insert({
       practitioner_id: userId,
       student_id: invoice.student_id,

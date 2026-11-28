@@ -25,7 +25,7 @@ function TollInput({ invoiceId, forHome, initial, label }: { invoiceId: string; 
   )
 }
 
-export default function InvoiceMileagePicker({ invoiceId, options, currentMiles, homeMiles, homeAdded, tollsReady, tripTolls, homeTolls }: {
+export default function InvoiceMileagePicker({ invoiceId, options, currentMiles, homeMiles, homeAdded, tollsReady, tripTolls, homeTolls, homeTollDefault }: {
   invoiceId: string
   options: Option[]
   currentMiles: number
@@ -34,6 +34,8 @@ export default function InvoiceMileagePicker({ invoiceId, options, currentMiles,
   tollsReady: boolean
   tripTolls: number
   homeTolls: number
+  /** The speller's usual drive-home toll — the button shows for it even with no miles home. */
+  homeTollDefault: number
 }) {
   const [selected, setSelected] = useState(currentMiles)
   const [home, setHome] = useState(homeAdded)
@@ -102,7 +104,7 @@ export default function InvoiceMileagePicker({ invoiceId, options, currentMiles,
           </button>
         ))}
       </div>
-      {homeMiles ? (
+      {homeMiles || homeTollDefault > 0 ? (
         <div className="mt-3 pt-3 border-t border-blue-200 flex items-center gap-3 flex-wrap">
           <button
             type="button"
@@ -112,7 +114,10 @@ export default function InvoiceMileagePicker({ invoiceId, options, currentMiles,
               home ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-blue-200 text-blue-800 hover:border-blue-400'
             }`}
           >
-            {home ? `✓ Drive home added — ${homeMiles} mi` : `+ Add drive home — ${homeMiles} mi`}
+            {(() => {
+              const what = [homeMiles ? `${homeMiles} mi` : '', homeTollDefault > 0 ? `$${homeTollDefault.toFixed(2)} toll` : ''].filter(Boolean).join(' + ')
+              return home ? `✓ Drive home added — ${what}` : `+ Add drive home — ${what}`
+            })()}
           </button>
           <span className="text-xs text-blue-700">{home ? 'Tap again to remove it.' : 'Use when this was your last stop of the day.'}</span>
         </div>
