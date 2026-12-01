@@ -4,6 +4,8 @@ import Anthropic from '@anthropic-ai/sdk'
 import { fixCapitalization } from '@/lib/fixCapitalization'
 
 export const dynamic = 'force-dynamic'
+// Thinking plus a long note can take a while.
+export const maxDuration = 120
 
 const client = new Anthropic()
 
@@ -14,7 +16,11 @@ export async function POST(req: NextRequest) {
   const { note } = await req.json()
   if (!note?.trim()) return Response.json({ error: 'No note provided' }, { status: 400 })
 
-  const message = await client.messages.create({
+  // An unhandled AI error used to return an empty response, which showed up
+  // as "Unexpected end of JSON input". Always return a readable message.
+  let message: Anthropic.Message
+  try {
+  message = await client.messages.create({
     model: 'claude-sonnet-5',
     // Room for the model's thinking plus the note — at 1024 long notes
     // were cut off mid-way.
@@ -66,6 +72,19 @@ ${note.trim()}`,
       },
     ],
   })
+  } catch (e) {
+    console.error('ai-edit-note failed:', e)
+    if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) {
+      return Response.json({ error: "The AI service isn't accepting the app's key right now, so notes can't be converted. Your note is safe — try again once the key is fixed." }, { status: 503 })
+    }
+    if (e instanceof Anthropic.BadRequestError && /credit/i.test(e.message)) {
+      return Response.json({ error: 'The AI account is out of credit, so notes can’t be converted right now. Your note is safe.' }, { status: 503 })
+    }
+    if (e instanceof Anthropic.RateLimitError) {
+      return Response.json({ error: 'The AI service is busy — wait a moment and try again.' }, { status: 503 })
+    }
+    return Response.json({ error: 'Could not convert the note right now — please try again. Your note is safe.' }, { status: 502 })
+  }
 
   // The reply usually starts with a thinking block and the note comes after
   // it. Reading only content[0] meant the original note was silently handed

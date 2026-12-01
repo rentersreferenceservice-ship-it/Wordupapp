@@ -185,8 +185,9 @@ export default function SmartNotesField({ value, onChange, placeholder = 'Sessio
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ note: value }),
       })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data.error)
+      // A failed or timed-out request can come back empty — don't show "Unexpected end of JSON input".
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.edited) throw new Error(data.error || 'Could not convert the note right now — please try again. Your note is safe.')
       setAiDraft(data.edited)
     } catch (e) {
       setError((e as Error).message)
