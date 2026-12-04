@@ -7,8 +7,9 @@ import { drawBookPage, writeBookFromLesson } from '@/lib/bookPictures'
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
 
-// Overnight flip-book maker. Runs every 10 minutes between about 1 and 6 am
-// Eastern (vercel.json) and makes ONE book per run — about 25 a night — for
+// Flip-book maker. The Vercel plan allows once-a-day jobs only, so
+// vercel.json has 24 daily slots (one per hour); each run makes ONE book —
+// about 24 a day — for
 // lessons that don't have one yet, practitioner lessons first. Each book is
 // written from its lesson, drawn in the house style, linked to the lesson
 // and left PRIVATE until the practitioner reviews and shares it.
