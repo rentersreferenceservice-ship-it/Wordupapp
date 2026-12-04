@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { ombre } from '@/lib/brandOmbre'
 import { useRouter } from 'next/navigation'
 import { useUser, SignUpButton } from '@clerk/nextjs'
 import SubscribeButton from '../SubscribeButton'
@@ -186,7 +187,8 @@ export default function GeneratePage() {
         <div className="text-center mb-5">
           <a
             href="/lessons"
-            className="inline-block bg-yellow-200 text-gray-800 px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-yellow-300 transition-colors shadow-sm"
+            style={ombre(0, 2)}
+            className="inline-block border-2 px-6 py-2.5 rounded-xl text-sm font-bold hover:brightness-110 transition shadow-sm"
           >
             📚 View Lesson Library
           </a>
@@ -304,7 +306,8 @@ export default function GeneratePage() {
           <button
             onClick={handleGenerate}
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium text-sm hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            style={ombre(1, 2)}
+            className="w-full border-2 py-3 rounded-lg font-bold text-sm hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition"
           >
             Generate Lesson
           </button>

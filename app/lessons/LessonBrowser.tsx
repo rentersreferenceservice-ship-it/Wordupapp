@@ -1,6 +1,7 @@
 ﻿'use client'
 
 import { useState, useMemo } from 'react'
+import { ombre } from '@/lib/brandOmbre'
 import Link from 'next/link'
 import { useUser, UserButton, useClerk } from '@clerk/nextjs'
 import type { Lesson } from '@/lib/types'
@@ -325,36 +326,31 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
 
       <div className="flex items-center justify-between mb-6 bg-white border-4 border-gray-300 rounded-xl px-5 py-4">
         <div>
-          <Link href="/generate" className="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors mb-3">← Generate Lesson</Link>
+          <Link href="/generate" style={ombre(0, 8)} className="inline-block border-2 px-4 py-2 rounded-lg text-sm font-semibold hover:brightness-110 transition mb-3">← Generate Lesson</Link>
           <h1 className="text-2xl font-bold text-gray-900">Saved Lessons</h1>
           <p className="text-sm text-gray-500 mt-0.5">{lessons.length} lesson{lessons.length !== 1 ? 's' : ''} saved</p>
           <p className="text-sm text-gray-500 font-medium mt-1">worduplessongenerator.com &nbsp;·&nbsp; wordups2c@gmail.com</p>
         </div>
+        {/* Buttons flow in the website's colors, espresso → gold (lib/brandOmbre.ts). */}
         <div className="flex flex-col gap-2 shrink-0">
-          <Link href="/generate" className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors text-center">
-            + New Lesson
-          </Link>
-          <Link href="/submit" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors text-center">
-            Submit a Lesson
-          </Link>
-          <Link href="/type-to-talk" className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors text-center">
-            Type to Talk
-          </Link>
-          <Link href="/type-to-talk/conversation" className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors text-center">
-            Tablet to Tablet
-          </Link>
-          <Link href="/ocular-motor-games" className="bg-purple-100 text-purple-800 border-2 border-purple-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-200 transition-colors text-center">
-            👀 Ocular Motor Games
-          </Link>
-          <Link href="/motor-planning" className="bg-orange-100 text-orange-800 border-2 border-orange-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-200 transition-colors text-center">
-            🖐️ Motor Planning Exercises
-          </Link>
-          <Link href="/at-home" className="bg-green-100 text-green-800 border-2 border-green-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-200 transition-colors text-center">
-            🏠 At-Home Activities
-          </Link>
+          {[
+            { href: '/generate', label: '+ New Lesson' },
+            { href: '/submit', label: 'Submit a Lesson' },
+            { href: '/type-to-talk', label: 'Type to Talk' },
+            { href: '/type-to-talk/conversation', label: 'Tablet to Tablet' },
+            { href: '/ocular-motor-games', label: '👀 Ocular Motor Games' },
+            { href: '/motor-planning', label: '🖐️ Motor Planning Exercises' },
+            { href: '/at-home', label: '🏠 At-Home Activities' },
+          ].map((b, i) => (
+            <Link key={b.href} href={b.href} style={ombre(i, 8)}
+              className="border-2 px-4 py-2 rounded-lg text-sm font-semibold hover:brightness-110 transition text-center">
+              {b.label}
+            </Link>
+          ))}
           <button
             onClick={() => setShowSuggest(true)}
-            className="bg-yellow-200 border-2 border-blue-600 text-gray-800 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-yellow-300 transition-colors text-center"
+            style={ombre(7, 8)}
+            className="border-2 px-4 py-2 rounded-lg text-sm font-semibold hover:brightness-110 transition text-center"
           >
             Suggest Edits
           </button>
