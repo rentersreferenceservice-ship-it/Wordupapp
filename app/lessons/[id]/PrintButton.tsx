@@ -9,7 +9,7 @@ export default function PrintButton() {
   return (
     <button
       onClick={() => window.open(`/lessons/${id}/print`, '_blank')}
-      className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+      className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors"
     >
       Print
     </button>

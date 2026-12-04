@@ -16,7 +16,7 @@ export function BrainBreakOverlay({ game, onClose }: { game: BrainBreak; onClose
     <div className="fixed inset-0 z-50 bg-white overflow-y-auto">
       <div className="max-w-2xl mx-auto px-4 py-4">
         <div className="flex items-center justify-between mb-4">
-          <p className="text-lg font-bold text-purple-700">🧠 Brain Break — {BRAIN_BREAK_NAMES[game.type]}</p>
+          <p className="text-lg font-bold text-[#5a4a3a]">🧠 Brain Break — {BRAIN_BREAK_NAMES[game.type]}</p>
           <button type="button" onClick={onClose} className="bg-gray-900 text-white px-5 py-2.5 rounded-xl text-base font-semibold hover:bg-gray-700">
             ✕ Done
           </button>
@@ -37,17 +37,17 @@ export default function BrainBreakCard({ game, onSendToTablet }: { game: BrainBr
   const send = onSendToTablet ?? (tablet.code ? () => tablet.sendGame(game) : null)
 
   return (
-    <div className="print:hidden my-4 border-2 border-dashed border-purple-300 bg-purple-50 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+    <div className="print:hidden my-4 border-2 border-dashed border-[#e8d79f] bg-[#fbf5e3] rounded-2xl px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
       <div>
-        <p className="text-sm font-bold text-purple-800">🧠 Brain Break: {BRAIN_BREAK_NAMES[game.type]}</p>
-        <p className="text-xs text-purple-600">A quick sensory break before the next page.</p>
+        <p className="text-sm font-bold text-[#5a4a3a]">🧠 Brain Break: {BRAIN_BREAK_NAMES[game.type]}</p>
+        <p className="text-xs text-[#8a7060]">A quick sensory break before the next page.</p>
       </div>
       <div className="flex gap-2">
-        <button type="button" onClick={() => setOpen(true)} className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-700">
+        <button type="button" onClick={() => setOpen(true)} className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a]">
           ▶ Play here
         </button>
         {send && (
-          <button type="button" onClick={() => { send(); setSent(true); setTimeout(() => setSent(false), 1500) }} className="bg-white text-purple-700 border-2 border-purple-300 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-100">
+          <button type="button" onClick={() => { send(); setSent(true); setTimeout(() => setSent(false), 1500) }} className="bg-white text-[#5a4a3a] border-2 border-[#e8d79f] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#f0ede8]">
             {sent ? '✓ Sent' : '📲 Send to tablet'}
           </button>
         )}

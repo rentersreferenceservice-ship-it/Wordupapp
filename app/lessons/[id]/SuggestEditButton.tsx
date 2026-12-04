@@ -59,7 +59,7 @@ export default function SuggestEditButton({ lessonId: _lessonId, lessonTitle, va
               onChange={e => setSuggestion(e.target.value)}
               placeholder="Describe the issue or what you'd like to add…"
               rows={4}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none bg-white"
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none bg-white"
             />
             {status === 'error' && <p className="text-xs text-red-500 mt-1">Something went wrong — please try again.</p>}
             <div className="flex gap-2 mt-3 justify-end">
@@ -67,7 +67,7 @@ export default function SuggestEditButton({ lessonId: _lessonId, lessonTitle, va
               <button
                 onClick={handleSubmit}
                 disabled={status === 'sending' || !suggestion.trim()}
-                className="bg-blue-600 text-white text-xs px-4 py-1.5 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                className="bg-[#2a1f17] text-white text-xs px-4 py-1.5 rounded-lg hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors"
               >
                 {status === 'sending' ? 'Sending…' : 'Send'}
               </button>
@@ -84,7 +84,7 @@ export default function SuggestEditButton({ lessonId: _lessonId, lessonTitle, va
         <button
           onClick={() => setOpen(true)}
           style={buttonStyle}
-          className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 hover:brightness-110 transition"
+          className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 hover:brightness-110 transition"
         >
           Suggest Edit
         </button>
@@ -119,7 +119,7 @@ export default function SuggestEditButton({ lessonId: _lessonId, lessonTitle, va
             onChange={e => setSuggestion(e.target.value)}
             placeholder="Describe the issue or what you'd like to add…"
             rows={3}
-            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none bg-white"
+            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none bg-white"
           />
           {status === 'error' && <p className="text-xs text-red-500 mt-1">Something went wrong — please try again.</p>}
           <div className="flex gap-2 mt-2 justify-end">
@@ -127,7 +127,7 @@ export default function SuggestEditButton({ lessonId: _lessonId, lessonTitle, va
             <button
               onClick={handleSubmit}
               disabled={status === 'sending' || !suggestion.trim()}
-              className="bg-blue-600 text-white text-xs px-4 py-1.5 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+              className="bg-[#2a1f17] text-white text-xs px-4 py-1.5 rounded-lg hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors"
             >
               {status === 'sending' ? 'Sending…' : 'Send'}
             </button>

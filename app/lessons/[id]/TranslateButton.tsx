@@ -63,7 +63,7 @@ export default function TranslateButton({ lessonId }: { lessonId: string }) {
     <>
       <button
         onClick={() => setShowPicker(true)}
-        className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors print:hidden"
+        className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors print:hidden"
       >
         Translate
       </button>
@@ -79,7 +79,7 @@ export default function TranslateButton({ lessonId }: { lessonId: string }) {
               <select
                 value={language}
                 onChange={e => setLanguage(e.target.value)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] bg-white"
               >
                 {LANGUAGES.map(l => <option key={l} value={l}>{l}</option>)}
               </select>
@@ -88,7 +88,7 @@ export default function TranslateButton({ lessonId }: { lessonId: string }) {
             <button
               onClick={handleTranslate}
               disabled={loading}
-              className="w-full bg-blue-600 text-white py-2.5 rounded-xl text-sm font-bold hover:bg-blue-700 disabled:opacity-60 transition-colors"
+              className="w-full bg-[#2a1f17] text-white py-2.5 rounded-xl text-sm font-bold hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
             >
               {loading ? `Translating to ${language}…` : `Translate to ${language}`}
             </button>
@@ -121,7 +121,7 @@ export default function TranslateButton({ lessonId }: { lessonId: string }) {
               <div className="flex gap-3">
                 <button
                   onClick={handlePrint}
-                  className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+                  className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors"
                 >
                   Print / Save PDF
                 </button>

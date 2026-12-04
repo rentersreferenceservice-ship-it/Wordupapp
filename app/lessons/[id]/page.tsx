@@ -1,4 +1,5 @@
 ﻿import { notFound } from 'next/navigation'
+import OmbreRow from '@/app/components/OmbreRow'
 import LessonFlipBooks from '@/app/components/LessonFlipBooks'
 import { getLesson } from '@/lib/lessonStore'
 import { getUserUsage } from '@/lib/usageStore'
@@ -81,7 +82,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
 
     return (
       <div className="min-h-screen">
-        <nav className="relative z-10 print:hidden flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
+        <OmbreRow><nav className="relative z-10 print:hidden flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
           <div className="flex gap-3">
             <Link href="/lessons" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">← All Lessons</Link>
           </div>
@@ -91,7 +92,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
               Subscribe $9.99/mo
             </a>
           </div>
-        </nav>
+        </nav></OmbreRow>
 
         <TabletConnectionProvider>
         <article className="relative z-10 max-w-4xl mx-auto px-8 py-8 my-4 bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg font-[Arial,sans-serif] text-[14pt] leading-snug">
@@ -103,7 +104,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           {lesson.author && <p className="text-center text-[9pt] text-gray-500 mb-1">By {lesson.author}</p>}
         <LessonFlipBooks lessonId={id} />
           {lesson.hashtags?.length > 0 && (
-            <p className="text-center text-sm text-blue-500 mb-4">{lesson.hashtags.join(' ')}</p>
+            <p className="text-center text-sm text-[#8a7060] mb-4">{lesson.hashtags.join(' ')}</p>
           )}
           {lesson.verified && (
             <div className="flex justify-center mb-6">
@@ -175,7 +176,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   // ── FULL VIEW for subscribers ──────────────────────────────────────────────
   return (
     <div className="min-h-screen">
-      <nav className="relative z-10 print:hidden flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
+      <OmbreRow><nav className="relative z-10 print:hidden flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
         <div className="flex gap-3">
           <Link href="/generate" className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">+ New Lesson</Link>
           <Link href="/lessons" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">← All Lessons</Link>
@@ -197,7 +198,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           {isAdmin && <EditTypesButton lessonId={id} initialHunks={lesson.hunks} />}
           {isAdmin && <DeleteButton />}
         </div>
-      </nav>
+      </nav></OmbreRow>
 
       <TabletConnectionProvider>
       <article className="relative z-10 max-w-4xl mx-auto px-8 py-8 my-4 bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg font-[Arial,sans-serif] text-[14pt] leading-snug">
@@ -211,7 +212,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         <LessonFlipBooks lessonId={id} />
 
         {lesson.hashtags?.length > 0 && (
-          <p className="text-center text-sm text-blue-500 mb-4">
+          <p className="text-center text-sm text-[#8a7060] mb-4">
             {lesson.hashtags.join(' ')}
           </p>
         )}

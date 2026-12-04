@@ -51,7 +51,7 @@ export default function EditTypesButton({ lessonId, initialHunks }: { lessonId: 
     <>
       <button
         onClick={() => setOpen(true)}
-        className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
+        className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
       >
         Edit Types
       </button>
@@ -66,7 +66,7 @@ export default function EditTypesButton({ lessonId, initialHunks }: { lessonId: 
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="bg-blue-600 text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60 transition-colors"
+                  className="bg-[#2a1f17] text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
                 >
                   {saving ? 'Saving…' : 'Save'}
                 </button>
@@ -84,7 +84,7 @@ export default function EditTypesButton({ lessonId, initialHunks }: { lessonId: 
                         <select
                           value={q.type}
                           onChange={e => setType(hi, qi, e.target.value as QuestionType)}
-                          className={`shrink-0 border border-gray-200 rounded px-2 py-1 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${TYPE_COLORS[q.type]}`}
+                          className={`shrink-0 border border-gray-200 rounded px-2 py-1 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A435] ${TYPE_COLORS[q.type]}`}
                         >
                           {QUESTION_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                         </select>

@@ -1,4 +1,5 @@
 ﻿import { notFound, redirect } from 'next/navigation'
+import OmbreRow from '@/app/components/OmbreRow'
 import LessonFlipBooks from '@/app/components/LessonFlipBooks'
 import MakeBookButton from './MakeBookButton'
 import { getLesson } from '@/lib/lessonStore'
@@ -47,7 +48,7 @@ export default async function PractitionerLessonPage({ params }: { params: Promi
 
   return (
     <div className="min-h-screen">
-      <nav className="relative z-10 print:hidden flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
+      <OmbreRow><nav className="relative z-10 print:hidden flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
         <div className="flex gap-3">
           <Link href="/practitioner/generate" className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">+ New Lesson</Link>
           <Link href="/practitioner/library" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">← Practitioner Library</Link>
@@ -71,7 +72,7 @@ export default async function PractitionerLessonPage({ params }: { params: Promi
           <EditTypesButton lessonId={id} initialHunks={lesson.hunks} />
           {isAdmin && <DeleteButton redirectTo="/practitioner/library" />}
         </div>
-      </nav>
+      </nav></OmbreRow>
 
       <article className="relative z-10 max-w-4xl mx-auto px-8 py-8 my-4 bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg font-[Arial,sans-serif] text-[14pt] leading-snug">
         <div className="flex justify-center mb-1">
@@ -85,7 +86,7 @@ export default async function PractitionerLessonPage({ params }: { params: Promi
         <LessonFlipBooks lessonId={id} />
 
         {lesson.hashtags?.length > 0 && (
-          <p className="text-center text-sm text-blue-500 mb-8">
+          <p className="text-center text-sm text-[#8a7060] mb-8">
             {lesson.hashtags.join(' ')}
           </p>
         )}

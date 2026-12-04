@@ -100,3 +100,7 @@ body {
     break-inside: avoid;
   }
 }
+
+/* Buttons colored by <OmbreRow> (website espresso → gold flow). */
+.ombre-item { transition: filter 0.15s; }
+.ombre-item:hover:not(:disabled) { filter: brightness(1.12); }

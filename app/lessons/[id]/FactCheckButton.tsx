@@ -222,7 +222,7 @@ export default function FactCheckButton({ lessonId }: { lessonId: string }) {
               </div>
 
               {!result.perplexityClean && (
-                <button onClick={() => applyFixes()} className="w-full bg-blue-600 text-white py-3 rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors">
+                <button onClick={() => applyFixes()} className="w-full bg-[#2a1f17] text-white py-3 rounded-xl text-sm font-bold hover:bg-[#5a4a3a] transition-colors">
                   Apply Fixes — Claude Will Rewrite Flagged Facts Only
                 </button>
               )}
@@ -238,7 +238,7 @@ export default function FactCheckButton({ lessonId }: { lessonId: string }) {
 
               {error && <p className="text-sm text-red-600">{error}</p>}
 
-              <button onClick={close} className="w-full bg-gray-100 text-gray-700 border-2 border-blue-600 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-200 transition-colors">
+              <button onClick={close} className="w-full bg-gray-100 text-gray-700 border-2 border-[#a08060] py-2.5 rounded-xl text-sm font-medium hover:bg-gray-200 transition-colors">
                 Close
               </button>
             </>
@@ -247,8 +247,8 @@ export default function FactCheckButton({ lessonId }: { lessonId: string }) {
           {/* Changes preview */}
           {stage === 'preview' && (
             <>
-              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                <p className="text-sm text-blue-800 font-semibold">Review each change below. Nothing is saved until you click Confirm.</p>
+              <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-4">
+                <p className="text-sm text-[#5a4a3a] font-semibold">Review each change below. Nothing is saved until you click Confirm.</p>
               </div>
 
               {changes.length === 0 && (
@@ -314,7 +314,7 @@ export default function FactCheckButton({ lessonId }: { lessonId: string }) {
                   ✓ Confirm & Save — Fact Check Will Re-run Automatically
                 </button>
               )}
-              <button onClick={close} className="w-full bg-gray-100 text-gray-700 border-2 border-blue-600 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-200 transition-colors">
+              <button onClick={close} className="w-full bg-gray-100 text-gray-700 border-2 border-[#a08060] py-2.5 rounded-xl text-sm font-medium hover:bg-gray-200 transition-colors">
                 Cancel
               </button>
             </>
@@ -330,7 +330,7 @@ export default function FactCheckButton({ lessonId }: { lessonId: string }) {
       <div className={`rounded-xl shadow-xl px-5 py-4 text-sm font-medium flex items-center gap-3 ${
         autoStage === 'error' ? 'bg-red-600 text-white' :
         autoStage === 'done' ? 'bg-gray-900 text-white' :
-        'bg-blue-700 text-white'
+        'bg-[#2a1f17] text-white'
       }`}>
         <span className="flex-1">
           {autoStage === 'checking' && '⏳ Running fact check with Perplexity and Claude Opus…'}
@@ -349,7 +349,7 @@ export default function FactCheckButton({ lessonId }: { lessonId: string }) {
       <button
         onClick={runCheck}
         disabled={stage === 'checking' || (!!autoStage && autoStage !== 'done' && autoStage !== 'error')}
-        className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors disabled:opacity-60"
+        className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] transition-colors disabled:opacity-60"
       >
         {stage === 'checking' ? '⏳ Checking…' : '🔍 Fact Check'}
       </button>

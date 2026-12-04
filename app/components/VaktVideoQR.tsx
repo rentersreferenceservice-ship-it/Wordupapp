@@ -50,13 +50,13 @@ export default function VaktVideoQR({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={qr} alt="YouTube QR — tap to open the video in a new window" width={80} height={80} className="hover:opacity-80 transition-opacity" />
         )}
-        <p className="text-[7pt] text-blue-500 font-semibold mt-0.5 leading-tight">▶ Tap to play</p>
+        <p className="text-[7pt] text-[#8a7060] font-semibold mt-0.5 leading-tight">▶ Tap to play</p>
       </button>
       {send && videoId && (
         <button
           type="button"
           onClick={() => { send(); setSentFlash(true); setTimeout(() => setSentFlash(false), 1500) }}
-          className="print:hidden mt-1 text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-lg hover:bg-purple-200 whitespace-nowrap"
+          className="print:hidden mt-1 text-xs bg-[#fdf9f4] text-[#5a4a3a] px-2 py-1 rounded-lg hover:bg-[#f0ede8] whitespace-nowrap"
         >
           {sentFlash ? '✓ Sent to tablet' : '📲 Send video to tablet'}
         </button>
