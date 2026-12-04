@@ -6,7 +6,25 @@ import { getSupabase } from './supabase'
 // shared "look" note per book (characters, setting, colors), and every page
 // after the first is drawn with page 1 as a reference picture.
 
-const IMAGE_MODEL = 'gpt-image-1'
+// Picture models get renamed and retired, so ask OpenAI which ones this
+// account can use and take the newest full "gpt-image" model (cached).
+let imageModel: Promise<string | null> | null = null
+function pickImageModel(key: string): Promise<string | null> {
+  if (!imageModel) {
+    imageModel = fetch('https://api.openai.com/v1/models', { headers: { Authorization: `Bearer ${key}` } })
+      .then(r => r.json())
+      .then((d: { data?: { id: string; created?: number }[] }) => {
+        const ids = (d.data ?? []).filter(m => /^gpt-image/i.test(m.id))
+        console.log('OpenAI picture models available:', ids.map(m => m.id).join(', ') || '(none)')
+        const full = ids.filter(m => !/mini/i.test(m.id))
+        const best = (full.length ? full : ids).sort((a, b) => (b.created ?? 0) - (a.created ?? 0))[0]
+        return best?.id ?? null
+      })
+      .catch(() => null)
+    imageModel.then(m => { if (!m) imageModel = null }) // try again next time
+  }
+  return imageModel
+}
 
 function houseStyle(ageGroup: string): string {
   const young = /young children|children|6.8|9.11/i.test(ageGroup)
@@ -84,6 +102,8 @@ export async function drawBookPage(opts: {
 }): Promise<string> {
   const key = process.env.OPENAI_API_KEY
   if (!key) throw new PictureError('The picture service isn’t set up yet (no OpenAI key on the server).')
+  const IMAGE_MODEL = await pickImageModel(key)
+  if (!IMAGE_MODEL) throw new PictureError('OpenAI isn’t letting this account use its picture maker yet. This usually means the ID verification isn’t finished (platform.openai.com → Settings → Organization → Verify).')
 
   const prompt = [
     houseStyle(opts.ageGroup),
