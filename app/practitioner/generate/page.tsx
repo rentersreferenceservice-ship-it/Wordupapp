@@ -20,7 +20,7 @@ const TONES = [
   { value: 'mystery', label: 'Mystery' },
   { value: 'mockserious', label: 'Mock-Serious' },
   { value: 'timetraveler', label: 'Time Traveler' },
-  { value: 'explorer', label: "Explorer's Journal" },
+  { value: 'explorer', label: "Explorer's Perspective" },
   { value: 'bigquestion', label: 'Big Questions' },
   { value: 'patterndetective', label: 'Pattern Detective' },
   { value: 'mythvsreality', label: 'Myth vs. Reality' },
@@ -151,7 +151,7 @@ export default function PractitionerGeneratePage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Tone <span className="text-gray-400 font-normal text-xs">(pick one or more)</span></label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Tone <span className="text-gray-400 font-normal text-xs">(pick 1 or 2)</span></label>
             <div className="flex flex-wrap gap-2">
               {TONES.map(t => (
                 <Chip
@@ -161,7 +161,7 @@ export default function PractitionerGeneratePage() {
                   onClick={() => setStyles(prev =>
                     prev.includes(t.value)
                       ? prev.length === 1 ? prev : prev.filter(s => s !== t.value)
-                      : [...prev, t.value]
+                      : [...prev, t.value].slice(-2) // at most 2 tones — more made lessons repetitive
                   )}
                   disabled={loading}
                 />

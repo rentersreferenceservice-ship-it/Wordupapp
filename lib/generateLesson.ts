@@ -458,12 +458,12 @@ const STYLE_INSTRUCTIONS: Record<string, string> = {
   story: 'Write the lesson as a continuous narrative story — introduce a character, creature, or scenario, and let the facts unfold naturally through their journey.',
   science: 'Use a curious, exploratory tone focused on discovery — frame content as exciting experiments, questions to investigate, and scientific revelations.',
   realworld: 'Emphasize real-world applications — show how this topic connects to careers, everyday decisions, current events, and practical life skills.',
-  mystery: 'Frame the lesson as uncovering a real hidden truth — build suspense hunk by hunk, reveal surprising facts as if solving a mystery, and let each revelation feel like a breakthrough.',
+  mystery: 'Build curiosity by opening with something real about the topic that is surprising or not yet explained, then reveal the facts that explain it, hunk by hunk. Write normal lesson prose in third person — no narrator character, no investigator or detective role, no addressing the reader as a sleuth, and no made-up story. The suspense comes only from the real facts.',
   mockserious: 'Write in an absurdly over-serious academic tone, as if every detail of the topic is of grave global importance. The humor comes entirely from the mismatch between the formal tone and the content.',
-  timetraveler: 'Narrate as a time traveler who has visited the era, place, or world of this topic. Describe observations in first person as if witnessing events directly — vivid, present-tense, sensory.',
-  explorer: 'Write as an explorer discovering the topic for the very first time. Use vivid journal-style entries, sensory detail, and genuine wonder at each new fact, as if no one has ever seen this before.',
-  bigquestion: 'Frame each hunk around a big philosophical or ethical question the topic raises. Teach the facts, but always circle back to the deeper "why does this matter?" tension.',
-  patterndetective: 'Present facts as clues and patterns to decode. The student is a detective noticing connections, repeating structures, and hidden rules. Teach through observation and pattern recognition.',
+  timetraveler: 'Make time travel the frame of the lesson: travel through time to the moments that matter for this topic, moving from one era or date to the next. Name the year you arrive in, describe what is happening then, and point out what has changed compared with earlier stops and with today. Keep the focus on the journey through time and the topic — do not address the reader as "time traveler".',
+  explorer: 'Present the topic from the perspective of an explorer: someone who travels to see it firsthand and notices details with curiosity — what it looks like up close, where it is found, what surprises them. Write normal lesson prose, NOT journal or diary entries (no dates, "Day 1", or "Entry" headings). Never address the reader as "explorer" ("Hey explorer", "Welcome, explorer", "Explorers, …") — just describe the explorer\'s view of the topic.',
+  bigquestion: 'Build the lesson around real questions about the topic itself — direct questions the facts answer, such as "Why do bats sleep upside down?" or "How did the pyramids get built without machines?" Ask the question, then teach the facts that answer it. NEVER use "what if" questions or hypotheticals, and do not drift into abstract philosophy — every question must be about this topic.',
+  patterndetective: 'Teach by finding the patterns in the topic itself — repeating shapes, cycles, sequences, rules, cause-and-effect chains, and things that keep showing up. Point out each pattern plainly, give the facts that show it, and connect patterns to each other. Do NOT use a detective character, detective language ("clues", "case", "suspect", "detective"), or address the reader as a detective — the focus is the patterns, not a role.',
   mythvsreality: 'For each major fact, first state the common myth or misconception, then reveal the real truth with evidence. Teach entirely by contrast — assumption vs. reality.',
   sensory: 'Make the lesson richly sensory — weave in sights, sounds, textures, temperatures, and smells connected to the topic so the student can feel they are physically inside the subject.',
   experimental: 'Use thought experiments, hypotheticals, and what-ifs to teach. "What if gravity reversed?" "Imagine you had to explain this to an alien." Teach through imaginative speculation grounded in real facts.',
@@ -553,9 +553,12 @@ function firstJsonObject(text: string): string | null {
 }
 
 export async function generateLesson(topic: string, ageGroup: string, style?: string | string[], genre?: string | string[]): Promise<Lesson> {
-  const styleKeys = Array.isArray(style) ? style : (style ? [style] : [])
-  const combinedStyle = styleKeys.filter(s => STYLE_INSTRUCTIONS[s]).map(s => STYLE_INSTRUCTIONS[s]).join(' ')
-  const styleInstruction = combinedStyle ? `\n\nTONE INSTRUCTIONS: ${combinedStyle}` : ''
+  // At most 2 tones — stacking more made lessons repetitive and lower quality.
+  const styleKeys = (Array.isArray(style) ? style : (style ? [style] : [])).filter(s => STYLE_INSTRUCTIONS[s]).slice(0, 2)
+  const combinedStyle = styleKeys.map(s => STYLE_INSTRUCTIONS[s]).join(' ')
+  const styleInstruction = combinedStyle
+    ? `\n\nTONE INSTRUCTIONS: ${combinedStyle}\nUse the tone lightly and naturally. Do not repeat the same opener, catchphrase, or way of addressing the reader from hunk to hunk — vary sentence starts so each hunk reads fresh.`
+    : ''
   // Up to 2 genres. Two make a cross-subject lesson that weaves both lenses.
   const genreKeys = (Array.isArray(genre) ? genre : (genre ? [genre] : [])).filter(g => GENRE_INSTRUCTIONS[g]).slice(0, 2)
   const genreInstruction = genreKeys.length === 1
