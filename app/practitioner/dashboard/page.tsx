@@ -190,9 +190,6 @@ export default async function PractitionerDashboard() {
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold text-gray-900">My Students</h2>
             <div className="flex items-center gap-3">
-              <Link href="/practitioner/books" className="text-xs text-gray-500 hover:underline">
-                My Books
-              </Link>
               {/* Stands out when a family has submitted a form that needs review */}
               {toReview > 0 ? (
                 <Link href="/practitioner/inquiries" className="inline-flex items-center gap-1 bg-amber-100 text-amber-900 border-2 border-amber-400 px-2.5 py-1 rounded-lg text-xs font-bold hover:bg-amber-200 animate-pulse">
