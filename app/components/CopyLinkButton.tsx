@@ -19,7 +19,7 @@ export default function CopyLinkButton({ url }: { url: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors whitespace-nowrap"
+      className="bg-[#2a1f17] text-[#fdf9f4] hover:bg-[#5a4a3a] px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap"
     >
       {copied ? '✓ Copied' : 'Copy Link'}
     </button>

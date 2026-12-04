@@ -121,7 +121,7 @@ export default async function PractitionerDashboard() {
         {typeToTalkQrDataUrl && (
           <a href={typeToTalkShareUrl} className="shrink-0" title="Open the public library">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={typeToTalkQrDataUrl} alt="QR code linking to the free Word Up library — tap to open, or scan with a camera" width={80} height={80} className="bg-white rounded-lg border border-gray-100 hover:border-purple-400 transition-colors" />
+            <img src={typeToTalkQrDataUrl} alt="QR code linking to the free Word Up library — tap to open, or scan with a camera" width={80} height={80} className="bg-white rounded-lg border border-gray-100 hover:border-[#C9A435] transition-colors" />
           </a>
         )}
         <div className="flex-1 min-w-[220px]">
@@ -134,7 +134,7 @@ export default async function PractitionerDashboard() {
             <a
               href={typeToTalkQrDataUrl}
               download="word-up-library-qr.png"
-              className="bg-gray-100 text-gray-700 border-2 border-purple-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors whitespace-nowrap"
+              className="bg-[#fdf9f4] text-[#2a1f17] border-[#a08060] hover:bg-[#f0ede8] border-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors whitespace-nowrap"
             >
               Save QR Code
             </a>
@@ -145,11 +145,11 @@ export default async function PractitionerDashboard() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4 mb-8">
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 text-center">
-          <p className="text-3xl font-bold text-blue-600">{students.length}</p>
+          <p className="text-3xl font-bold text-[#2a1f17]">{students.length}</p>
           <p className="text-sm text-gray-500 mt-1">Students</p>
         </div>
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 text-center">
-          <p className="text-3xl font-bold text-green-600">{sessions.length}</p>
+          <p className="text-3xl font-bold text-[#8a7060]">{sessions.length}</p>
           <p className="text-sm text-gray-500 mt-1">Total Sessions</p>
         </div>
       </div>
@@ -169,7 +169,7 @@ export default async function PractitionerDashboard() {
             <div className="flex items-center gap-3">
               {/* Stands out when a family has submitted a form that needs review */}
               {toReview > 0 ? (
-                <Link href="/practitioner/inquiries" className="inline-flex items-center gap-1 bg-amber-100 text-amber-900 border-2 border-amber-400 px-2.5 py-1 rounded-lg text-xs font-bold hover:bg-amber-200 animate-pulse">
+                <Link href="/practitioner/inquiries" className="inline-flex items-center gap-1 bg-[#C9A435] text-[#2a1f17] border-[#ab8b2d] hover:bg-[#d4b14a] border-2 px-2.5 py-1 rounded-lg text-xs font-bold animate-pulse">
                   ⭐ Pending Intakes &amp; Updates
                   <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] leading-none">{toReview} to review</span>
                 </Link>
@@ -178,10 +178,10 @@ export default async function PractitionerDashboard() {
                   Pending Intakes &amp; Updates
                 </Link>
               )}
-              <Link href="/practitioner/inquiries/new" className="bg-white text-blue-700 border-2 border-blue-600 px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-blue-50 transition-colors">
+              <Link href="/practitioner/inquiries/new" className="bg-[#fdf9f4] text-[#2a1f17] border-[#a08060] hover:bg-[#f0ede8] border-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
                 + New Intake
               </Link>
-              <Link href="/practitioner/students/new" className="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-blue-700 transition-colors">
+              <Link href="/practitioner/students/new" className="bg-[#2a1f17] text-[#fdf9f4] hover:bg-[#5a4a3a] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">
                 + Add Student
               </Link>
             </div>
@@ -194,10 +194,10 @@ export default async function PractitionerDashboard() {
                 <li key={s.id}>
                   <Link href={`/practitioner/students/${s.id}`} className="flex items-center justify-between p-4 rounded-xl hover:bg-gray-50 transition-colors group">
                     <div>
-                      <p className="font-medium text-gray-900 group-hover:text-blue-600">{s.name}</p>
+                      <p className="font-medium text-gray-900 group-hover:text-[#8a7060]">{s.name}</p>
                       <p className="text-xs text-gray-400">{s.ageGroup}</p>
                     </div>
-                    <span className="flex items-center justify-center w-9 h-9 rounded-full bg-blue-600 text-white text-lg font-bold shrink-0">›</span>
+                    <span className="flex items-center justify-center w-9 h-9 rounded-full bg-[#a08060] text-[#fdf9f4] text-lg font-bold shrink-0">›</span>
                   </Link>
                 </li>
               ))}
@@ -216,10 +216,10 @@ export default async function PractitionerDashboard() {
                 <li key={s.id}>
                   <Link href={`/practitioner/transcript/${s.id}`} className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors group">
                     <div>
-                      <p className="font-medium text-gray-900 text-sm group-hover:text-blue-600">{s.lessonTitle}</p>
+                      <p className="font-medium text-gray-900 text-sm group-hover:text-[#8a7060]">{s.lessonTitle}</p>
                       <p className="text-xs text-gray-400">{new Date(s.sessionDate + 'T00:00:00').toLocaleDateString()}</p>
                     </div>
-                    <span className="text-xs text-blue-600 group-hover:underline">View</span>
+                    <span className="text-xs text-[#8a7060] font-semibold group-hover:underline">View</span>
                   </Link>
                 </li>
               ))}

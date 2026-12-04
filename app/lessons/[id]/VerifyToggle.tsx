@@ -24,8 +24,8 @@ export default function VerifyToggle({ lessonId, initialVerified }: { lessonId: 
       disabled={saving}
       className={`px-4 py-2 rounded-lg text-sm font-semibold border-2 transition-colors disabled:opacity-50 ${
         verified
-          ? 'bg-green-100 text-green-800 border-green-500 hover:bg-green-200'
-          : 'bg-gray-100 text-gray-600 border-gray-400 hover:bg-gray-200'
+          ? 'bg-[#C9A435] text-[#2a1f17] border-[#ab8b2d] hover:bg-[#d4b14a]'
+          : 'bg-[#fdf9f4] text-[#2a1f17] border-[#a08060] hover:bg-[#f0ede8]'
       }`}
     >
       {saving ? 'Saving…' : verified ? '✓ Verified' : 'Mark Verified'}

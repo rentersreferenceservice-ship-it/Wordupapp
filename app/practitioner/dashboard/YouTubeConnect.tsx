@@ -44,7 +44,7 @@ export default function YouTubeConnect({ isConnected }: { isConnected: boolean }
         ) : (
           <a
             href="/api/practitioner/youtube/auth"
-            className="bg-red-600 text-white px-4 py-1.5 rounded-lg text-xs font-semibold hover:bg-red-700 transition-colors"
+            className="bg-[#2a1f17] text-[#fdf9f4] hover:bg-[#5a4a3a] px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors"
           >
             Connect
           </a>

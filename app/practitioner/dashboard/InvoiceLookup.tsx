@@ -82,7 +82,7 @@ export default function InvoiceLookup({ outstandingInvoices = [] }: { outstandin
         {unpaidCount > 0 ? (
           <button
             onClick={() => setShowList(v => !v)}
-            className="bg-orange-100 text-orange-700 text-xs font-semibold px-3 py-1 rounded-full hover:bg-orange-200 transition-colors"
+            className="bg-[#C9A435] text-[#2a1f17] border-[#ab8b2d] hover:bg-[#d4b14a] border text-xs font-semibold px-3 py-1 rounded-full transition-colors"
           >
             ${outstandingTotal.toFixed(2)} outstanding · {unpaidCount} unpaid {showList ? '▲' : '▼'}
           </button>
@@ -97,7 +97,7 @@ export default function InvoiceLookup({ outstandingInvoices = [] }: { outstandin
         <div className="mb-4 rounded-lg border border-orange-100 overflow-hidden">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-orange-50 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
+              <tr className="bg-[#f0ede8] text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
                 <th className="px-3 py-2">Invoice #</th>
                 <th className="px-3 py-2">Student</th>
                 <th className="px-3 py-2 text-right">Total</th>
@@ -106,7 +106,7 @@ export default function InvoiceLookup({ outstandingInvoices = [] }: { outstandin
             </thead>
             <tbody className="divide-y divide-orange-50">
               {outstandingInvoices.map(inv => (
-                <tr key={inv.id} className="hover:bg-orange-50">
+                <tr key={inv.id} className="hover:bg-[#fdf9f4]">
                   <td className="px-3 py-2">
                     <a href={`/practitioner/invoice/${inv.id}`} className="text-blue-600 hover:underline font-mono">
                       #{inv.invoiceNumber}
@@ -133,7 +133,7 @@ export default function InvoiceLookup({ outstandingInvoices = [] }: { outstandin
         <button
           type="submit"
           disabled={searching}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-50"
+          className="bg-[#2a1f17] text-[#fdf9f4] hover:bg-[#5a4a3a] px-4 py-2 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50"
         >
           {searching ? 'Searching...' : 'Look Up'}
         </button>
@@ -178,7 +178,7 @@ export default function InvoiceLookup({ outstandingInvoices = [] }: { outstandin
               <button
                 onClick={markPaid}
                 disabled={marking}
-                className="bg-green-600 text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors disabled:opacity-50"
+                className="bg-[#C9A435] text-[#2a1f17] border-[#ab8b2d] hover:bg-[#d4b14a] border px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50"
               >
                 {marking ? 'Saving...' : 'Mark Paid'}
               </button>

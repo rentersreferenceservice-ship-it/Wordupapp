@@ -28,18 +28,18 @@ const STEPS = [
 
 export default function GettingStarted() {
   return (
-    <div className="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-6">
-      <h2 className="text-base font-bold text-blue-900 mb-1">Welcome — here&apos;s how to get started</h2>
-      <p className="text-xs text-blue-700 mb-4">This guide will disappear once you add your first student.</p>
+    <div className="bg-[#fdf9f4] border-2 border-[#C9A435] rounded-xl p-6 mb-6">
+      <h2 className="text-base font-bold text-[#2a1f17] mb-1">Welcome — here&apos;s how to get started</h2>
+      <p className="text-xs text-[#5a4a3a] mb-4">This guide will disappear once you add your first student.</p>
       <ol className="space-y-4">
         {STEPS.map(s => (
           <li key={s.n} className="flex gap-3">
-            <span className="shrink-0 w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">
+            <span className="shrink-0 w-6 h-6 rounded-full bg-[#C9A435] text-[#2a1f17] text-xs font-bold flex items-center justify-center mt-0.5">
               {s.n}
             </span>
             <div>
-              <p className="text-sm font-semibold text-blue-900">{s.title}</p>
-              <p className="text-xs text-blue-700 mt-0.5">{s.body}</p>
+              <p className="text-sm font-semibold text-[#2a1f17]">{s.title}</p>
+              <p className="text-xs text-[#5a4a3a] mt-0.5">{s.body}</p>
             </div>
           </li>
         ))}

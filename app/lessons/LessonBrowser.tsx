@@ -307,8 +307,8 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
       </div>
 
       {/* Verified explanation note */}
-      <div className="mb-4 bg-green-50 border-2 border-black rounded-xl px-5 py-4">
-        <p className="text-sm text-green-900"><span className="font-bold">✓ Verified for Accuracy</span> — Lessons marked Verified have completed a three-step accuracy review: AI generation, plus independent AI review by Perplexity AI (real-time web search with cited sources) and Claude Opus by Anthropic (advanced AI reasoning and knowledge). Reviewed by the Word Up team.</p>
+      <div className="mb-4 bg-[#C9A435] border-2 border-[#ab8b2d] rounded-xl px-5 py-4">
+        <p className="text-sm text-[#2a1f17]"><span className="font-bold">✓ Verified for Accuracy</span> — Lessons marked Verified have completed a three-step accuracy review: AI generation, plus independent AI review by Perplexity AI (real-time web search with cited sources) and Claude Opus by Anthropic (advanced AI reasoning and knowledge). Reviewed by the Word Up team.</p>
       </div>
 
       {/* Preview banner for non-subscribers */}
@@ -326,7 +326,7 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
 
       <div className="flex items-center justify-between mb-6 bg-white border-4 border-gray-300 rounded-xl px-5 py-4">
         <div>
-          <Link href="/generate" style={ombre(0, 8)} className="inline-block border-2 px-4 py-2 rounded-lg text-sm font-semibold hover:brightness-110 transition mb-3">← Generate Lesson</Link>
+          <Link href="/generate" style={ombre(0, 7)} className="inline-block border-2 px-4 py-2 rounded-lg text-sm font-semibold hover:brightness-110 transition mb-3">← Generate Lesson</Link>
           <h1 className="text-2xl font-bold text-gray-900">Saved Lessons</h1>
           <p className="text-sm text-gray-500 mt-0.5">{lessons.length} lesson{lessons.length !== 1 ? 's' : ''} saved</p>
           <p className="text-sm text-gray-500 font-medium mt-1">worduplessongenerator.com &nbsp;·&nbsp; wordups2c@gmail.com</p>
@@ -336,20 +336,19 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
           {[
             { href: '/generate', label: '+ New Lesson' },
             { href: '/submit', label: 'Submit a Lesson' },
-            { href: '/type-to-talk', label: 'Type to Talk' },
             { href: '/type-to-talk/conversation', label: 'Tablet to Tablet' },
             { href: '/ocular-motor-games', label: '👀 Ocular Motor Games' },
             { href: '/motor-planning', label: '🖐️ Motor Planning Exercises' },
             { href: '/at-home', label: '🏠 At-Home Activities' },
           ].map((b, i) => (
-            <Link key={b.href} href={b.href} style={ombre(i, 8)}
+            <Link key={b.href} href={b.href} style={ombre(i, 7)}
               className="border-2 px-4 py-2 rounded-lg text-sm font-semibold hover:brightness-110 transition text-center">
               {b.label}
             </Link>
           ))}
           <button
             onClick={() => setShowSuggest(true)}
-            style={ombre(7, 8)}
+            style={ombre(6, 7)}
             className="border-2 px-4 py-2 rounded-lg text-sm font-semibold hover:brightness-110 transition text-center"
           >
             Suggest Edits
@@ -401,7 +400,7 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-medium text-gray-900">{lesson.title}</span>
                   {lesson.verified && (
-                    <span className="inline-flex items-center gap-1 bg-green-50 border border-green-300 text-green-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">✓ Verified</span>
+                    <span className="inline-flex items-center gap-1 bg-[#C9A435] border border-[#ab8b2d] text-[#2a1f17] text-[10px] font-semibold px-2 py-0.5 rounded-full">✓ Verified</span>
                   )}
                 </div>
                 <div className="text-sm text-gray-500 mt-0.5 flex gap-2 flex-wrap items-center">

@@ -44,7 +44,7 @@ export default function BackfillButton() {
       <button
         onClick={run}
         disabled={status === 'running' || status === 'done'}
-        className="bg-pink-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-pink-600 disabled:opacity-50 transition-colors"
+        className="bg-[#2a1f17] text-[#fdf9f4] hover:bg-[#5a4a3a] px-4 py-2 rounded-lg text-sm font-semibold disabled:opacity-50 transition-colors"
       >
         {status === 'idle' && 'Run Backfill'}
         {status === 'running' && 'Running… (may take a minute)'}
