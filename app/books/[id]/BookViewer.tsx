@@ -14,14 +14,15 @@ function PageCard({ book, index }: { book: Book; index: number }) {
     <div className="bg-white rounded-2xl shadow-2xl w-full h-full flex flex-col items-center justify-center p-4 overflow-hidden">
       {imageUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={imageUrl} alt={isCover ? book.title : `Page ${index}`} className="max-w-full max-h-[75%] object-contain rounded-lg" draggable={false} />
-      ) : (
+        <img src={imageUrl} alt={isCover ? book.title : `Page ${index}`} className={`max-w-full object-contain rounded-lg ${isCover ? 'max-h-[60%]' : 'max-h-[75%]'}`} draggable={false} />
+      ) : !isCover ? (
         <div className="text-gray-300 text-sm">No image</div>
-      )}
+      ) : null}
 
-      {isCover && !imageUrl && (
+      {/* The cover always shows the title (with the cover picture above it, if there is one). */}
+      {isCover && (
         <div className="text-center mt-4 px-6">
-          <h1 className="text-gray-900 text-2xl font-bold">{book.title}</h1>
+          <h1 className={`text-gray-900 font-bold ${imageUrl ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'}`}>{book.title}</h1>
           {book.subtitle && <p className="text-gray-500 text-sm mt-1">{book.subtitle}</p>}
           {book.author && <p className="text-gray-400 text-xs mt-2">by {book.author}</p>}
         </div>

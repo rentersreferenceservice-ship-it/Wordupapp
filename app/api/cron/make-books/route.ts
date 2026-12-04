@@ -83,7 +83,8 @@ export async function GET(req: NextRequest) {
   if (!lesson) return Response.json({ skipped: nextId })
   try {
     const draft = await writeBookFromLesson(lesson)
-    const book = await createBook(OWNER, { title: draft.title, ageGroup: lesson.ageGroup })
+    // The cover shows the lesson's own title.
+    const book = await createBook(OWNER, { title: lesson.title, ageGroup: lesson.ageGroup })
     await updateBook(book.id, OWNER, { lessonId: lesson.id })
     await updatePages(book.id, OWNER, draft.pages.map(p => ({ imageUrl: '', caption: p.caption, scene: p.scene, look: draft.look })))
     const r = await drawMissing(book.id)
