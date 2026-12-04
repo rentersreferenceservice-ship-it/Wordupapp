@@ -15,7 +15,10 @@ interface ChatMessage {
   at: number
 }
 
+// The name is remembered per conversation (so a reload keeps it), never
+// carried into a new one: tablets get passed between spellers.
 const NAME_KEY = 'tt-chat-name'
+const RECENT_KEY = 'tt-chat-recent-names'
 const DEVICE_KEY = 'tt-chat-device'
 
 function speak(text: string) {
@@ -43,6 +46,7 @@ export default function ConversationClient({ code }: { code: string }) {
   const [deviceId, setDeviceId] = useState<string | null>(null)
   const [name, setName] = useState<string | null>(null)
   const [nameDraft, setNameDraft] = useState('')
+  const [recentNames, setRecentNames] = useState<string[]>([])
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [others, setOthers] = useState<string[]>([])
   const [typingName, setTypingName] = useState<string | null>(null)
@@ -75,8 +79,10 @@ export default function ConversationClient({ code }: { code: string }) {
       setDeviceId(crypto.randomUUID())
     }
     try {
-      const savedName = localStorage.getItem(NAME_KEY)
-      if (savedName) { setName(savedName); setNameDraft(savedName) }
+      const savedName = localStorage.getItem(`${NAME_KEY}-${code}`)
+      if (savedName) setName(savedName)
+      const recent = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]')
+      if (Array.isArray(recent)) setRecentNames(recent.filter((n: unknown) => typeof n === 'string').slice(0, 6))
       const savedMessages = localStorage.getItem(storageKey)
       if (savedMessages) setMessages(JSON.parse(savedMessages))
     } catch {
@@ -163,12 +169,27 @@ export default function ConversationClient({ code }: { code: string }) {
     }
   }, [code, name, deviceId, reconnectAttempt])
 
+  function joinAs(raw: string) {
+    const trimmed = raw.trim()
+    if (!trimmed) return
+    const recent = [trimmed, ...recentNames.filter(n => n.toLowerCase() !== trimmed.toLowerCase())].slice(0, 6)
+    try {
+      localStorage.setItem(`${NAME_KEY}-${code}`, trimmed)
+      localStorage.setItem(RECENT_KEY, JSON.stringify(recent))
+    } catch { /* ignore */ }
+    setRecentNames(recent)
+    setName(trimmed)
+  }
+
   function handleJoin(e: React.FormEvent) {
     e.preventDefault()
-    const trimmed = nameDraft.trim()
-    if (!trimmed) return
-    try { localStorage.setItem(NAME_KEY, trimmed) } catch { /* ignore */ }
-    setName(trimmed)
+    joinAs(nameDraft)
+  }
+
+  function changeName() {
+    try { localStorage.removeItem(`${NAME_KEY}-${code}`) } catch { /* ignore */ }
+    setNameDraft('')
+    setName('')
   }
 
   function handleLiveChange(info: { combinedText: string }) {
@@ -227,14 +248,25 @@ export default function ConversationClient({ code }: { code: string }) {
     return (
       <div className="max-w-md mx-auto px-4 py-16">
         <h1 className="text-xl font-bold text-gray-900 mb-1 text-center">Tablet to Tablet</h1>
-        <p className="text-sm text-gray-500 mb-6 text-center">What&apos;s your name? It shows next to everything you send.</p>
+        <p className="text-lg font-semibold text-gray-800 mb-1 text-center">Who&apos;s spelling on this tablet?</p>
+        <p className="text-sm text-gray-500 mb-5 text-center">The name shows next to everything sent from this tablet.</p>
+        {recentNames.length > 0 && (
+          <div className="mb-4">
+            <p className="text-xs font-semibold text-gray-500 mb-2 text-center">Tap a name</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {recentNames.map(n => (
+                <button key={n} type="button" onClick={() => joinAs(n)} className="px-4 py-2.5 rounded-xl border-2 border-purple-300 text-purple-800 font-semibold hover:bg-purple-50">{n}</button>
+              ))}
+            </div>
+            <p className="text-xs text-gray-400 mt-3 text-center">or type a new name</p>
+          </div>
+        )}
         <form onSubmit={handleJoin} className="space-y-3">
           <input
             type="text"
             value={nameDraft}
             onChange={e => setNameDraft(e.target.value)}
-            placeholder="Your name"
-            autoFocus
+            placeholder="Speller's name"
             className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-purple-500"
           />
           <button type="submit" disabled={!nameDraft.trim()} className="w-full bg-purple-600 text-white py-3 rounded-xl font-semibold hover:bg-purple-700 disabled:opacity-50 transition-colors">
@@ -256,6 +288,7 @@ export default function ConversationClient({ code }: { code: string }) {
               ? <span className="text-green-700">✓ Connected with {others.join(', ')}</span>
               : 'Waiting for the other speller to join…'}
           </p>
+          <p className="text-sm text-gray-600">Spelling as <b>{name}</b> · <button type="button" onClick={changeName} className="text-purple-700 underline">Change</button></p>
         </div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => setShowShare(v => !v)} className="text-sm text-purple-700 border-2 border-purple-600 px-3 py-1.5 rounded-lg hover:bg-purple-50">
