@@ -18,6 +18,8 @@ import StudentDocumentsManager from './StudentDocumentsManager'
 import FormSubmissionsSection from './FormSubmissionsSection'
 import RequestUpdatedInfoButton from './RequestUpdatedInfoButton'
 import StudentProfileSection from './StudentProfileSection'
+import GamesProgressSection from './GamesProgressSection'
+import { getGameResults, getGamesToken } from '@/lib/gameProgress'
 import { getStudentProfile } from '@/lib/intakeStore'
 
 export const dynamic = 'force-dynamic'
@@ -215,6 +217,9 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
 
       {/* Assessment Forms & Documents */}
       <StudentDocumentsManager studentId={id} initialDocs={studentDocs} />
+
+      {/* Games progress + family games link */}
+      <GamesProgressSection studentId={id} studentName={student.name} initialToken={await getGamesToken(id)} results={await getGameResults(id)} />
 
       {/* Session History */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">

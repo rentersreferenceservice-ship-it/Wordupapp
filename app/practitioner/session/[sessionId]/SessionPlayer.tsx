@@ -1,8 +1,9 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { ReadinessPanel, AfterChips, useSessionContext } from '@/app/practitioner/components/SessionContextPanel'
 import { STATE_OPTIONS, type SessionContext } from '@/lib/sessionContext'
+import { GameResultContext, postGameResult, type GameResult } from '@/app/components/gameComplete'
 import { useRouter } from 'next/navigation'
 import type { Lesson, QuestionType } from '@/lib/types'
 import type { SessionResponse, CRP } from '@/lib/practitionerStore'
@@ -207,6 +208,8 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
   const [regArrival, setRegArrival] = useState<string | null>(initialRegulationArrival)
   const [regDeparture, setRegDeparture] = useState<string | null>(initialRegulationDeparture)
   const [ctx, setCtx] = useSessionContext(sessionId, initialContext)
+  // Games finished during the session are saved to this speller's progress.
+  const reportGame = useCallback((r: GameResult) => postGameResult('/api/practitioner/game-results', { ...r, studentId }), [studentId])
   const [crpId, setCrpId] = useState<string | null>(initialCrpId)
   const [addingCrp, setAddingCrp] = useState(false)
   const [newCrpName, setNewCrpName] = useState('')
@@ -918,6 +921,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
   }
 
   return (
+    <GameResultContext.Provider value={reportGame}>
     <main className="min-h-screen bg-gray-50 px-4 py-6">
       <div className="max-w-3xl mx-auto">
 
@@ -1650,6 +1654,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
         </div>
       </div>
     </main>
+    </GameResultContext.Provider>
   )
 }
 

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { GameStyle } from '@/lib/types'
 import BrainBreakGame from './BrainBreakGame'
-import { GameCompleteContext } from './gameComplete'
+import { GameCompleteContext, GameInfoContext } from './gameComplete'
 import { levelsFor } from './gameLevels'
 
 // Plays a game's level ladder: finish a level, then "Next level →". The
@@ -45,7 +45,9 @@ export default function LevelRunner({ game, style = 'playful', start }: { game: 
       <p className="text-center text-sm font-bold text-purple-700 mb-3">Level {k + 1} of {levels.length}</p>
 
       <GameCompleteContext.Provider value={() => setDone(true)}>
-        <BrainBreakGame key={`${k}-${round}`} game={levels[k]} />
+        <GameInfoContext.Provider value={{ game, level: k + 1 }}>
+          <BrainBreakGame key={`${k}-${round}`} game={levels[k]} />
+        </GameInfoContext.Provider>
       </GameCompleteContext.Provider>
 
       {done && (

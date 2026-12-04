@@ -13,8 +13,8 @@ import { playCorrect, playNote, playPop, playWin, playWrong } from './sounds'
 const TARGET_PX: Record<TargetSize, number> = { small: 64, medium: 96, large: 136 }
 const area = 'relative w-full h-[62vh] min-h-[360px] rounded-2xl border-2 overflow-hidden select-none'
 
-function Done({ text }: { text: string }) {
-  useSignalComplete()
+function Done({ text, score }: { text: string; score?: { score: number; total: number } }) {
+  useSignalComplete(score)
   useEffect(() => { playWin() }, [])
   return <p className="text-center text-2xl font-bold text-green-600 mt-4">{text}</p>
 }
@@ -71,7 +71,7 @@ export function BalloonFloat({ count, speed, size, style }: { count: number; spe
     setTimeout(() => setN(v => v + 1), 380)
   }
 
-  if (n >= count) return <Done text={`🎉 You caught ${caught} of ${count} balloons!`} />
+  if (n >= count) return <Done text={`🎉 You caught ${caught} of ${count} balloons!`} score={{ score: caught, total: count }} />
   return (
     <div>
       <Say>Tap each {style === 'grownup' ? 'circle' : 'balloon'} before it floats away!</Say>
@@ -267,7 +267,7 @@ export function TrackBall({ rounds, speed, size, style }: { rounds: number; spee
     setTimeout(() => setRound(r => r + 1), 900)
   }
 
-  if (round >= rounds) return <Done text={`⭐ You got ${points} of ${rounds} points!`} />
+  if (round >= rounds) return <Done text={`⭐ You got ${points} of ${rounds} points!`} score={{ score: points, total: rounds }} />
   return (
     <div>
       <Say>{phase === 'moving' ? 'Tap the ball before it stops!' : phase === 'caught' ? '⭐ Got it — 1 point!' : 'It stopped. Get ready for the next one…'}</Say>

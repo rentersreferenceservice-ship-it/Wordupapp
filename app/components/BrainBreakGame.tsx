@@ -1,7 +1,7 @@
 'use client'
 
-import { useSignalComplete } from './gameComplete'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { GameInfoContext, useSignalComplete } from './gameComplete'
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { playCorrect, playWin, playWrong } from './sounds'
 import type { BrainBreak } from '@/lib/types'
 import EyeHandGameView from './EyeHandGames'
@@ -386,6 +386,16 @@ function TicTacToe({ x, o }: { x: string; o: string }) {
 }
 
 export default function BrainBreakGame({ game }: { game: BrainBreak }) {
+  // Inside a level ladder the runner already says which game and level this is.
+  const outer = useContext(GameInfoContext)
+  return (
+    <GameInfoContext.Provider value={outer ?? { game: game.type }}>
+      <GameView game={game} />
+    </GameInfoContext.Provider>
+  )
+}
+
+function GameView({ game }: { game: BrainBreak }) {
   switch (game.type) {
     case 'hangman': return <WordGuess word={game.word} hint={game.hint} more={game.more} />
     case 'match': return <PictureMatch pairs={game.pairs} />

@@ -6,6 +6,7 @@ import { generateQRDataUrlFromUrl } from '@/lib/qrcode'
 import TypeToTalkSurface from '@/app/components/TypeToTalkSurface'
 import VideoOverlay from '@/app/components/VideoOverlay'
 import { BrainBreakOverlay } from '@/app/components/BrainBreakCard'
+import { GameResultContext, postGameResult, type GameResult } from '@/app/components/gameComplete'
 import type { BrainBreak } from '@/lib/types'
 
 interface LiveQuestion {
@@ -188,7 +189,11 @@ export default function LiveClient({ code }: { code: string }) {
 
   const videoLayer = (
     <>
-      {game && <BrainBreakOverlay game={game} onClose={() => setGame(null)} />}
+      {game && (
+        <GameResultContext.Provider value={(r: GameResult) => postGameResult('/api/type-to-talk/game-results', { ...r, code })}>
+          <BrainBreakOverlay game={game} onClose={() => setGame(null)} />
+        </GameResultContext.Provider>
+      )}
       {video && <VideoOverlay videoId={video.videoId} title={video.title} onClose={() => setVideo(null)} />}
     </>
   )
