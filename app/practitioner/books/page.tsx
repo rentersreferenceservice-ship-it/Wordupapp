@@ -28,6 +28,36 @@ export default async function BooksLibraryPage() {
         </div>
       </div>
 
+      {/* Books made from lessons (overnight or with "Make a flip book") wait here until shared. */}
+      {(() => {
+        const toReview = books.filter(b => b.lessonId && b.visibility === 'private' && b.pages.some(p => p.scene))
+        if (!toReview.length) return null
+        const ready = toReview.filter(b => b.pages.every(p => p.imageUrl))
+        return (
+          <section className="mb-8 border-2 border-amber-300 bg-amber-50 rounded-2xl p-4">
+            <h2 className="text-lg font-bold text-amber-900">📖 New books to review <span className="text-sm font-normal">({ready.length} ready{toReview.length > ready.length ? `, ${toReview.length - ready.length} still being drawn` : ''})</span></h2>
+            <p className="text-sm text-amber-800 mb-3">Flip through each one, redraw any page, then tap <b>Share with families</b>. Families don&apos;t see a book until you share it.</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+              {toReview.map(b => {
+                const done = b.pages.filter(p => p.imageUrl).length
+                return (
+                  <Link key={b.id} href={`/practitioner/books/${b.id}/pictures`} className="group bg-white rounded-xl border border-amber-200 p-2">
+                    <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-1.5 flex items-center justify-center">
+                      {b.coverImageUrl
+                        // eslint-disable-next-line @next/next/no-img-element
+                        ? <img src={b.coverImageUrl} alt={b.title} className="w-full h-full object-cover" />
+                        : <span className="text-xs text-gray-400">Drawing…</span>}
+                    </div>
+                    <p className="text-xs font-semibold text-gray-900 group-hover:text-blue-600 line-clamp-2">{b.title}</p>
+                    <p className="text-[11px] text-gray-500">{done === b.pages.length ? '✓ Ready to review' : `${done} of ${b.pages.length} pictures`}</p>
+                  </Link>
+                )
+              })}
+            </div>
+          </section>
+        )
+      })()}
+
       {books.length === 0 ? (
         <p className="text-sm text-gray-400 text-center py-10">No books yet. Create your first one to get started.</p>
       ) : (
