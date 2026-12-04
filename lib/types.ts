@@ -61,6 +61,8 @@ export type EyeHandGame =
   | { type: 'pattern'; grid: number; squares: number; rounds: number }
   | { type: 'spotdiff'; grid: number; rounds: number; style?: GameStyle }
   | { type: 'reachpoke'; layout: 'three' | 'alphabet' | 'keyboard'; count: number }
+  // Chase It (motor planning): keep a finger on a crawling bug along a path
+  | { type: 'chase'; path: 'straight' | 'wave' | 'zigzag' | 'loop'; speed: GameSpeed; size: TargetSize; trips: number; style?: GameStyle }
   | { type: 'dressup'; scenario: string; distractors: number }
   // Picture Puzzle: a series of levels (more pieces each time). Each level is
   // a bright cartoon scene built from emoji — or a photo (older puzzles).

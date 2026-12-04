@@ -7,6 +7,8 @@ import { youtubeVideoUrl } from '@/lib/qrcode'
 import { BrainBreakOverlay } from '@/app/components/BrainBreakCard'
 import { useTabletConnection } from '@/app/components/TabletConnectionProvider'
 import Link from 'next/link'
+import { savedLevel } from '@/app/components/LevelRunner'
+import type { GameStyle } from '@/lib/types'
 
 // Optional count helper for holds ("Hold 10 seconds") — counts up once a
 // second so the speller and partner can see it. Nothing happens at the end
@@ -152,6 +154,41 @@ function ReachPokeCard() {
   )
 }
 
+function ChaseItCard() {
+  const tablet = useTabletConnection()
+  const [style, setStyle] = useState<GameStyle>('playful')
+  const [start, setStart] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const [sent, setSent] = useState(false)
+  useEffect(() => { setStart(savedLevel('chase', style)) }, [style, playing])
+  const game = { type: 'levels' as const, game: 'chase', style, start }
+  const chip = (on: boolean) => `px-2.5 py-1 rounded-lg text-xs border-2 ${on ? 'bg-blue-600 text-white border-blue-600' : 'bg-white border-gray-200 text-gray-700'}`
+  return (
+    <div className="border-2 border-green-300 bg-green-50 rounded-2xl p-4 space-y-3">
+      <div className="flex items-start justify-between gap-3 flex-wrap">
+        <div>
+          <p className="font-bold text-gray-900">🐞 Chase It</p>
+          <p className="text-sm text-gray-600">A ladybug crawls along a path — keep a finger on it to chase it to the leaf. Lift off and it waits. 10 levels: straight, wavy, zigzag and loops, getting smaller and faster.</p>
+        </div>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => setPlaying(true)} className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-700">▶ Play here</button>
+          {tablet.code && (
+            <button type="button" onClick={() => { tablet.sendGame(game); setSent(true); setTimeout(() => setSent(false), 1500) }}
+              className="bg-white text-purple-700 border-2 border-purple-300 px-4 py-2 rounded-lg text-sm font-semibold">{sent ? '✓ Sent' : '📲 Send to tablet'}</button>
+          )}
+        </div>
+      </div>
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="text-xs font-semibold text-gray-500 w-14">For</span>
+        <button type="button" className={chip(style === 'playful')} onClick={() => setStyle('playful')}>Kids (bugs)</button>
+        <button type="button" className={chip(style === 'grownup')} onClick={() => setStyle('grownup')}>Teens &amp; adults (dot)</button>
+        {start > 0 && <span className="text-xs text-gray-500">Starts at level {start + 1}</span>}
+      </div>
+      {playing && <BrainBreakOverlay game={game} onClose={() => setPlaying(false)} />}
+    </div>
+  )
+}
+
 export default function MotorPlanningLibrary() {
   const [warmUp, setWarmUp] = useState(false)
   const [big, setBig] = useState<MotorExercise | null>(null)
@@ -170,6 +207,7 @@ export default function MotorPlanningLibrary() {
       </div>
 
       <ReachPokeCard />
+      <ChaseItCard />
 
       {MOTOR_GROUPS.map(group => (
         <section key={group.key}>

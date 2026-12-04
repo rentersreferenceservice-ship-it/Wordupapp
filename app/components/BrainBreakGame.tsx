@@ -34,6 +34,7 @@ export const BRAIN_BREAK_NAMES: Record<BrainBreak['type'], string> = {
   pattern: 'Copy the Pattern',
   spotdiff: 'Spot the Difference',
   reachpoke: 'Reach & Poke',
+  chase: 'Chase It',
   puzzle: 'Picture Puzzle',
   levels: 'Levels',
   dressup: 'Dress for the Day',

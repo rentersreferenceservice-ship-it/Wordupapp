@@ -29,6 +29,12 @@ export const MATCH_SETS: { label: string; pairs: { a: string; aLabel: string; b:
 export function levelsFor(game: string, style: GameStyle = 'playful'): BrainBreak[] {
   const grown = style === 'grownup'
   switch (game) {
+    case 'chase':
+      // Big, slow and straight first; then wavy, zigzag and loop paths with
+      // smaller, faster bugs.
+      return ([['straight', 'slow', 'large'], ['wave', 'slow', 'large'], ['zigzag', 'slow', 'large'], ['straight', 'medium', 'medium'], ['wave', 'medium', 'medium'],
+        ['zigzag', 'medium', 'medium'], ['loop', 'slow', 'medium'], ['wave', 'medium', 'small'], ['zigzag', 'fast', 'small'], ['loop', 'fast', 'small']] as const)
+        .map(([path, speed, size]) => ({ type: 'chase', path, speed, size, trips: 3, style }))
     case 'cardmatch':
       return [2, 3, 4, 5, 6, 7, 8, 9, 10].map(pairs => ({ type: 'cardmatch', pairs, style }))
     case 'bubbles':

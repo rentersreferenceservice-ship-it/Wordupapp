@@ -3,6 +3,7 @@
 import { useSignalComplete } from './gameComplete'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { playCorrect, playPop, playWin, playWrong } from './sounds'
+import ChaseIt from './ChaseIt'
 import type { EyeHandGame, GameSpeed, GameStyle, PuzzleLevel, PuzzleScene, TargetSize } from '@/lib/types'
 
 // Eye-hand (oculomotor) practice for spellers. Tap-only, no timers, no
@@ -924,6 +925,7 @@ export default function EyeHandGameView({ game }: { game: EyeHandGame }) {
     case 'pattern': return <CopyPattern grid={game.grid} squares={game.squares} rounds={game.rounds} />
     case 'spotdiff': return <SpotDiff grid={game.grid} rounds={game.rounds} style={game.style} />
     case 'reachpoke': return <ReachPoke layout={game.layout} count={game.count} />
+    case 'chase': return <ChaseIt path={game.path} speed={game.speed} size={game.size} trips={game.trips} style={game.style} />
     case 'puzzle': return <PicturePuzzle levels={game.levels?.length ? game.levels : [{ grid: game.grid ?? 3, imageUrl: game.imageUrl }]} ghost={game.ghost} />
   }
 }
