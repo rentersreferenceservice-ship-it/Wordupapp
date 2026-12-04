@@ -62,7 +62,9 @@ export default async function PractitionerDashboard() {
 
   const hdrs = await headers()
   const shareBaseUrl = `${hdrs.get('x-forwarded-proto') ?? 'https'}://${hdrs.get('host') ?? 'wordups2c.com'}`
-  const typeToTalkShareUrl = `${shareBaseUrl}/type-to-talk`
+  // The public library's front page: lessons, the lesson generator, Type to
+  // Talk, the games and at-home activities are all one tap from there.
+  const typeToTalkShareUrl = `${shareBaseUrl}/lessons`
   const typeToTalkQrDataUrl = await generateQRDataUrlFromUrl(typeToTalkShareUrl).catch(() => null)
 
   return (
@@ -131,21 +133,21 @@ export default async function PractitionerDashboard() {
       {/* Share Type to Talk */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5 mb-8 flex items-center gap-4 flex-wrap">
         {typeToTalkQrDataUrl && (
-          <a href={typeToTalkShareUrl} className="shrink-0" title="Open Type to Talk">
+          <a href={typeToTalkShareUrl} className="shrink-0" title="Open the public library">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={typeToTalkQrDataUrl} alt="QR code linking to the free Type to Talk tool — tap to open, or scan with a camera" width={80} height={80} className="bg-white rounded-lg border border-gray-100 hover:border-purple-400 transition-colors" />
+            <img src={typeToTalkQrDataUrl} alt="QR code linking to the free Word Up library — tap to open, or scan with a camera" width={80} height={80} className="bg-white rounded-lg border border-gray-100 hover:border-purple-400 transition-colors" />
           </a>
         )}
         <div className="flex-1 min-w-[220px]">
-          <p className="text-sm font-semibold text-gray-700">Share Type to Talk with a family</p>
-          <p className="text-xs text-gray-400 mt-0.5">Free, no account needed. Tap the code, scan it, or send the link — it opens the writing surface directly on their device.</p>
+          <p className="text-sm font-semibold text-gray-700">Share the Word Up library with a family</p>
+          <p className="text-xs text-gray-400 mt-0.5">Free, no account needed. Opens the public lesson library, with the lesson generator, Type to Talk, the games and at-home activities one tap away.</p>
         </div>
         <div className="flex items-center gap-2">
           <CopyLinkButton url={typeToTalkShareUrl} />
           {typeToTalkQrDataUrl && (
             <a
               href={typeToTalkQrDataUrl}
-              download="type-to-talk-qr.png"
+              download="word-up-library-qr.png"
               className="bg-gray-100 text-gray-700 border-2 border-purple-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors whitespace-nowrap"
             >
               Save QR Code
