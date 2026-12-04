@@ -24,6 +24,12 @@ function isYoung(ageGroup: string): boolean {
   return /young children|6.8/i.test(ageGroup)
 }
 
+// Word Guess words stay short so the game is about guessing letters, not
+// puzzling over a long, hard word.
+function guessMaxLength(ageGroup: string): number {
+  return [5, 6, 7, 8][ageLevel(ageGroup)]
+}
+
 function maxWordLength(ageGroup: string): number {
   if (isYoung(ageGroup)) return 5
   if (/children|9.11/i.test(ageGroup)) return 7
@@ -68,7 +74,7 @@ function ocularMotorOptions(ageGroup: string): EyeHandGame[] {
   ]
 }
 
-async function topicEmoji(lesson: Lesson, guessWord?: string): Promise<{ pairs: { a: string; aLabel: string; b: string; bLabel: string }[]; x: string; o: string; clue?: string; puzzle?: string[] } | null> {
+async function topicEmoji(lesson: Lesson, guessWords: string[] = []): Promise<{ pairs: { a: string; aLabel: string; b: string; bLabel: string }[]; x: string; o: string; clues: (string | undefined)[]; puzzle?: string[] } | null> {
   try {
     const client = new Anthropic()
     const message = await client.messages.create({
@@ -81,18 +87,19 @@ async function topicEmoji(lesson: Lesson, guessWord?: string): Promise<{ pairs: 
 1. A picture-matching game: ${isYoung(lesson.ageGroup) ? 4 : 5} pairs of things that go together and relate to the topic (like a fire truck 🚒 and a firefighter helmet ⛑️). Each side is ONE emoji plus a 1–3 word label. Use common emoji that display on phones and tablets.
 2. Two different topic emoji to use instead of X and O in tic-tac-toe.
 3. A picture puzzle: 3 different single emoji of one clear, recognizable object each, closely tied to the lesson topic (e.g. for fire safety: "🚒","🧯","👩‍🚒"). Each will be shown very large.
-4. A word-guessing game for the word "${guessWord ?? ''}": write ONE short clue (under 15 words) that helps a ${lesson.ageGroup} student guess it, using what the lesson teaches. Never use the word itself or a form of it in the clue.
+4. A word-guessing game for these words, in order: ${guessWords.map(w => `"${w}"`).join(', ') || '(none)'}. For EACH word write ONE short, simple clue (under 12 words) in plain everyday language a ${lesson.ageGroup} student will understand easily — no hard vocabulary, no riddles. Never use the word itself or a form of it in its clue.
 
 Reply with ONLY JSON in this shape:
-{"pairs":[{"a":"🚒","aLabel":"Fire truck","b":"⛑️","bLabel":"Helmet"}],"x":"🦖","o":"🌋","clue":"Lizards lie on a warm one of these to soak up the sun.","puzzle":["🦎","🌵","☀️"]}`,
+{"pairs":[{"a":"🚒","aLabel":"Fire truck","b":"⛑️","bLabel":"Helmet"}],"x":"🦖","o":"🌋","clues":["Lizards lie on this to get warm."],"puzzle":["🦎","🌵","☀️"]}`,
       }],
     })
     const text = message.content.filter((b): b is Anthropic.TextBlock => b.type === 'text').map(b => b.text).join('')
     const json = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1))
     if (!Array.isArray(json.pairs) || json.pairs.length < 3 || !json.x || !json.o) return null
-    const clue = typeof json.clue === 'string' && guessWord && !json.clue.toUpperCase().includes(guessWord) ? json.clue.trim() : undefined
+    const rawClues: unknown[] = Array.isArray(json.clues) ? json.clues : [json.clue]
+    const clues = guessWords.map((w, i) => { const c = rawClues[i]; return typeof c === 'string' && c.trim() && !c.toUpperCase().includes(w) ? c.trim() : undefined })
     const puzzle = Array.isArray(json.puzzle) ? json.puzzle.filter((e: unknown) => typeof e === 'string' && e.trim()).slice(0, 3) : undefined
-    return { pairs: json.pairs.slice(0, 6), x: String(json.x), o: String(json.o), clue, puzzle }
+    return { pairs: json.pairs.slice(0, 6), x: String(json.x), o: String(json.o), clues, puzzle }
   } catch {
     return null
   }
@@ -117,17 +124,22 @@ function wordClue(lesson: Lesson, word: string, aiClue?: string): string {
 export async function addBrainBreaks(lesson: Lesson): Promise<Lesson> {
   const maxLen = maxWordLength(lesson.ageGroup)
   const words = keywordsOf(lesson).filter(w => w.length <= maxLen)
-  // Random word (4+ letters when possible) so lessons don't all guess the first keyword.
-  const longWords = words.filter(w => w.length >= 4)
-  const pool = longWords.length ? longWords : words
-  const hangmanWord = pool.length ? pool[Math.floor(Math.random() * pool.length)] : undefined
-  const emoji = await topicEmoji(lesson, hangmanWord)
+  // Word Guess: two short, simple words from the lesson — Level 1 the
+  // shorter one, Level 2 a little longer. Random so lessons vary.
+  const guessPool = words.filter(w => w.length >= 3 && w.length <= guessMaxLength(lesson.ageGroup))
+  const shuffled = [...guessPool].sort(() => Math.random() - 0.5)
+  const guessWords = shuffled.slice(0, 2).sort((a, b) => a.length - b.length)
+  const hangmanWord = guessWords[0]
+  const emoji = await topicEmoji(lesson, guessWords)
 
   const options: BrainBreak[] = []
-  if (hangmanWord) options.push({ type: 'hangman', word: hangmanWord, hint: wordClue(lesson, hangmanWord, emoji?.clue) })
+  if (hangmanWord) {
+    const more = guessWords.slice(1).map((w, i) => ({ word: w, hint: wordClue(lesson, w, emoji?.clues[i + 1]) }))
+    options.push({ type: 'hangman', word: hangmanWord, hint: wordClue(lesson, hangmanWord, emoji?.clues[0]), ...(more.length ? { more } : {}) })
+  }
   if (emoji) options.push({ type: 'match', pairs: emoji.pairs })
   // 3-letter words only for little ones; for older spellers they're mostly abbreviations.
-  const searchWords = words.filter(w => w !== hangmanWord && (isYoung(lesson.ageGroup) || w.length >= 4)).slice(0, isYoung(lesson.ageGroup) ? 4 : 6)
+  const searchWords = words.filter(w => !guessWords.includes(w) && (isYoung(lesson.ageGroup) || w.length >= 4)).slice(0, isYoung(lesson.ageGroup) ? 4 : 6)
   if (searchWords.length >= 3) {
     options.push({ type: 'wordsearch', words: searchWords, size: isYoung(lesson.ageGroup) ? 7 : Math.min(12, Math.max(9, ...searchWords.map(w => w.length + 1))) })
   }
@@ -168,6 +180,6 @@ export async function addBrainBreaks(lesson: Lesson): Promise<Lesson> {
 
 // For lessons whose Word Guess was made before clues existed.
 export async function wordGuessClue(lesson: Lesson, word: string): Promise<string> {
-  const emoji = await topicEmoji(lesson, word)
-  return wordClue(lesson, word, emoji?.clue)
+  const emoji = await topicEmoji(lesson, [word])
+  return wordClue(lesson, word, emoji?.clues[0])
 }

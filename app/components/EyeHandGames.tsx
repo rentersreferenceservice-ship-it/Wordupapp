@@ -1,7 +1,8 @@
 'use client'
 
 import { useSignalComplete } from './gameComplete'
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { playCorrect, playPop, playWin, playWrong } from './sounds'
 import type { EyeHandGame, GameSpeed, GameStyle, PuzzleLevel, PuzzleScene, TargetSize } from '@/lib/types'
 
 // Eye-hand (oculomotor) practice for spellers. Tap-only, no timers, no
@@ -13,6 +14,7 @@ const MOVE_SECONDS: Record<GameSpeed, number> = { slow: 3, medium: 2, fast: 1.2 
 
 function Done({ text }: { text: string }) {
   useSignalComplete()
+  useEffect(() => { playWin() }, [])
   return <p className="text-center text-2xl font-bold text-green-600 mt-4">{text}</p>
 }
 
@@ -56,25 +58,6 @@ function Target({ x, y, px, emoji, onTap, glow, transitionSeconds, onArrive }: {
 }
 
 // ── Pop the Bubbles: one at a time, each in a new spot ───────────────────
-// Short soft "pop" — auditory feedback (the A in VAKT). Silently skipped if
-// the browser has no audio.
-function playPop() {
-  try {
-    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-    const ctx = new AC()
-    const osc = ctx.createOscillator()
-    const gain = ctx.createGain()
-    osc.frequency.setValueAtTime(700, ctx.currentTime)
-    osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.12)
-    gain.gain.setValueAtTime(0.25, ctx.currentTime)
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15)
-    osc.connect(gain).connect(ctx.destination)
-    osc.start()
-    osc.stop(ctx.currentTime + 0.16)
-    osc.onended = () => ctx.close()
-  } catch {}
-}
-
 function Bubbles({ count, size, style }: { count: number; size: TargetSize; style?: GameStyle }) {
   const px = TARGET_PX[size]
   const [n, setN] = useState(0)
@@ -125,6 +108,7 @@ function FollowStar({ count, size, speed }: { count: number; size: TargetSize; s
   const [arrived, setArrived] = useState(true)
   function tap() {
     if (!arrived) return // still moving: just keep watching, no penalty
+    playCorrect()
     setN(v => v + 1)
     setArrived(false)
     setSpot(s => randomSpot(px, s))
@@ -154,7 +138,7 @@ function LeftRight({ count, size, style }: { count: number; size: TargetSize; st
       <Progress done={n} total={count} />
       <div className={area}>
         <Target x={left ? 9 : 91} y={y} px={px} emoji={style === 'grownup' ? (left ? '🔵' : '🟠') : (left ? '🐸' : '🦋')}
-          onTap={() => { setN(v => v + 1); setY(15 + Math.random() * 70) }} />
+          onTap={() => { playCorrect(); setN(v => v + 1); setY(15 + Math.random() * 70) }} />
       </div>
     </div>
   )
@@ -184,8 +168,8 @@ function Dots({ count, size, mode }: { count: number; size: TargetSize; mode: 'n
   const [next, setNext] = useState(0)
   const [shake, setShake] = useState<number | null>(null)
   function tap(i: number) {
-    if (i === next) setNext(v => v + 1)
-    else if (i > next) { setShake(i); setTimeout(() => setShake(null), 500) }
+    if (i === next) { playCorrect(); setNext(v => v + 1) }
+    else if (i > next) { playWrong(); setShake(i); setTimeout(() => setShake(null), 500) }
   }
   return (
     <div>
@@ -224,8 +208,8 @@ function FindLetter({ count, board }: { count: number; board: 'three' | 'alphabe
   const rows = board === 'keyboard' ? KEY_ROWS : board === 'alphabet' ? ALPHA_ROWS : [THREE_BOARDS.find(b => b.includes(target))!]
   function tap(l: string) {
     if (right) return
-    if (l === target) { setRight(l); setTimeout(() => { setRight(null); setN(v => v + 1) }, 500) }
-    else { setWrong(l); setTimeout(() => setWrong(null), 500) }
+    if (l === target) { playCorrect(); setRight(l); setTimeout(() => { setRight(null); setN(v => v + 1) }, 500) }
+    else { playWrong(); setWrong(l); setTimeout(() => setWrong(null), 500) }
   }
   return (
     <div>
@@ -272,8 +256,8 @@ function CardMatch({ pairs, style }: { pairs: number; style?: GameStyle }) {
     if (picked === null) { setPicked(id); return }
     if (picked === id) { setPicked(null); return }
     const a = cards.find(c => c.id === picked)!, b = cards.find(c => c.id === id)!
-    if (a.f === b.f) { setMatched(m => [...m, a.id, b.id]); setPicked(null) }
-    else { setWrong([picked, id]); setTimeout(() => { setWrong([]); setPicked(null) }, 600) }
+    if (a.f === b.f) { playCorrect(); setMatched(m => [...m, a.id, b.id]); setPicked(null) }
+    else { playWrong(); setWrong([picked, id]); setTimeout(() => { setWrong([]); setPicked(null) }, 600) }
   }
 
   return (
@@ -428,8 +412,8 @@ function NumberGrid({ grid, mode }: { grid: number; mode: 'numbers' | 'letters' 
   const [next, setNext] = useState(0)
   const [shake, setShake] = useState<number | null>(null)
   function tap(i: number) {
-    if (i === next) setNext(v => v + 1)
-    else if (i > next) { setShake(i); setTimeout(() => setShake(null), 500) }
+    if (i === next) { playCorrect(); setNext(v => v + 1) }
+    else if (i > next) { playWrong(); setShake(i); setTimeout(() => setShake(null), 500) }
   }
   return (
     <div>
@@ -466,8 +450,8 @@ function OddOneOut({ grid, rounds, style }: { grid: number; rounds: number; styl
   if (round >= rounds) return <Done text="🎉 Sharp eyes!" />
   function tap(i: number) {
     if (found) return
-    if (i === puzzle.at) { setFound(true); setTimeout(() => { setFound(false); setRound(v => v + 1) }, 600) }
-    else { setWrong(i); setTimeout(() => setWrong(null), 500) }
+    if (i === puzzle.at) { playCorrect(); setFound(true); setTimeout(() => { setFound(false); setRound(v => v + 1) }, 600) }
+    else { playWrong(); setWrong(i); setTimeout(() => setWrong(null), 500) }
   }
   return (
     <div>
@@ -522,6 +506,7 @@ function CupShuffle({ cups, swaps, speed, rounds, style }: { cups: number; swaps
     if (phase !== 'guess') return
     setPicked(cupId)
     setPhase('reveal')
+    if (cupId === 0) playCorrect(); else playWrong()
   }
 
   function nextRound() {
@@ -580,8 +565,8 @@ function FindAll({ grid, targets, style }: { grid: number; targets: number; styl
   const [wrong, setWrong] = useState<number | null>(null)
   function tap(i: number) {
     if (found.includes(i)) return
-    if (board.cells[i] === board.set.target) setFound(f => [...f, i])
-    else { setWrong(i); setTimeout(() => setWrong(null), 500) }
+    if (board.cells[i] === board.set.target) { playCorrect(); setFound(f => [...f, i]) }
+    else { playWrong(); setWrong(i); setTimeout(() => setWrong(null), 500) }
   }
   const left = board.count - found.length
   return (
@@ -620,10 +605,11 @@ function CopyPattern({ grid, squares, rounds }: { grid: number; squares: number;
   function tap(i: number) {
     if (phase !== 'tap' || hits.includes(i) || complete) return
     if (pattern.has(i)) {
+      playCorrect()
       const next = [...hits, i]
       setHits(next)
       if (next.length === pattern.size) setTimeout(() => { setRound(r => r + 1); setPhase('look'); setHits([]) }, 800)
-    } else { setMiss(i); setTimeout(() => setMiss(null), 500) }
+    } else { playWrong(); setMiss(i); setTimeout(() => setMiss(null), 500) }
   }
 
   if (round >= rounds) return <Done text="🎉 Great memory!" />
@@ -673,8 +659,8 @@ function SpotDiff({ grid, rounds, style }: { grid: number; rounds: number; style
   const [wrong, setWrong] = useState<string | null>(null)
   function tap(side: string, i: number) {
     if (found) return
-    if (i === puzzle.at) { setFound(true); setTimeout(() => { setFound(false); setRound(r => r + 1) }, 900) }
-    else { setWrong(`${side}${i}`); setTimeout(() => setWrong(null), 500) }
+    if (i === puzzle.at) { playCorrect(); setFound(true); setTimeout(() => { setFound(false); setRound(r => r + 1) }, 900) }
+    else { playWrong(); setWrong(`${side}${i}`); setTimeout(() => setWrong(null), 500) }
   }
   if (round >= rounds) return <Done text="🎉 Eagle eyes!" />
   const panel = (side: string, cells: string[]) => (
@@ -728,9 +714,10 @@ function ReachPoke({ layout, count }: { layout: 'three' | 'alphabet' | 'keyboard
   function poke(l: string) {
     if (hit) return
     if (l === target.l) {
+      playCorrect()
       setHit(true)
       setTimeout(() => { setHit(false); setN(v => v + 1); setTarget(t => pickFar(t)) }, 450)
-    } else { setMiss(l); setTimeout(() => setMiss(null), 400) }
+    } else { playWrong(); setMiss(l); setTimeout(() => setMiss(null), 400) }
   }
 
   if (n >= count) return <Done text="🎉 Great reaching!" />
@@ -835,10 +822,11 @@ function PuzzleLevelView({ level, ghost, onDone }: { level: PuzzleLevel; ghost?:
 
   function tryPlace(piece: number, slot: number) {
     if (piece === slot) {
+      playCorrect()
       const next = [...placed, piece]
       setPlaced(next); setSelected(null)
       if (next.length === total) onDone()
-    } else { setWrong(piece); setTimeout(() => setWrong(null), 500) }
+    } else { playWrong(); setWrong(piece); setTimeout(() => setWrong(null), 500) }
   }
 
   function slotAt(x: number, y: number): number | null {

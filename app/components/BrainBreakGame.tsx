@@ -2,6 +2,7 @@
 
 import { useSignalComplete } from './gameComplete'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { playCorrect, playWin, playWrong } from './sounds'
 import type { BrainBreak } from '@/lib/types'
 import EyeHandGameView from './EyeHandGames'
 import DressUp from './DressUp'
@@ -51,52 +52,89 @@ function shuffle<T>(items: T[]): T[] {
 
 function Done({ text }: { text: string }) {
   useSignalComplete()
+  useEffect(() => { playWin() }, [])
   return <p className="text-center text-2xl font-bold text-green-600 mt-4">{text}</p>
 }
 
-// ── Word Guess (hangman, shown as balloons popping) ──────────────────────
-function WordGuess({ word, hint }: { word: string; hint: string }) {
-  const target = word.toUpperCase()
+// ── Word Guess: guess the word one letter at a time ─────────────────────
+// Kept simple for spellers: clear directions, a set number of chances, and
+// levels. Spell the word before the chances run out to go to the next
+// level; run out and that same word starts over (the answer isn't shown).
+const CHANCES = 6
+
+function WordGuess({ word, hint, more }: { word: string; hint: string; more?: { word: string; hint: string }[] }) {
+  const levels = [{ word, hint }, ...(more ?? [])]
+  const [level, setLevel] = useState(0)
   const [guessed, setGuessed] = useState<string[]>([])
-  const MAX_MISSES = 6
+  const target = levels[level].word.toUpperCase()
   const misses = guessed.filter(l => !target.includes(l)).length
-  const won = target.split('').every(l => guessed.includes(l))
-  const lost = misses >= MAX_MISSES
+  const left = CHANCES - misses
+  const won = target.split('').every(l => !/[A-Z]/.test(l) || guessed.includes(l))
+  const lost = left <= 0
   const over = won || lost
+  const lastLevel = level === levels.length - 1
+
+  function guess(l: string) {
+    if (over || guessed.includes(l)) return
+    if (target.includes(l)) playCorrect(); else playWrong()
+    setGuessed(g => [...g, l])
+  }
 
   return (
-    <div className="space-y-5">
-      <p className="text-center text-gray-500">{hint}</p>
-      <p className="text-center text-4xl tracking-widest" aria-label={`${MAX_MISSES - misses} balloons left`}>
-        {'🎈'.repeat(MAX_MISSES - misses)}<span className="opacity-20">{'🎈'.repeat(misses)}</span>
-      </p>
+    <div className="space-y-4">
+      {levels.length > 1 && <p className="text-center text-sm font-bold text-purple-700">Level {level + 1} of {levels.length}</p>}
+      <p className="text-center text-lg font-semibold text-gray-800">Guess the word. Tap one letter at a time.</p>
+      <p className="text-center text-gray-600"><b>Clue:</b> {levels[level].hint}</p>
+      <div className="text-center">
+        <p className="text-4xl tracking-widest" aria-hidden>
+          {'🎈'.repeat(Math.max(0, left))}<span className="opacity-20">{'🎈'.repeat(Math.min(CHANCES, misses))}</span>
+        </p>
+        <p className="text-base font-semibold text-gray-700 mt-1">{Math.max(0, left)} {left === 1 ? 'chance' : 'chances'} left</p>
+      </div>
       <div className="flex justify-center gap-2 flex-wrap">
         {target.split('').map((l, i) => (
           <span key={i} className="w-10 h-12 sm:w-12 sm:h-14 border-b-4 border-gray-700 text-3xl font-bold flex items-end justify-center">
-            {guessed.includes(l) || lost ? l : ''}
+            {guessed.includes(l) || !/[A-Z]/.test(l) ? l : ''}
           </span>
         ))}
       </div>
-      {won && <Done text={`🎉 You spelled ${target}!`} />}
-      {lost && <p className="text-center text-xl text-gray-600">The word was <b>{target}</b>. Nice try!</p>}
-      <div className="grid grid-cols-7 gap-2 max-w-lg mx-auto">
-        {ALPHABET.map(l => {
-          const used = guessed.includes(l)
-          return (
-            <button
-              key={l}
-              type="button"
-              disabled={used || over}
-              onClick={() => setGuessed(g => [...g, l])}
-              className={`h-12 sm:h-14 rounded-xl text-xl font-bold border-2 transition-colors ${
-                !used ? 'bg-white border-gray-300 hover:bg-blue-50' : target.includes(l) ? 'bg-green-100 border-green-400 text-green-700' : 'bg-gray-100 border-gray-200 text-gray-300'
-              }`}
-            >
-              {l}
-            </button>
-          )
-        })}
-      </div>
+
+      {won && lastLevel && <Done text={`🎉 You got it — ${target}!`} />}
+      {won && !lastLevel && (
+        <div className="text-center space-y-2">
+          <p className="text-2xl font-bold text-green-600">🎉 You got it — {target}!</p>
+          <button type="button" onClick={() => { setLevel(v => v + 1); setGuessed([]) }}
+            className="px-6 py-3 rounded-xl bg-purple-600 text-white text-lg font-semibold">Go to Level {level + 2} →</button>
+        </div>
+      )}
+      {lost && (
+        <div className="text-center space-y-2">
+          <p className="text-xl font-semibold text-gray-700">Out of chances. Let&apos;s try this word again!</p>
+          <button type="button" onClick={() => setGuessed([])}
+            className="px-6 py-3 rounded-xl bg-blue-600 text-white text-lg font-semibold">↻ Try again</button>
+        </div>
+      )}
+
+      {!over && (
+        <div className="grid grid-cols-7 gap-2 max-w-lg mx-auto">
+          {ALPHABET.map(l => {
+            const used = guessed.includes(l)
+            return (
+              <button
+                key={l}
+                type="button"
+                disabled={used}
+                onClick={() => guess(l)}
+                className={`h-12 sm:h-14 rounded-xl text-xl font-bold border-2 transition-colors ${
+                  !used ? 'bg-white border-gray-300 hover:bg-blue-50' : target.includes(l) ? 'bg-green-100 border-green-400 text-green-700' : 'bg-gray-100 border-gray-200 text-gray-300'
+                }`}
+              >
+                {l}
+              </button>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }
@@ -141,8 +179,8 @@ function PictureMatch({ pairs }: { pairs: { a: string; aLabel: string; b: string
 
   function tryMatch(i: number, from = picked) {
     if (from === null || matched.includes(i)) return
-    if (from === i) { setMatched(m => [...m, i]); setPicked(null) }
-    else { setWrong(i); setTimeout(() => setWrong(null), 600) }
+    if (from === i) { playCorrect(); setMatched(m => [...m, i]); setPicked(null) }
+    else { playWrong(); setWrong(i); setTimeout(() => setWrong(null), 600) }
   }
 
   const card = 'w-full flex items-center gap-3 px-3 py-3 rounded-2xl border-4 text-left transition-colors'
@@ -252,8 +290,8 @@ function WordSearch({ words, size }: { words: string[]; size: number }) {
       const a = p.cells[0], b = p.cells[p.cells.length - 1]
       return (a[0] === y0 && a[1] === x0 && b[0] === y && b[1] === x) || (b[0] === y0 && b[1] === x0 && a[0] === y && a[1] === x)
     })
-    if (hit && !found.includes(hit.word)) setFound(f => [...f, hit.word])
-    else if (!(y0 === y && x0 === x)) { setMiss(true); setTimeout(() => setMiss(false), 600) }
+    if (hit && !found.includes(hit.word)) { playCorrect(); setFound(f => [...f, hit.word]) }
+    else if (!(y0 === y && x0 === x)) { playWrong(); setMiss(true); setTimeout(() => setMiss(false), 600) }
   }
 
   if (!grid.length) return <p className="text-center text-gray-500">Couldn&apos;t build this puzzle — try another break.</p>
@@ -340,7 +378,7 @@ function TicTacToe({ x, o }: { x: string; o: string }) {
 
 export default function BrainBreakGame({ game }: { game: BrainBreak }) {
   switch (game.type) {
-    case 'hangman': return <WordGuess word={game.word} hint={game.hint} />
+    case 'hangman': return <WordGuess word={game.word} hint={game.hint} more={game.more} />
     case 'match': return <PictureMatch pairs={game.pairs} />
     case 'wordsearch': return <WordSearch words={game.words} size={game.size} />
     case 'tictactoe': return <TicTacToe x={game.x} o={game.o} />
