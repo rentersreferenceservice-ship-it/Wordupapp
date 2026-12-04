@@ -23,7 +23,7 @@ export default async function NoLessonSessionPage() {
       <div className="max-w-3xl mx-auto px-6 py-8">
         {/* Nav */}
         <div className="flex gap-3 mb-6">
-          <Link href="/practitioner/dashboard" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
+          <Link href="/practitioner/dashboard" className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
             ← Dashboard
           </Link>
         </div>

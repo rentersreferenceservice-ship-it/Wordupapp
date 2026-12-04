@@ -32,7 +32,7 @@ export default function AccuracyExcludeButton({ studentId, sessionCount }: { stu
   }
 
   if (result) {
-    return <span className="text-xs text-green-600 font-medium">{result}</span>
+    return <span className="text-xs text-[#8a7060] font-medium">{result}</span>
   }
 
   if (showConfirm) {
@@ -40,7 +40,7 @@ export default function AccuracyExcludeButton({ studentId, sessionCount }: { stu
       <div className="flex items-center gap-2 flex-wrap">
         <span className="text-xs text-gray-500">Remove all {sessionCount} sessions from the accuracy chart?</span>
         <button onClick={handleExclude} disabled={loading}
-          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-white hover:bg-amber-600 disabled:opacity-50 transition-colors">
+          className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2a1f17] text-white hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
           {loading ? 'Updating…' : 'Yes, clear chart'}
         </button>
         <button onClick={() => setShowConfirm(false)} className="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-500 border border-gray-200 hover:bg-gray-50 transition-colors">
@@ -53,7 +53,7 @@ export default function AccuracyExcludeButton({ studentId, sessionCount }: { stu
   return (
     <button
       onClick={() => setShowConfirm(true)}
-      className="px-3 py-1.5 rounded-lg text-xs font-semibold text-amber-700 border border-amber-300 bg-amber-50 hover:bg-amber-100 transition-colors"
+      className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#5a4a3a] border border-[#e8d79f] bg-[#fbf5e3] hover:bg-[#f0ede8] transition-colors"
     >
       Clear accuracy chart
     </button>

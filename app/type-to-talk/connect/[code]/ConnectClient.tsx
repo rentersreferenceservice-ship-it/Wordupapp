@@ -52,16 +52,16 @@ export default function ConnectClient({ code }: { code: string }) {
         A notice just appeared on their screen letting them know this device connected.
         This connection stays active here from now on — you won&apos;t need to scan again, even if you close this page or come back tomorrow.
       </p>
-      <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 text-left text-sm text-blue-900 space-y-2">
+      <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl px-4 py-3 text-left text-sm text-[#5a4a3a] space-y-2">
         <p className="font-semibold">What you can do now:</p>
         <p><span className="font-semibold">Ask a Question</span> — type anything and it appears right away on their screen for them to answer.</p>
         <p><span className="font-semibold">Browse Lessons</span> — open any lesson and tap &quot;Send&quot; next to a question to send that exact question to their screen instead.</p>
       </div>
       <div className="space-y-3 pt-2">
-        <Link href="/type-to-talk/ask" className="block bg-purple-600 text-white py-3 rounded-xl font-semibold hover:bg-purple-700 transition-colors">
+        <Link href="/type-to-talk/ask" className="block bg-[#2a1f17] text-white py-3 rounded-xl font-semibold hover:bg-[#5a4a3a] transition-colors">
           Ask a Question
         </Link>
-        <Link href="/lessons" className="block bg-white text-purple-700 border-2 border-purple-600 py-3 rounded-xl font-semibold hover:bg-purple-50 transition-colors">
+        <Link href="/lessons" className="block bg-white text-[#5a4a3a] border-2 border-[#a08060] py-3 rounded-xl font-semibold hover:bg-[#f0ede8] transition-colors">
           Browse Lessons
         </Link>
       </div>

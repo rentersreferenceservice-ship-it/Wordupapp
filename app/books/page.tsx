@@ -26,9 +26,9 @@ export default async function PublicBookLibraryPage() {
                     <span className="text-gray-300 text-xs">No cover</span>
                   )}
                 </div>
-                <p className="text-sm font-medium text-gray-900 group-hover:text-blue-600 truncate">{b.title}</p>
+                <p className="text-sm font-medium text-gray-900 group-hover:text-[#2a1f17] truncate">{b.title}</p>
                 {b.author && <p className="text-xs text-gray-400">by {b.author}</p>}
-                {b.ageGroup && <p className="text-xs text-blue-500">{b.ageGroup}</p>}
+                {b.ageGroup && <p className="text-xs text-[#8a7060]">{b.ageGroup}</p>}
               </Link>
             ))}
           </div>

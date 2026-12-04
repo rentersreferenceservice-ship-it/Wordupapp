@@ -75,7 +75,7 @@ function SuggestEditModal({ lessons, onClose }: { lessons: Lesson[]; onClose: ()
 
         {sent ? (
           <div className="text-center py-6">
-            <p className="text-green-600 font-semibold text-lg">Sent!</p>
+            <p className="text-[#8a7060] font-semibold text-lg">Sent!</p>
             <p className="text-sm text-gray-500 mt-1">Thank you — we&apos;ll review your suggestion.</p>
           </div>
         ) : (
@@ -88,7 +88,7 @@ function SuggestEditModal({ lessons, onClose }: { lessons: Lesson[]; onClose: ()
                 onChange={e => setLessonTitle(e.target.value)}
                 placeholder="e.g. Photosynthesis"
                 list="lesson-titles"
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
               <datalist id="lesson-titles">
                 {lessons.map(l => <option key={l.id} value={l.title} />)}
@@ -104,7 +104,7 @@ function SuggestEditModal({ lessons, onClose }: { lessons: Lesson[]; onClose: ()
                 value={hunkNumber}
                 onChange={e => setHunkNumber(e.target.value)}
                 placeholder="1–8"
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
             </div>
 
@@ -115,7 +115,7 @@ function SuggestEditModal({ lessons, onClose }: { lessons: Lesson[]; onClose: ()
                 onChange={e => setWhatToEdit(e.target.value)}
                 placeholder="Describe what is incorrect or needs improvement…"
                 rows={4}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none"
               />
             </div>
 
@@ -126,7 +126,7 @@ function SuggestEditModal({ lessons, onClose }: { lessons: Lesson[]; onClose: ()
                 value={citation}
                 onChange={e => setCitation(e.target.value)}
                 placeholder="https://…"
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
             </div>
 
@@ -135,7 +135,7 @@ function SuggestEditModal({ lessons, onClose }: { lessons: Lesson[]; onClose: ()
             <button
               type="submit"
               disabled={sending}
-              className="w-full bg-blue-600 text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors"
+              className="w-full bg-[#2a1f17] text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
             >
               {sending ? 'Sending…' : 'Submit Suggestion'}
             </button>
@@ -178,29 +178,29 @@ export default function PractitionerLessonBrowser({ lessons }: { lessons: Lesson
       {showSuggest && <SuggestEditModal lessons={lessons} onClose={() => setShowSuggest(false)} />}
       <div className="flex items-center justify-between mb-6 bg-white border border-gray-200 rounded-xl px-5 py-4 shadow-sm">
         <div>
-          <Link href="/practitioner/dashboard" className="inline-block bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors mb-3">← Dashboard</Link>
+          <Link href="/practitioner/dashboard" className="inline-block bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors mb-3">← Dashboard</Link>
           <h1 className="text-2xl font-bold text-gray-900">Practitioner Library</h1>
           <p className="text-sm text-gray-500 mt-0.5">{lessons.filter(l => l.practitionerId).length} private · {lessons.filter(l => !l.practitionerId).length} public</p>
         </div>
         <div className="flex flex-col gap-2 shrink-0">
-          <Link href="/practitioner/generate" className="bg-blue-600 text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors text-center">
+          <Link href="/practitioner/generate" className="bg-[#2a1f17] text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] transition-colors text-center">
             + Generate Lesson
           </Link>
-          <Link href="/practitioner/submit" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors text-center">
+          <Link href="/practitioner/submit" className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors text-center">
             Upload Lesson
           </Link>
-          <Link href="/ocular-motor-games" className="bg-purple-100 text-purple-800 border-2 border-purple-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-200 transition-colors text-center">
+          <Link href="/ocular-motor-games" className="bg-[#fdf9f4] text-[#5a4a3a] border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#f0ede8] transition-colors text-center">
             👀 Ocular Motor Games
           </Link>
-          <Link href="/motor-planning" className="bg-orange-100 text-orange-800 border-2 border-orange-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-200 transition-colors text-center">
+          <Link href="/motor-planning" className="bg-[#fdf9f4] text-[#5a4a3a] border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#f0ede8] transition-colors text-center">
             🖐️ Motor Planning Exercises
           </Link>
-          <Link href="/at-home" className="bg-green-100 text-green-800 border-2 border-green-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-200 transition-colors text-center">
+          <Link href="/at-home" className="bg-[#fdf9f4] text-[#5a4a3a] border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#f0ede8] transition-colors text-center">
             🏠 At-Home Activities
           </Link>
           <button
             onClick={() => setShowSuggest(true)}
-            className="bg-yellow-200 border-2 border-blue-600 text-gray-800 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-yellow-300 transition-colors text-center"
+            className="bg-[#fdf9f4] border-2 border-[#a08060] text-gray-800 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#f0ede8] transition-colors text-center"
           >
             Suggest Edits
           </button>
@@ -214,16 +214,16 @@ export default function PractitionerLessonBrowser({ lessons }: { lessons: Lesson
           value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder="Search lessons…"
-          className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
         />
       </div>
 
       {/* Filters */}
       <div className="flex gap-3 mb-6 flex-wrap">
-        <select value={ageFilter} onChange={e => setAgeFilter(e.target.value)} className="border-2 border-yellow-300 rounded-lg px-3 py-2 text-sm bg-yellow-200 font-semibold text-gray-800 focus:outline-none cursor-pointer">
+        <select value={ageFilter} onChange={e => setAgeFilter(e.target.value)} className="border-2 border-[#e8d79f] rounded-lg px-3 py-2 text-sm bg-[#fdf9f4] font-semibold text-gray-800 focus:outline-none cursor-pointer">
           {AGE_GROUPS.map(a => <option key={a}>{a}</option>)}
         </select>
-        <select value={subjectFilter} onChange={e => setSubjectFilter(e.target.value)} className="border-2 border-yellow-300 rounded-lg px-3 py-2 text-sm bg-yellow-200 font-semibold text-gray-800 focus:outline-none cursor-pointer">
+        <select value={subjectFilter} onChange={e => setSubjectFilter(e.target.value)} className="border-2 border-[#e8d79f] rounded-lg px-3 py-2 text-sm bg-[#fdf9f4] font-semibold text-gray-800 focus:outline-none cursor-pointer">
           {SUBJECTS.map(s => <option key={s}>{s}</option>)}
         </select>
         {(ageFilter !== 'All Ages' || subjectFilter !== 'All Subjects' || search) && (
@@ -239,14 +239,14 @@ export default function PractitionerLessonBrowser({ lessons }: { lessons: Lesson
             <>
               <p className="text-gray-500 font-medium mb-2">No lessons yet.</p>
               <p className="text-sm mb-4">Generate your first private lesson, or public lessons will appear here once created.</p>
-              <Link href="/practitioner/generate" className="bg-blue-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors">
+              <Link href="/practitioner/generate" className="bg-[#2a1f17] text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] transition-colors">
                 + Generate a Lesson
               </Link>
             </>
           ) : (
             <>
               <p>No lessons match these filters.</p>
-              <button onClick={() => { setAgeFilter('All Ages'); setSubjectFilter('All Subjects'); setSearch('') }} className="text-blue-600 text-sm hover:underline mt-2">Clear filters</button>
+              <button onClick={() => { setAgeFilter('All Ages'); setSubjectFilter('All Subjects'); setSearch('') }} className="text-[#8a7060] text-sm hover:underline mt-2">Clear filters</button>
             </>
           )}
         </div>
@@ -254,18 +254,18 @@ export default function PractitionerLessonBrowser({ lessons }: { lessons: Lesson
         <ul className="space-y-3">
           {filtered.map(lesson => (
             <li key={lesson.id}>
-              <Link href={`/practitioner/lessons/${lesson.id}`} className="block bg-white border border-gray-200 rounded-xl px-5 py-4 hover:border-blue-500 hover:shadow-md transition-all shadow-sm">
+              <Link href={`/practitioner/lessons/${lesson.id}`} className="block bg-white border border-gray-200 rounded-xl px-5 py-4 hover:border-[#C9A435] hover:shadow-md transition-all shadow-sm">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-medium text-gray-900">{lesson.title}</span>
                   {!lesson.practitionerId && (
-                    <span className="text-xs font-semibold bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">Public</span>
+                    <span className="text-xs font-semibold bg-[#fdf9f4] text-[#5a4a3a] px-2 py-0.5 rounded-full">Public</span>
                   )}
                   {lesson.verified && (
                     <span className="inline-flex items-center gap-1 bg-[#C9A435] border border-[#ab8b2d] text-[#2a1f17] text-[10px] font-semibold px-2 py-0.5 rounded-full">✓ Verified</span>
                   )}
                 </div>
                 <div className="text-sm text-gray-500 mt-0.5 flex gap-2 flex-wrap items-center">
-                  <span className="font-semibold text-blue-600">#{lessonNumbers[lesson.id]}</span>
+                  <span className="font-semibold text-[#8a7060]">#{lessonNumbers[lesson.id]}</span>
                   <span>·</span>
                   <span>{lesson.ageGroup}</span>
                   <span>·</span>

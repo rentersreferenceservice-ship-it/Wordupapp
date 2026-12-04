@@ -85,7 +85,7 @@ export default function HomeActivities() {
   const [picked, setPicked] = useState<string[]>([])
   const [speller, setSpeller] = useState('')
   const shown = HOME_ACTIVITIES.filter(a => group === 'all' || a.group === group)
-  const chip = (on: boolean) => `px-3 py-1.5 rounded-lg text-sm border-2 ${on ? 'bg-blue-600 text-white border-blue-600' : 'bg-white border-gray-300 text-gray-700'}`
+  const chip = (on: boolean) => `px-3 py-1.5 rounded-lg text-sm border-2 ${on ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white border-gray-300 text-gray-700'}`
   const toggle = (id: string) => setPicked(p => (p.includes(id) ? p.filter(x => x !== id) : [...p, id]))
   const pickedActs = HOME_ACTIVITIES.filter(a => picked.includes(a.id))
 
@@ -96,13 +96,13 @@ export default function HomeActivities() {
         <p className="text-sm text-gray-600">Everyday chores and play that build the same skills. Tick the ones you want, then print a sheet for the family — it has a Mon–Sun row to check off.</p>
       </div>
 
-      <div className="sticky top-0 z-10 bg-white border-2 border-green-300 rounded-2xl p-3 flex items-center gap-3 flex-wrap">
+      <div className="sticky top-0 z-10 bg-white border-2 border-[#e8d79f] rounded-2xl p-3 flex items-center gap-3 flex-wrap">
         <input value={speller} onChange={e => setSpeller(e.target.value)} placeholder="Speller's name (optional)"
           className="border border-gray-300 rounded-lg px-3 py-2 text-sm flex-1 min-w-[160px]" />
         <button type="button" disabled={!pickedActs.length} onClick={() => printSheet(pickedActs, speller.trim())}
-          className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-green-700 disabled:opacity-40">🖨️ Print selected ({pickedActs.length})</button>
+          className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] disabled:opacity-40">🖨️ Print selected ({pickedActs.length})</button>
         <button type="button" onClick={() => printSheet(shown, speller.trim())}
-          className="bg-white text-green-700 border-2 border-green-400 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-green-50">Print all {group === 'all' ? '' : 'in this group'} ({shown.length})</button>
+          className="bg-white text-[#5a4a3a] border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#f0ede8]">Print all {group === 'all' ? '' : 'in this group'} ({shown.length})</button>
         {picked.length > 0 && <button type="button" onClick={() => setPicked([])} className="text-sm text-gray-500 underline">Clear</button>}
       </div>
 
@@ -116,12 +116,12 @@ export default function HomeActivities() {
           const on = picked.includes(a.id)
           return (
             <button key={a.id} type="button" onClick={() => toggle(a.id)}
-              className={`text-left border-2 rounded-xl p-3 transition-colors ${on ? 'border-green-500 bg-green-50' : 'border-gray-200 bg-white hover:border-green-300'}`}>
+              className={`text-left border-2 rounded-xl p-3 transition-colors ${on ? 'border-[#a08060] bg-[#fbf5e3]' : 'border-gray-200 bg-white hover:border-[#C9A435]'}`}>
               <div className="flex items-start gap-2">
-                <span className={`mt-0.5 w-5 h-5 shrink-0 rounded border-2 flex items-center justify-center text-xs ${on ? 'bg-green-600 border-green-600 text-white' : 'border-gray-400'}`}>{on ? '✓' : ''}</span>
+                <span className={`mt-0.5 w-5 h-5 shrink-0 rounded border-2 flex items-center justify-center text-xs ${on ? 'bg-[#2a1f17] border-[#a08060] text-white' : 'border-gray-400'}`}>{on ? '✓' : ''}</span>
                 <div>
                   <p className="font-semibold text-gray-900">{a.emoji} {a.name}</p>
-                  <p className="text-xs text-purple-700">{a.builds} · {a.position} · {a.howMuch}</p>
+                  <p className="text-xs text-[#5a4a3a]">{a.builds} · {a.position} · {a.howMuch}</p>
                   <p className="text-xs text-gray-600 mt-1"><b>You&apos;ll need:</b> {a.needs.join(', ')}</p>
                   <ol className="list-decimal list-inside text-sm text-gray-700 mt-1 space-y-0.5">{a.steps.map((st, i) => <li key={i}>{st}</li>)}</ol>
                   <p className="text-xs text-gray-600 mt-1">💡 {a.tip}</p>

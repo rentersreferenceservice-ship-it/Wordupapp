@@ -80,7 +80,7 @@ export default async function FinancesPage({ searchParams }: { searchParams: Pro
   return (
     <main className="min-h-screen px-6 py-8 max-w-3xl mx-auto">
       <div className="flex items-center gap-3 mb-6">
-        <Link href="/practitioner/dashboard" className="text-sm text-blue-600 hover:underline">← Dashboard</Link>
+        <Link href="/practitioner/dashboard" className="text-sm text-[#8a7060] hover:underline">← Dashboard</Link>
       </div>
 
       <div className="flex items-center justify-between mb-6">

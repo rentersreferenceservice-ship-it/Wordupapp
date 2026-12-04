@@ -86,13 +86,13 @@ export default function StartSessionButton({ studentId, studentName, lessons, co
         value={search}
         onChange={e => setSearch(e.target.value)}
         placeholder="Search lessons…"
-        className="w-full border border-blue-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+        className="w-full border border-[#e8d79f] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] bg-white"
       />
       <div className="flex gap-2 flex-wrap">
-        <select value={ageFilter} onChange={e => setAgeFilter(e.target.value)} className="border-2 border-yellow-400 rounded-lg px-3 py-2 text-xs bg-yellow-300 font-semibold text-gray-800 focus:outline-none cursor-pointer">
+        <select value={ageFilter} onChange={e => setAgeFilter(e.target.value)} className="border-2 border-[#a08060] rounded-lg px-3 py-2 text-xs bg-[#C9A435] font-semibold text-gray-800 focus:outline-none cursor-pointer">
           {AGE_GROUPS.map(a => <option key={a}>{a}</option>)}
         </select>
-        <select value={subjectFilter} onChange={e => setSubjectFilter(e.target.value)} className="border-2 border-yellow-400 rounded-lg px-3 py-2 text-xs bg-yellow-300 font-semibold text-gray-800 focus:outline-none cursor-pointer">
+        <select value={subjectFilter} onChange={e => setSubjectFilter(e.target.value)} className="border-2 border-[#a08060] rounded-lg px-3 py-2 text-xs bg-[#C9A435] font-semibold text-gray-800 focus:outline-none cursor-pointer">
           {SUBJECTS.map(s => <option key={s}>{s}</option>)}
         </select>
         {(ageFilter !== 'All Ages' || subjectFilter !== 'All Subjects' || search) && (
@@ -103,7 +103,7 @@ export default function StartSessionButton({ studentId, studentName, lessons, co
       </div>
 
       {/* Lesson list */}
-      <div className="max-h-52 overflow-y-auto border border-blue-100 rounded-lg bg-white divide-y divide-gray-50">
+      <div className="max-h-52 overflow-y-auto border border-[#e8d79f] rounded-lg bg-white divide-y divide-gray-50">
         {filtered.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-4">No lessons match.</p>
         ) : (
@@ -113,12 +113,12 @@ export default function StartSessionButton({ studentId, studentName, lessons, co
               <button
                 key={l.id}
                 onClick={() => setSelectedLesson(l.id)}
-                className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${selectedLesson === l.id ? 'bg-blue-600 text-white' : 'hover:bg-blue-50 text-gray-800'}`}
+                className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${selectedLesson === l.id ? 'bg-[#2a1f17] text-white' : 'hover:bg-[#f0ede8] text-gray-800'}`}
               >
                 <span className="font-medium">{l.title}</span>
                 <span className={`ml-2 text-xs ${selectedLesson === l.id ? 'text-blue-200' : 'text-gray-400'}`}>{l.ageGroup} · {detectSubject(l)}</span>
                 {done && (
-                  <span className={`ml-2 text-xs font-semibold ${selectedLesson === l.id ? 'text-yellow-200' : 'text-amber-600'}`}>✓ Already done</span>
+                  <span className={`ml-2 text-xs font-semibold ${selectedLesson === l.id ? 'text-yellow-200' : 'text-[#8a7060]'}`}>✓ Already done</span>
                 )}
               </button>
             )
@@ -131,7 +131,7 @@ export default function StartSessionButton({ studentId, studentName, lessons, co
           {showCompleted
             ? `Showing ${hiddenCompletedCount} lesson${hiddenCompletedCount === 1 ? '' : 's'} already done with ${studentName}.`
             : `${hiddenCompletedCount} lesson${hiddenCompletedCount === 1 ? '' : 's'} already done with ${studentName} ${hiddenCompletedCount === 1 ? 'is' : 'are'} hidden.`}{' '}
-          <button type="button" onClick={() => setShowCompleted(s => !s)} className="text-blue-600 hover:underline font-medium">
+          <button type="button" onClick={() => setShowCompleted(s => !s)} className="text-[#8a7060] hover:underline font-medium">
             {showCompleted ? 'Hide them' : 'Show them anyway'}
           </button>
         </p>
@@ -143,12 +143,12 @@ export default function StartSessionButton({ studentId, studentName, lessons, co
           type="date"
           value={date}
           onChange={e => setDate(e.target.value)}
-          className="border border-blue-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="border border-[#e8d79f] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
         />
         <button
           onClick={handleStart}
           disabled={!selectedLesson || loading}
-          className="flex-1 bg-blue-600 text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
+          className="flex-1 bg-[#2a1f17] text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors"
         >
           {loading ? 'Starting…' : selectedLesson ? `Start: ${selectedTitle}` : 'Select a lesson'}
         </button>

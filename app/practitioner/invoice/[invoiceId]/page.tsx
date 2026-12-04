@@ -93,12 +93,12 @@ export default async function InvoicePage({ params }: { params: Promise<{ invoic
       {/* Nav — hidden on print */}
       <div className="print:hidden flex gap-3 max-w-2xl mx-auto mb-6">
         {session?.id && (
-          <Link href={`/practitioner/transcript/${session.id}`} className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
+          <Link href={`/practitioner/transcript/${session.id}`} className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
             ← Transcript
           </Link>
         )}
         {!session?.id && (
-          <Link href="/practitioner/dashboard" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
+          <Link href="/practitioner/dashboard" className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
             ← Dashboard
           </Link>
         )}
@@ -111,7 +111,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ invoic
       <article className="max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-8 print:rounded-none print:shadow-none print:border-0 print:p-0" style={{ fontFamily: 'Arial, sans-serif' }}>
 
         {showDueDateChangeNotice(invoice.invoice_date) && (
-          <div className="mb-6 bg-yellow-50 border-2 border-yellow-300 rounded-xl px-4 py-3 text-sm text-yellow-800">
+          <div className="mb-6 bg-[#fbf5e3] border-2 border-[#e8d79f] rounded-xl px-4 py-3 text-sm text-[#5a4a3a]">
             {DUE_DATE_CHANGE_NOTICE}
           </div>
         )}
@@ -127,7 +127,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ invoic
             {settings?.business_address && <div className="text-xs text-gray-500 whitespace-pre-line">{settings.business_address}</div>}
             {settings?.business_phone && <div className="text-xs text-gray-500">{settings.business_phone}</div>}
             {settings?.business_email && <div className="text-xs text-gray-500">{settings.business_email}</div>}
-            {settings?.website_url && <div className="text-xs text-blue-600">{settings.website_url}</div>}
+            {settings?.website_url && <div className="text-xs text-[#8a7060]">{settings.website_url}</div>}
           </div>
           <div className="text-right">
             <div className="text-sm text-gray-500">Invoice #<span className="font-bold text-gray-900">{invoice.invoice_number}</span></div>
@@ -201,15 +201,15 @@ export default async function InvoicePage({ params }: { params: Promise<{ invoic
             {outstandingBalance > 0 && (
               <div className="print:hidden flex justify-between text-sm text-gray-500 py-1.5 border-b border-gray-100">
                 <span>Prior Balance Due</span>
-                <span className="font-semibold text-orange-600">{fmt(outstandingBalance)}</span>
+                <span className="font-semibold text-[#8a7060]">{fmt(outstandingBalance)}</span>
               </div>
             )}
-            <div className="print:hidden flex justify-between font-bold text-white bg-blue-800 rounded-lg px-4 py-2.5 mt-1 text-sm">
+            <div className="print:hidden flex justify-between font-bold text-white bg-[#2a1f17] rounded-lg px-4 py-2.5 mt-1 text-sm">
               <span>Total Due</span>
               <span>{fmt(totalDue)}</span>
             </div>
             {/* Print version — just this invoice's balance */}
-            <div className="hidden print:flex justify-between font-bold text-white bg-blue-800 rounded-lg px-4 py-2.5 mt-1 text-sm">
+            <div className="hidden print:flex justify-between font-bold text-white bg-[#2a1f17] rounded-lg px-4 py-2.5 mt-1 text-sm">
               <span>Balance Due</span>
               <span>{fmt(balanceDue)}</span>
             </div>

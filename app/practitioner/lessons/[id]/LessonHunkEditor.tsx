@@ -139,12 +139,12 @@ export default function LessonHunkEditor({
   return (
     <TabletConnectionProvider>
       {hasEdits && (
-        <div className="mb-4 bg-yellow-50 border border-yellow-200 rounded-xl px-4 py-3 text-sm text-yellow-800 print:hidden">
+        <div className="mb-4 bg-[#fbf5e3] border border-[#e8d79f] rounded-xl px-4 py-3 text-sm text-[#5a4a3a] print:hidden">
           You have edited questions — these changes will be saved to the student record when you start a session.
         </div>
       )}
 
-      <div className="bg-blue-50 border border-blue-200 rounded-xl px-5 py-4 mb-4 print:hidden">
+      <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl px-5 py-4 mb-4 print:hidden">
         <StartSessionFromLesson
           lessonId={lessonId}
           lessonTitle={lessonTitle}
@@ -172,13 +172,13 @@ export default function LessonHunkEditor({
                   onChange={e => setHunkDraft(e.target.value)}
                   rows={6}
                   autoFocus
-                  className="w-full border border-amber-400 rounded-lg px-3 py-2 text-sm text-gray-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500 resize-y"
+                  className="w-full border border-[#a08060] rounded-lg px-3 py-2 text-sm text-gray-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-y"
                 />
                 <div className="flex items-center gap-3 mt-2">
                   <button
                     onClick={saveHunkText}
                     disabled={hunkSaving || hunkDraft.trim() === ''}
-                    className="text-xs bg-amber-600 text-white px-4 py-1.5 rounded-lg hover:bg-amber-700 disabled:opacity-50 font-semibold"
+                    className="text-xs bg-[#2a1f17] text-white px-4 py-1.5 rounded-lg hover:bg-[#5a4a3a] disabled:opacity-50 font-semibold"
                   >
                     {hunkSaving ? 'Saving…' : 'Save to Lesson'}
                   </button>
@@ -200,13 +200,13 @@ export default function LessonHunkEditor({
                   <button
                     onClick={() => startHunkEdit(hunkIdx)}
                     title="Edit lesson content"
-                    className="print:hidden absolute top-0 right-0 opacity-0 group-hover:opacity-100 text-gray-300 hover:text-amber-600 transition-opacity"
+                    className="print:hidden absolute top-0 right-0 opacity-0 group-hover:opacity-100 text-gray-300 hover:text-[#2a1f17] transition-opacity"
                   >
                     ✏
                   </button>
                 )}
                 {hunkSaveSuccess === hunkIdx && (
-                  <span className="print:hidden text-xs text-green-600 ml-2">✓ Saved</span>
+                  <span className="print:hidden text-xs text-[#8a7060] ml-2">✓ Saved</span>
                 )}
               </div>
             )}
@@ -234,10 +234,10 @@ export default function LessonHunkEditor({
                           onChange={e => setDraft(e.target.value)}
                           rows={2}
                           autoFocus
-                          className="w-full border border-blue-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                          className="w-full border border-[#e8d79f] rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none"
                         />
                         <div className="flex gap-2">
-                          <button onClick={saveEdit} className="text-xs bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">Save</button>
+                          <button onClick={saveEdit} className="text-xs bg-[#2a1f17] text-white px-3 py-1 rounded-lg hover:bg-[#5a4a3a]">Save</button>
                           <button onClick={cancelEdit} className="text-xs text-gray-500 hover:text-gray-700">Cancel</button>
                         </div>
                       </div>
@@ -265,7 +265,7 @@ export default function LessonHunkEditor({
                         <button
                           onClick={() => startEdit(key)}
                           title="Edit question"
-                          className="print:hidden opacity-0 group-hover:opacity-100 text-gray-300 hover:text-blue-500 transition-opacity shrink-0 mt-0.5"
+                          className="print:hidden opacity-0 group-hover:opacity-100 text-gray-300 hover:text-[#2a1f17] transition-opacity shrink-0 mt-0.5"
                         >
                           ✏
                         </button>
@@ -281,16 +281,16 @@ export default function LessonHunkEditor({
               const key: EditingKey = { type: 'writing', hunkIdx }
               const isActive = isEditingKey(key)
               return hunk.writingPrompt || hunk.writingPrompts || isActive ? (
-                <div className="mt-3 border border-pink-200 rounded-lg p-3 bg-pink-50 group">
+                <div className="mt-3 border border-[#e8d79f] rounded-lg p-3 bg-[#fbf5e3] group">
                   <div className="flex items-center justify-between mb-1">
-                    <p className="text-xs font-semibold text-pink-500 uppercase tracking-wide">Writing Prompt</p>
+                    <p className="text-xs font-semibold text-[#8a7060] uppercase tracking-wide">Writing Prompt</p>
                     <div className="flex items-center gap-2 print:hidden">
-                      <div className="flex rounded-lg border border-pink-200 overflow-hidden text-[10px]">
+                      <div className="flex rounded-lg border border-[#e8d79f] overflow-hidden text-[10px]">
                         {(['beginner', 'intermediate', 'pro'] as const).map(level => (
                           <button
                             key={level}
                             onClick={() => setWritingLevel(level)}
-                            className={`px-1.5 py-0.5 capitalize transition-colors ${writingLevel === level ? 'bg-pink-500 text-white' : 'bg-white text-pink-500 hover:bg-pink-50'}`}
+                            className={`px-1.5 py-0.5 capitalize transition-colors ${writingLevel === level ? 'bg-[#2a1f17] text-white' : 'bg-white text-[#8a7060] hover:bg-[#f0ede8]'}`}
                           >
                             {level}
                           </button>
@@ -300,7 +300,7 @@ export default function LessonHunkEditor({
                         <button
                           onClick={() => startEdit(key)}
                           title="Edit writing prompt"
-                          className="opacity-0 group-hover:opacity-100 text-gray-300 hover:text-blue-500 transition-opacity text-sm"
+                          className="opacity-0 group-hover:opacity-100 text-gray-300 hover:text-[#2a1f17] transition-opacity text-sm"
                         >
                           ✏
                         </button>
@@ -314,16 +314,16 @@ export default function LessonHunkEditor({
                         onChange={e => setDraft(e.target.value)}
                         rows={2}
                         autoFocus
-                        className="w-full border border-pink-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400 resize-none bg-white"
+                        className="w-full border border-[#e8d79f] rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none bg-white"
                       />
                       <div className="flex gap-2">
-                        <button onClick={saveEdit} className="text-xs bg-pink-500 text-white px-3 py-1 rounded-lg hover:bg-pink-600">Save</button>
+                        <button onClick={saveEdit} className="text-xs bg-[#2a1f17] text-white px-3 py-1 rounded-lg hover:bg-[#5a4a3a]">Save</button>
                         <button onClick={cancelEdit} className="text-xs text-gray-500 hover:text-gray-700">Cancel</button>
                       </div>
                     </div>
                   ) : (
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm text-pink-600">{getWritingPromptText(hunk)}</p>
+                      <p className="text-sm text-[#8a7060]">{getWritingPromptText(hunk)}</p>
                       {getWritingPromptText(hunk) && <SendToTabletButton questionText={getWritingPromptText(hunk)} />}
                     </div>
                   )}

@@ -15,14 +15,14 @@ export default async function BooksLibraryPage() {
     <main className="min-h-screen px-6 py-8 max-w-4xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <Link href="/practitioner/dashboard" className="text-sm text-blue-600 hover:underline mb-1 block">← Dashboard</Link>
+          <Link href="/practitioner/dashboard" className="text-sm text-[#8a7060] hover:underline mb-1 block">← Dashboard</Link>
           <h1 className="text-2xl font-bold text-gray-900">My Books</h1>
         </div>
         <div className="flex gap-2">
-          <Link href="/practitioner/books/generate" className="bg-white text-blue-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-50 transition-colors">
+          <Link href="/practitioner/books/generate" className="bg-white text-[#5a4a3a] border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#f0ede8] transition-colors">
             ✨ Generate with AI
           </Link>
-          <Link href="/practitioner/books/new" className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+          <Link href="/practitioner/books/new" className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors">
             + New Book
           </Link>
         </div>
@@ -34,21 +34,21 @@ export default async function BooksLibraryPage() {
         if (!toReview.length) return null
         const ready = toReview.filter(b => b.pages.every(p => p.imageUrl))
         return (
-          <section className="mb-8 border-2 border-amber-300 bg-amber-50 rounded-2xl p-4">
-            <h2 className="text-lg font-bold text-amber-900">📖 New books to review <span className="text-sm font-normal">({ready.length} ready{toReview.length > ready.length ? `, ${toReview.length - ready.length} still being drawn` : ''})</span></h2>
-            <p className="text-sm text-amber-800 mb-3">Flip through each one, redraw any page, then tap <b>Share with families</b>. Families don&apos;t see a book until you share it.</p>
+          <section className="mb-8 border-2 border-[#e8d79f] bg-[#fbf5e3] rounded-2xl p-4">
+            <h2 className="text-lg font-bold text-[#5a4a3a]">📖 New books to review <span className="text-sm font-normal">({ready.length} ready{toReview.length > ready.length ? `, ${toReview.length - ready.length} still being drawn` : ''})</span></h2>
+            <p className="text-sm text-[#5a4a3a] mb-3">Flip through each one, redraw any page, then tap <b>Share with families</b>. Families don&apos;t see a book until you share it.</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
               {toReview.map(b => {
                 const done = b.pages.filter(p => p.imageUrl).length
                 return (
-                  <Link key={b.id} href={`/practitioner/books/${b.id}/pictures`} className="group bg-white rounded-xl border border-amber-200 p-2">
+                  <Link key={b.id} href={`/practitioner/books/${b.id}/pictures`} className="group bg-white rounded-xl border border-[#e8d79f] p-2">
                     <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-1.5 flex items-center justify-center">
                       {b.coverImageUrl
                         // eslint-disable-next-line @next/next/no-img-element
                         ? <img src={b.coverImageUrl} alt={b.title} className="w-full h-full object-cover" />
                         : <span className="text-xs text-gray-400">Drawing…</span>}
                     </div>
-                    <p className="text-xs font-semibold text-gray-900 group-hover:text-blue-600 line-clamp-2">{b.title}</p>
+                    <p className="text-xs font-semibold text-gray-900 group-hover:text-[#2a1f17] line-clamp-2">{b.title}</p>
                     <p className="text-[11px] text-gray-500">{done === b.pages.length ? '✓ Ready to review' : `${done} of ${b.pages.length} pictures`}</p>
                   </Link>
                 )
@@ -72,11 +72,11 @@ export default async function BooksLibraryPage() {
                   <span className="text-gray-300 text-xs">No cover</span>
                 )}
               </div>
-              <p className="text-sm font-medium text-gray-900 group-hover:text-blue-600 truncate">{b.title}</p>
+              <p className="text-sm font-medium text-gray-900 group-hover:text-[#2a1f17] truncate">{b.title}</p>
               <p className="text-xs text-gray-400">
                 {b.pages.length} page{b.pages.length === 1 ? '' : 's'} · {b.visibility === 'link' ? 'Shared by link' : b.visibility === 'public' ? 'Public' : 'Private'}
               </p>
-              {b.ageGroup && <p className="text-xs text-blue-500 mt-0.5">{b.ageGroup}</p>}
+              {b.ageGroup && <p className="text-xs text-[#8a7060] mt-0.5">{b.ageGroup}</p>}
             </Link>
           ))}
         </div>

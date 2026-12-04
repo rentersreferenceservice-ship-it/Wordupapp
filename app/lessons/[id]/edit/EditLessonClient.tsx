@@ -86,7 +86,7 @@ export default function EditLessonClient({ lesson }: { lesson: Lesson }) {
       <div className="flex items-center gap-3 mb-6">
         <button
           onClick={() => router.push(`/lessons/${lesson.id}`)}
-          className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
+          className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
         >
           ← Cancel
         </button>
@@ -100,7 +100,7 @@ export default function EditLessonClient({ lesson }: { lesson: Lesson }) {
           type="text"
           value={title}
           onChange={e => setTitle(e.target.value)}
-          className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
         />
       </div>
 
@@ -114,7 +114,7 @@ export default function EditLessonClient({ lesson }: { lesson: Lesson }) {
             value={hunk.text}
             onChange={e => updateHunkText(hi, e.target.value)}
             rows={4}
-            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none mb-4"
+            className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none mb-4"
           />
 
           <div className="space-y-3">
@@ -124,7 +124,7 @@ export default function EditLessonClient({ lesson }: { lesson: Lesson }) {
                   <select
                     value={q.type}
                     onChange={e => updateQuestion(hi, qi, 'type', e.target.value)}
-                    className={`text-xs font-bold border border-gray-200 rounded-lg px-2 py-1 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 ${TYPE_COLORS[q.type]}`}
+                    className={`text-xs font-bold border border-gray-200 rounded-lg px-2 py-1 bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A435] ${TYPE_COLORS[q.type]}`}
                   >
                     {QUESTION_TYPES.map(t => (
                       <option key={t} value={t}>{t}</option>
@@ -137,14 +137,14 @@ export default function EditLessonClient({ lesson }: { lesson: Lesson }) {
                   value={q.question}
                   onChange={e => updateQuestion(hi, qi, 'question', e.target.value)}
                   placeholder="Question text…"
-                  className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 mb-2 bg-white"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#C9A435] mb-2 bg-white"
                 />
                 <input
                   type="text"
                   value={q.answer}
                   onChange={e => updateQuestion(hi, qi, 'answer', e.target.value)}
                   placeholder="Answer…"
-                  className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#C9A435] bg-white"
                 />
               </div>
             ))}
@@ -162,7 +162,7 @@ export default function EditLessonClient({ lesson }: { lesson: Lesson }) {
                 type="text"
                 value={c}
                 onChange={e => updateCitation(i, e.target.value)}
-                className="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
               <button
                 onClick={() => removeCitation(i)}
@@ -173,7 +173,7 @@ export default function EditLessonClient({ lesson }: { lesson: Lesson }) {
         </div>
         <button
           onClick={addCitation}
-          className="mt-2 text-xs text-blue-600 hover:underline"
+          className="mt-2 text-xs text-[#8a7060] hover:underline"
         >+ Add citation</button>
       </div>
 
@@ -184,7 +184,7 @@ export default function EditLessonClient({ lesson }: { lesson: Lesson }) {
           type="text"
           value={hashtags}
           onChange={e => setHashtags(e.target.value)}
-          className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-[#8a7060] focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
         />
       </div>
 
@@ -193,7 +193,7 @@ export default function EditLessonClient({ lesson }: { lesson: Lesson }) {
       <button
         onClick={handleSave}
         disabled={saving}
-        className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50"
+        className="w-full bg-[#2a1f17] text-white py-3 rounded-xl font-semibold hover:bg-[#5a4a3a] transition-colors disabled:opacity-50"
       >
         {saving ? 'Saving…' : 'Save Changes'}
       </button>

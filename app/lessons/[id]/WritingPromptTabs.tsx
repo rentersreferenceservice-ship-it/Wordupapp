@@ -14,16 +14,16 @@ export default function WritingPromptTabs({
   const text = writingPrompts?.[level] ?? legacyPrompt ?? ''
 
   return (
-    <div className="mt-3 border border-pink-200 rounded-lg p-3 bg-pink-50">
+    <div className="mt-3 border border-[#e8d79f] rounded-lg p-3 bg-[#fbf5e3]">
       <div className="flex items-center justify-between mb-1">
-        <p className="text-xs font-semibold text-pink-500 uppercase tracking-wide">Writing Prompt</p>
+        <p className="text-xs font-semibold text-[#8a7060] uppercase tracking-wide">Writing Prompt</p>
         {writingPrompts && (
-          <div className="flex rounded-lg border border-pink-200 overflow-hidden text-[10px] print:hidden">
+          <div className="flex rounded-lg border border-[#e8d79f] overflow-hidden text-[10px] print:hidden">
             {(['beginner', 'intermediate', 'pro'] as const).map(l => (
               <button
                 key={l}
                 onClick={() => setLevel(l)}
-                className={`px-1.5 py-0.5 capitalize transition-colors ${level === l ? 'bg-pink-500 text-white' : 'bg-white text-pink-500 hover:bg-pink-50'}`}
+                className={`px-1.5 py-0.5 capitalize transition-colors ${level === l ? 'bg-[#2a1f17] text-white' : 'bg-white text-[#8a7060] hover:bg-[#f0ede8]'}`}
               >
                 {l}
               </button>
@@ -32,7 +32,7 @@ export default function WritingPromptTabs({
         )}
       </div>
       <div className="flex items-start justify-between gap-2">
-        <p className="text-sm text-pink-600">{text}</p>
+        <p className="text-sm text-[#8a7060]">{text}</p>
         {text && <SendToTabletButton questionText={text} />}
       </div>
     </div>

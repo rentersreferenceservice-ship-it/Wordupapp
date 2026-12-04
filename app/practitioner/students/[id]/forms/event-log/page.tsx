@@ -95,10 +95,10 @@ function CheckBtn({ label, checked, onChange }: { label: string; checked: boolea
       type="button"
       onClick={onChange}
       className={`flex items-center gap-2 text-left text-sm px-3 py-2 rounded-lg border transition-colors w-full ${
-        checked ? 'bg-blue-50 border-blue-400 text-blue-900' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-400'
+        checked ? 'bg-[#fbf5e3] border-[#a08060] text-[#5a4a3a]' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-400'
       }`}
     >
-      <span className={`flex-shrink-0 w-4 h-4 rounded border ${checked ? 'bg-blue-500 border-blue-500' : 'border-gray-400'} flex items-center justify-center`}>
+      <span className={`flex-shrink-0 w-4 h-4 rounded border ${checked ? 'bg-[#2a1f17] border-[#a08060]' : 'border-gray-400'} flex items-center justify-center`}>
         {checked && (
           <svg viewBox="0 0 10 8" className="w-3 h-3 text-white fill-current">
             <path d="M1 4l3 3 5-6" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -129,7 +129,7 @@ function CheckGroup({ label, options, values, onChange, otherValue, onOther }: {
               value={otherValue ?? ''}
               onChange={e => onOther(e.target.value)}
               placeholder="Describe…"
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
           </div>
         )}
@@ -149,7 +149,7 @@ function FieldInput({ label, value, onChange, placeholder, type = 'text' }: {
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
       />
     </div>
   )
@@ -166,7 +166,7 @@ function FieldArea({ label, value, onChange, placeholder, rows = 3 }: {
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"
+        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none"
       />
     </div>
   )
@@ -178,9 +178,9 @@ function TriBtn({ label, value, current, onSelect, colorKey }: {
   const active = current === value
   const key = colorKey ?? value
   const colors: Record<string, string> = {
-    yes: active ? 'bg-green-100 border-green-500 text-green-800 font-semibold' : 'border-gray-200 text-gray-600 hover:border-green-400',
+    yes: active ? 'bg-[#fdf9f4] border-[#a08060] text-[#5a4a3a] font-semibold' : 'border-gray-200 text-gray-600 hover:border-[#C9A435]',
     no: active ? 'bg-red-100 border-red-400 text-red-800 font-semibold' : 'border-gray-200 text-gray-600 hover:border-red-400',
-    unclear: active ? 'bg-yellow-100 border-yellow-500 text-yellow-800 font-semibold' : 'border-gray-200 text-gray-600 hover:border-yellow-400',
+    unclear: active ? 'bg-[#fdf9f4] border-[#a08060] text-[#5a4a3a] font-semibold' : 'border-gray-200 text-gray-600 hover:border-[#C9A435]',
   }
   return (
     <button
@@ -251,8 +251,8 @@ export default function EventLogForm() {
     return (
       <main className="min-h-screen bg-gray-50 flex items-start justify-center px-4 pt-12">
         <div className="max-w-md w-full text-center bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
-          <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          <div className="w-14 h-14 bg-[#fdf9f4] rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-[#8a7060]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
@@ -260,7 +260,7 @@ export default function EventLogForm() {
           <p className="text-sm text-gray-500 mb-6">The neurological event log has been saved to {fd.studentName ? `${fd.studentName}'s` : "the student's"} record.</p>
           <Link
             href={`/practitioner/students/${id}`}
-            className="inline-block px-5 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors"
+            className="inline-block px-5 py-2.5 bg-[#2a1f17] text-white rounded-xl text-sm font-semibold hover:bg-[#5a4a3a] transition-colors"
           >
             ← Back to Student Record
           </Link>
@@ -273,14 +273,14 @@ export default function EventLogForm() {
     <main className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white border-b border-gray-200 px-4 py-4 sticky top-0 z-10">
-        <Link href={`/practitioner/students/${id}`} className="text-sm text-blue-600 hover:underline mb-2 inline-block">
+        <Link href={`/practitioner/students/${id}`} className="text-sm text-[#8a7060] hover:underline mb-2 inline-block">
           ← Back to {fd.studentName || 'Student'}
         </Link>
         <h1 className="text-base font-bold text-gray-900">Neurological Event Log</h1>
         <p className="text-xs text-gray-500 mb-2">{STEP_TITLES[step - 1]}</p>
         <div className="flex gap-1.5">
           {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-            <div key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i + 1 <= step ? 'bg-blue-500' : 'bg-gray-200'}`} />
+            <div key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i + 1 <= step ? 'bg-[#2a1f17]' : 'bg-gray-200'}`} />
           ))}
         </div>
         <p className="text-xs text-gray-400 mt-1">Step {step} of {TOTAL_STEPS}</p>
@@ -304,7 +304,7 @@ export default function EventLogForm() {
               <div className="flex gap-3">
                 {(['yes', 'no'] as const).map(v => (
                   <button key={v} type="button" onClick={() => set('videoRecorded', v)}
-                    className={`px-5 py-2.5 rounded-lg border text-sm font-medium capitalize transition-colors ${fd.videoRecorded === v ? 'bg-blue-500 border-blue-500 text-white' : 'border-gray-300 text-gray-600 hover:border-blue-400'}`}>
+                    className={`px-5 py-2.5 rounded-lg border text-sm font-medium capitalize transition-colors ${fd.videoRecorded === v ? 'bg-[#2a1f17] border-[#a08060] text-white' : 'border-gray-300 text-gray-600 hover:border-[#C9A435]'}`}>
                     {v === 'yes' ? 'Yes' : 'No'}
                   </button>
                 ))}
@@ -316,7 +316,7 @@ export default function EventLogForm() {
               <div className="flex gap-2 flex-wrap">
                 {(['3 Boards', '26 Board', 'Other'] as const).map(v => (
                   <button key={v} type="button" onClick={() => set('boardUsed', v)}
-                    className={`px-4 py-2 rounded-lg border text-sm transition-colors ${fd.boardUsed === v ? 'bg-blue-500 border-blue-500 text-white' : 'border-gray-300 text-gray-600 hover:border-blue-400'}`}>
+                    className={`px-4 py-2 rounded-lg border text-sm transition-colors ${fd.boardUsed === v ? 'bg-[#2a1f17] border-[#a08060] text-white' : 'border-gray-300 text-gray-600 hover:border-[#C9A435]'}`}>
                     {v}
                   </button>
                 ))}
@@ -564,12 +564,12 @@ export default function EventLogForm() {
           )}
           {step < TOTAL_STEPS ? (
             <button type="button" onClick={() => setStep(s => s + 1)}
-              className="flex-1 px-4 py-3 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors">
+              className="flex-1 px-4 py-3 bg-[#2a1f17] text-white rounded-xl text-sm font-semibold hover:bg-[#5a4a3a] transition-colors">
               Next →
             </button>
           ) : (
             <button type="button" onClick={handleSubmit} disabled={submitting}
-              className="flex-1 px-4 py-3 bg-green-600 text-white rounded-xl text-sm font-semibold hover:bg-green-700 disabled:opacity-50 transition-colors">
+              className="flex-1 px-4 py-3 bg-[#2a1f17] text-white rounded-xl text-sm font-semibold hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
               {submitting ? 'Submitting…' : 'Submit Event Log'}
             </button>
           )}

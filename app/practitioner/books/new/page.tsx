@@ -70,7 +70,7 @@ export default function NewBookPage() {
               value={title}
               onChange={e => setTitle(e.target.value)}
               placeholder="How Big Is Joey's World?"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
           </div>
           <div>
@@ -79,7 +79,7 @@ export default function NewBookPage() {
               type="text"
               value={subtitle}
               onChange={e => setSubtitle(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
           </div>
           <div>
@@ -88,7 +88,7 @@ export default function NewBookPage() {
               type="text"
               value={author}
               onChange={e => setAuthor(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
           </div>
           <div>
@@ -113,10 +113,10 @@ export default function NewBookPage() {
           </div>
           {error && <p className="text-red-600 text-sm">{error}</p>}
           <div className="flex gap-3">
-            <button type="button" onClick={() => router.back()} className="flex-1 bg-gray-100 text-gray-700 border-2 border-blue-600 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
+            <button type="button" onClick={() => router.back()} className="flex-1 bg-gray-100 text-gray-700 border-2 border-[#a08060] py-2.5 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
               Cancel
             </button>
-            <button type="submit" disabled={loading} className="flex-1 bg-blue-600 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60 transition-colors">
+            <button type="submit" disabled={loading} className="flex-1 bg-[#2a1f17] text-white py-2.5 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors">
               {loading ? 'Creating…' : 'Create Book'}
             </button>
           </div>

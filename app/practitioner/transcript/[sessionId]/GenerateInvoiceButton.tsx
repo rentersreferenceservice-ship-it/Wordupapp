@@ -27,7 +27,7 @@ export default function GenerateInvoiceButton({ sessionId, hasInvoice }: { sessi
     <button
       onClick={handleGenerate}
       disabled={loading}
-      className="bg-green-600 text-white border-2 border-green-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-60 transition-colors"
+      className="bg-[#2a1f17] text-white border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
     >
       {loading ? 'Creating…' : hasInvoice ? '+ New Invoice' : 'Generate Invoice'}
     </button>

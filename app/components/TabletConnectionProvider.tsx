@@ -107,28 +107,28 @@ export default function TabletConnectionProvider({ children }: { children: React
 
   return (
     <TabletConnectionContext.Provider value={{ code, sendQuestion, sendVideo, sendGame }}>
-      <div className="mb-4 bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 print:hidden">
+      <div className="mb-4 bg-[#fbf5e3] border border-[#e8d79f] rounded-xl px-4 py-3 print:hidden">
         {code ? (
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <p className="text-sm text-blue-800">
+            <p className="text-sm text-[#5a4a3a]">
               ✓ Tablet code <span className="font-mono font-semibold">{code}</span> — tap &quot;Send&quot; next to any question to send it to the speller&apos;s tablet.
             </p>
             <div className="flex items-center gap-3">
-              <button onClick={() => setShowQr(v => !v)} className="text-xs text-blue-600 hover:underline">
+              <button onClick={() => setShowQr(v => !v)} className="text-xs text-[#8a7060] hover:underline">
                 {showQr ? 'Hide tablet QR code' : 'Show tablet QR code'}
               </button>
-              <button onClick={disconnect} className="text-xs text-blue-600 hover:underline">Disconnect</button>
+              <button onClick={disconnect} className="text-xs text-[#8a7060] hover:underline">Disconnect</button>
             </div>
           </div>
         ) : (
           <div className="flex items-center justify-between flex-wrap gap-3">
-            <p className="text-sm text-blue-800">
+            <p className="text-sm text-[#5a4a3a]">
               Want to send these questions to a speller&apos;s tablet so they can type their answers there?
             </p>
             <button
               onClick={connectNewTablet}
               disabled={creating}
-              className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-700 disabled:opacity-60 transition-colors whitespace-nowrap"
+              className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors whitespace-nowrap"
             >
               {creating ? 'Setting up…' : "Connect the speller's tablet"}
             </button>
@@ -136,18 +136,18 @@ export default function TabletConnectionProvider({ children }: { children: React
         )}
         {createError && <p className="text-xs text-red-600 mt-1">{createError}</p>}
         {code && showQr && qrDataUrl && (
-          <div className="mt-3 flex items-center gap-4 flex-wrap bg-white rounded-xl border border-blue-100 p-3">
+          <div className="mt-3 flex items-center gap-4 flex-wrap bg-white rounded-xl border border-[#e8d79f] p-3">
             {/* Not a link — tapping it here would open the tablet's screen on this device instead. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={qrDataUrl} alt="QR code — scan with the speller's tablet camera" width={140} height={140} className="shrink-0 mx-auto" />
-            <div className="flex-1 min-w-[200px] text-sm text-blue-900 space-y-1">
+            <div className="flex-1 min-w-[200px] text-sm text-[#5a4a3a] space-y-1">
               <p className="font-semibold">Scan this with the speller&apos;s tablet camera</p>
-              <p className="text-xs text-blue-700">Their tablet opens a Type to Talk screen that waits for your questions. Then tap &quot;Send&quot; next to any question on this page and it appears there for them to answer.</p>
-              <p className="text-xs text-blue-700">Tip: bookmark that page on the tablet so you only need to scan once.</p>
+              <p className="text-xs text-[#5a4a3a]">Their tablet opens a Type to Talk screen that waits for your questions. Then tap &quot;Send&quot; next to any question on this page and it appears there for them to answer.</p>
+              <p className="text-xs text-[#5a4a3a]">Tip: bookmark that page on the tablet so you only need to scan once.</p>
             </div>
           </div>
         )}
-        {sent && <p className="text-xs text-green-700 mt-1">✓ Sent to tablet: &quot;{sent}&quot;</p>}
+        {sent && <p className="text-xs text-[#5a4a3a] mt-1">✓ Sent to tablet: &quot;{sent}&quot;</p>}
       </div>
       {children}
     </TabletConnectionContext.Provider>

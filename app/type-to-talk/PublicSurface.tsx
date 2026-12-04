@@ -65,12 +65,12 @@ export default function PublicSurface({ rows }: { rows?: number }) {
             onChange={e => setQuestion(e.target.value)}
             placeholder="What would you like for dinner?"
             rows={2}
-            className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
+            className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none"
           />
           <button
             type="submit"
             disabled={!question.trim()}
-            className="w-full bg-purple-600 text-white py-3 rounded-xl font-semibold hover:bg-purple-700 disabled:opacity-50 transition-colors"
+            className="w-full bg-[#2a1f17] text-white py-3 rounded-xl font-semibold hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors"
           >
             Ask
           </button>
@@ -101,7 +101,7 @@ export default function PublicSurface({ rows }: { rows?: number }) {
         <button
           type="button"
           onClick={askAnother}
-          className="flex-1 bg-purple-600 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors"
+          className="flex-1 bg-[#2a1f17] text-white py-2.5 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors"
         >
           Ask Another Question
         </button>

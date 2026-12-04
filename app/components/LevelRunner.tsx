@@ -39,10 +39,10 @@ export default function LevelRunner({ game, style = 'playful', start }: { game: 
       <div className="flex items-center justify-center gap-1.5 flex-wrap mb-2">
         {levels.map((_, i) => (
           <button key={i} type="button" onClick={() => go(i)} title={`Level ${i + 1}`}
-            className={`h-3 rounded-full transition-all ${i === k ? 'w-8 bg-purple-600' : i < k ? 'w-3 bg-purple-300' : 'w-3 bg-gray-200'}`} />
+            className={`h-3 rounded-full transition-all ${i === k ? 'w-8 bg-[#2a1f17]' : i < k ? 'w-3 bg-[#C9A435]' : 'w-3 bg-gray-200'}`} />
         ))}
       </div>
-      <p className="text-center text-sm font-bold text-purple-700 mb-3">Level {k + 1} of {levels.length}</p>
+      <p className="text-center text-sm font-bold text-[#5a4a3a] mb-3">Level {k + 1} of {levels.length}</p>
 
       <GameCompleteContext.Provider value={() => setDone(true)}>
         <GameInfoContext.Provider value={{ game, level: k + 1 }}>
@@ -52,12 +52,12 @@ export default function LevelRunner({ game, style = 'playful', start }: { game: 
 
       {done && (
         <div className="text-center mt-4 space-y-2">
-          <p className="text-2xl font-bold text-purple-700">⭐ Level {k + 1} complete!</p>
+          <p className="text-2xl font-bold text-[#5a4a3a]">⭐ Level {k + 1} complete!</p>
           <div className="flex justify-center gap-2">
             <button type="button" onClick={() => go(k)} className="px-4 py-2.5 rounded-xl border-2 border-gray-300 text-gray-700 font-semibold">↻ Play again</button>
-            {!last && <button type="button" onClick={() => go(k + 1)} className="px-5 py-2.5 rounded-xl bg-purple-600 text-white font-semibold">Next level →</button>}
+            {!last && <button type="button" onClick={() => go(k + 1)} className="px-5 py-2.5 rounded-xl bg-[#2a1f17] text-white font-semibold">Next level →</button>}
           </div>
-          {last && <p className="text-lg font-semibold text-green-600">🏆 You finished every level!</p>}
+          {last && <p className="text-lg font-semibold text-[#8a7060]">🏆 You finished every level!</p>}
         </div>
       )}
     </div>

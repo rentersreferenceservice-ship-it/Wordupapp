@@ -134,31 +134,31 @@ export default function ExpensesManager({
 
         <div className="flex justify-between text-sm">
           <span className="text-gray-600">Collected (paid invoices)</span>
-          <span className="font-semibold text-green-700">${yearlyIncome.toFixed(2)}</span>
+          <span className="font-semibold text-[#5a4a3a]">${yearlyIncome.toFixed(2)}</span>
         </div>
         {yearlyOutstanding > 0 && (
           <div className="flex justify-between text-sm">
             <span className="text-gray-400">Still outstanding (unpaid)</span>
-            <span className="font-medium text-orange-500">${yearlyOutstanding.toFixed(2)}</span>
+            <span className="font-medium text-[#8a7060]">${yearlyOutstanding.toFixed(2)}</span>
           </div>
         )}
         <div className="flex justify-between text-sm border-t border-gray-50 pt-2">
           <span className="text-gray-600">Expenses</span>
           <span className="font-semibold text-red-600">−${totalExpenses.toFixed(2)}</span>
         </div>
-        <div className={`flex justify-between font-bold text-sm border-t border-gray-200 pt-3 ${netIncome >= 0 ? 'text-gray-900' : 'text-orange-700'}`}>
+        <div className={`flex justify-between font-bold text-sm border-t border-gray-200 pt-3 ${netIncome >= 0 ? 'text-gray-900' : 'text-[#5a4a3a]'}`}>
           <span>Net income</span>
           <span>${netIncome.toFixed(2)}</span>
         </div>
         <div className="flex justify-between text-sm pt-3 border-t border-gray-100">
           <span className="text-gray-500">Mileage deduction ({totalMiles.toFixed(1)} mi at IRS rates — 76¢/mi from July 1, 2026)</span>
-          <span className="font-medium text-blue-600">−${mileageDeduction.toFixed(2)}</span>
+          <span className="font-medium text-[#8a7060]">−${mileageDeduction.toFixed(2)}</span>
         </div>
         <div className="flex justify-between text-sm">
           <span className="text-gray-500">Tolls</span>
-          <span className="font-medium text-blue-600">−${totalTolls.toFixed(2)}</span>
+          <span className="font-medium text-[#8a7060]">−${totalTolls.toFixed(2)}</span>
         </div>
-        <div className={`flex justify-between font-bold text-sm ${taxableIncome >= 0 ? 'text-gray-700' : 'text-orange-700'}`}>
+        <div className={`flex justify-between font-bold text-sm ${taxableIncome >= 0 ? 'text-gray-700' : 'text-[#5a4a3a]'}`}>
           <span>Est. taxable income</span>
           <span>${taxableIncome.toFixed(2)}</span>
         </div>
@@ -227,7 +227,7 @@ export default function ExpensesManager({
           <p className="text-sm font-semibold text-gray-700">Expenses</p>
           <button
             onClick={() => setShowForm(v => !v)}
-            className="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-blue-700 transition-colors"
+            className="bg-[#2a1f17] text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-[#5a4a3a] transition-colors"
           >
             + Add Expense
           </button>
@@ -243,7 +243,7 @@ export default function ExpensesManager({
                   value={form.date}
                   onChange={e => setForm(f => ({ ...f, date: e.target.value }))}
                   required
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                 />
               </div>
               <div>
@@ -251,7 +251,7 @@ export default function ExpensesManager({
                 <select
                   value={form.category}
                   onChange={e => setForm(f => ({ ...f, category: e.target.value }))}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] bg-white"
                 >
                   {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                 </select>
@@ -266,7 +266,7 @@ export default function ExpensesManager({
                 onChange={e => setForm(f => ({ ...f, description: e.target.value }))}
                 required
                 placeholder="e.g. Liability insurance, Letter tiles"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
             </div>
 
@@ -280,7 +280,7 @@ export default function ExpensesManager({
                 onChange={e => setForm(f => ({ ...f, amount: e.target.value }))}
                 required
                 placeholder="0.00"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
             </div>
 
@@ -297,7 +297,7 @@ export default function ExpensesManager({
                 <select
                   value={form.recurringPeriod}
                   onChange={e => setForm(f => ({ ...f, recurringPeriod: e.target.value }))}
-                  className="border border-gray-200 rounded-lg px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white ml-1"
+                  className="border border-gray-200 rounded-lg px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] bg-white ml-1"
                 >
                   <option value="monthly">Monthly</option>
                   <option value="annual">Annual</option>
@@ -316,14 +316,14 @@ export default function ExpensesManager({
                 className="w-full text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
               />
               {uploading && <p className="text-xs text-gray-400 mt-1">Uploading…</p>}
-              {form.receiptUrl && !uploading && <p className="text-xs text-green-600 mt-1">Receipt attached</p>}
+              {form.receiptUrl && !uploading && <p className="text-xs text-[#8a7060] mt-1">Receipt attached</p>}
             </div>
 
             <div className="flex gap-2">
               <button
                 type="submit"
                 disabled={saving || uploading}
-                className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors"
               >
                 {saving ? 'Saving…' : 'Save'}
               </button>
@@ -349,7 +349,7 @@ export default function ExpensesManager({
                     <span className="text-sm font-medium text-gray-900">{exp.description}</span>
                     <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">{exp.category}</span>
                     {exp.is_recurring && (
-                      <span className="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">
+                      <span className="text-xs bg-[#fbf5e3] text-[#8a7060] px-2 py-0.5 rounded-full">
                         {exp.recurring_period === 'annual' ? 'Annual' : 'Monthly'}
                       </span>
                     )}
@@ -357,7 +357,7 @@ export default function ExpensesManager({
                   <p className="text-xs text-gray-400 mt-0.5">
                     {new Date(exp.date + 'T00:00:00').toLocaleDateString()}
                     {exp.receipt_url && (
-                      <a href={exp.receipt_url} target="_blank" rel="noopener noreferrer" className="ml-2 text-blue-500 hover:underline">View receipt</a>
+                      <a href={exp.receipt_url} target="_blank" rel="noopener noreferrer" className="ml-2 text-[#8a7060] hover:underline">View receipt</a>
                     )}
                   </p>
                 </div>

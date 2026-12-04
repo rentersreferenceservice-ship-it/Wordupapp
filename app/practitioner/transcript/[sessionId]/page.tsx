@@ -132,10 +132,10 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
       <div className="max-w-3xl mx-auto px-6 py-8 print:px-0 print:py-0">
         {/* Nav - hidden on print */}
         <div className="flex gap-3 mb-6 print:hidden">
-          <Link href="/practitioner/dashboard" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
+          <Link href="/practitioner/dashboard" className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
             ← Dashboard
           </Link>
-          <Link href={`/practitioner/transcript/${sessionId}/edit`} className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
+          <Link href={`/practitioner/transcript/${sessionId}/edit`} className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
             Edit
           </Link>
           <SendTranscriptButton sessionId={sessionId} defaultTo={studentData?.guardian_email ?? ''} />
@@ -206,7 +206,7 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
                 ? (
                   <div className="flex flex-wrap gap-1.5">
                     {sessionStateRecord.capturedAnswer.split(', ').filter(Boolean).map((s, i) => (
-                      <span key={i} className="px-2.5 py-1 rounded-full border-2 border-indigo-500 text-xs text-indigo-700 font-medium">{s}</span>
+                      <span key={i} className="px-2.5 py-1 rounded-full border-2 border-[#a08060] text-xs text-[#5a4a3a] font-medium">{s}</span>
                     ))}
                   </div>
                 )
@@ -243,7 +243,7 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
                           />
                         </div>
                       ) : (
-                        <a href={videoUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 underline break-all">
+                        <a href={videoUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#8a7060] underline break-all">
                           {videoUrl}
                         </a>
                       )}
@@ -260,7 +260,7 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
                         href={inv}
                         target={isInternal ? '_self' : '_blank'}
                         rel={isInternal ? undefined : 'noopener noreferrer'}
-                        className="inline-flex items-center gap-1.5 bg-green-600 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-green-700 transition-colors print:hidden"
+                        className="inline-flex items-center gap-1.5 bg-[#2a1f17] text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-[#5a4a3a] transition-colors print:hidden"
                       >
                         View Invoice →
                       </a>
@@ -274,14 +274,14 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
 
           {/* Summary stats */}
           {accuracyExcluded && (
-            <div className="mt-4 px-4 py-2.5 bg-amber-50 border border-amber-200 rounded-xl text-xs font-semibold text-amber-700">
+            <div className="mt-4 px-4 py-2.5 bg-[#fbf5e3] border border-[#e8d79f] rounded-xl text-xs font-semibold text-[#5a4a3a]">
               ⚠ This session is excluded from accuracy tracking — not counted in the accuracy graph
             </div>
           )}
           <div className="grid grid-cols-3 gap-4 mt-4 pt-4 border-t border-gray-200">
-            <div className="text-center bg-blue-50 rounded-xl py-3">
+            <div className="text-center bg-[#fbf5e3] rounded-xl py-3">
               <p className="text-3xl font-bold text-blue-600">{accuracyExcluded ? '—' : totalLetters}</p>
-              <p className="text-xs font-semibold text-blue-500 mt-1">Letters to Poke</p>
+              <p className="text-xs font-semibold text-[#8a7060] mt-1">Letters to Poke</p>
             </div>
             <div className="text-center bg-red-50 rounded-xl py-3">
               <p className="text-3xl font-bold text-red-500">{accuracyExcluded ? '—' : totalMisspokes}</p>
@@ -296,21 +296,21 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
           {(mathAnswered.length > 0 || openAsked.length > 0 || priorAsked.length > 0) && (
             <div className="flex gap-3 mt-3">
               {mathAnswered.length > 0 && (
-                <div className="flex-1 text-center bg-purple-50 rounded-xl py-2">
+                <div className="flex-1 text-center bg-[#fbf5e3] rounded-xl py-2">
                   <p className="text-2xl font-bold text-purple-700">{mathCorrect}/{mathAnswered.length}</p>
                   <p className="text-xs font-semibold text-purple-500 mt-0.5">Math Correct</p>
                 </div>
               )}
               {priorAsked.length > 0 && (
-                <div className="flex-1 text-center bg-blue-50 rounded-xl py-2">
-                  <p className="text-2xl font-bold text-blue-600">{priorAnswered}/{priorAsked.length}</p>
-                  <p className="text-xs font-semibold text-blue-500 mt-0.5">Prior Knowledge</p>
+                <div className="flex-1 text-center bg-[#fbf5e3] rounded-xl py-2">
+                  <p className="text-2xl font-bold text-[#8a7060]">{priorAnswered}/{priorAsked.length}</p>
+                  <p className="text-xs font-semibold text-[#8a7060] mt-0.5">Prior Knowledge</p>
                 </div>
               )}
               {openAsked.length > 0 && !accuracyExcluded && (
-                <div className="flex-1 text-center bg-pink-50 rounded-xl py-2">
-                  <p className="text-2xl font-bold text-pink-600">{openAnswered}/{openAsked.length}</p>
-                  <p className="text-xs font-semibold text-pink-500 mt-0.5">Open Responses</p>
+                <div className="flex-1 text-center bg-[#fbf5e3] rounded-xl py-2">
+                  <p className="text-2xl font-bold text-[#8a7060]">{openAnswered}/{openAsked.length}</p>
+                  <p className="text-xs font-semibold text-[#8a7060] mt-0.5">Open Responses</p>
                   {openPokes > 0 && (
                     <p className="text-xs text-pink-400 mt-0.5">{openLetters}L · {openMisspokes}✗ · {openPokes} pokes</p>
                   )}
@@ -338,10 +338,10 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
                   <div key={i} className="border-b border-gray-50 last:border-0 pb-4 last:pb-0">
                     <p className="font-semibold text-gray-800 text-sm mb-1">Q{i + 1}: {q.questionText}</p>
                     {q.capturedAnswer && (
-                      <p className="text-sm text-gray-700 whitespace-pre-wrap bg-pink-50 border border-pink-100 rounded-lg px-3 py-2 mb-1">{q.capturedAnswer}</p>
+                      <p className="text-sm text-gray-700 whitespace-pre-wrap bg-[#fbf5e3] border border-[#e8d79f] rounded-lg px-3 py-2 mb-1">{q.capturedAnswer}</p>
                     )}
                     <div className="flex gap-3">
-                      {letters > 0 && <span className="text-xs font-semibold text-blue-500">{letters} letters</span>}
+                      {letters > 0 && <span className="text-xs font-semibold text-[#8a7060]">{letters} letters</span>}
                       {misspokes > 0 && <span className="text-xs font-semibold text-red-500">{'✗'.repeat(misspokes)} ({misspokes} misspokes)</span>}
                     </div>
                   </div>
@@ -413,7 +413,7 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
                           <p className={`font-medium ${notAsked ? 'opacity-40 italic' : ''}`} style={{ color: notAsked ? '#9ca3af' : color }}>{q.questionText}</p>
                           {notAsked && <p className="text-xs text-gray-400 mt-0.5 italic">Not asked this session</p>}
                           {skipped && <p className="text-xs text-gray-400 mt-0.5">Skipped</p>}
-                          {completed && <p className="text-xs text-green-600 mt-0.5">✓ Activity completed</p>}
+                          {completed && <p className="text-xs text-[#8a7060] mt-0.5">✓ Activity completed</p>}
                           {isMathType && !notAsked && !skipped && q.capturedAnswer && (
                             <p className={`text-xs mt-0.5 font-semibold ${q.capturedAnswer === 'correct' ? 'text-green-600' : 'text-red-600'}`}>
                               {q.capturedAnswer === 'correct' ? '✓ Correct' : '✗ Incorrect'}
@@ -477,7 +477,7 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
                 <div key={n} className="mb-5 pb-5 border-b border-gray-50 last:border-0 last:mb-0 last:pb-0">
                   <p className="text-xs font-semibold text-gray-400 mb-1">Hunk {n}</p>
                   {promptText && (
-                    <p className="text-xs text-pink-600 italic mb-2">{promptText}</p>
+                    <p className="text-xs text-[#8a7060] italic mb-2">{promptText}</p>
                   )}
                   {response
                     ? <p className="text-sm text-gray-800 whitespace-pre-wrap">{response}</p>
@@ -485,7 +485,7 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
                   }
                   {(letters > 0 || misspokes > 0) && (
                     <div className="flex gap-3 mt-1.5">
-                      {letters > 0 && <span className="text-xs font-semibold text-blue-500">{letters} letters</span>}
+                      {letters > 0 && <span className="text-xs font-semibold text-[#8a7060]">{letters} letters</span>}
                       {misspokes > 0 && <span className="text-xs font-semibold text-red-500">{'✗'.repeat(misspokes)} ({misspokes} misspokes)</span>}
                     </div>
                   )}

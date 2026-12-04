@@ -33,7 +33,7 @@ export default function ManageSubscriptionButton({ className }: { className?: st
       <button
         onClick={handleClick}
         disabled={loading}
-        className={className ?? 'text-sm text-blue-600 hover:underline disabled:opacity-50'}
+        className={className ?? 'text-sm text-[#8a7060] hover:underline disabled:opacity-50'}
       >
         {loading ? 'Loading…' : 'Manage Subscription'}
       </button>

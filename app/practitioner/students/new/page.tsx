@@ -56,7 +56,7 @@ export default function NewStudentPage() {
               value={name}
               onChange={e => setName(e.target.value)}
               placeholder="First name or initials"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
           </div>
           <div>
@@ -64,7 +64,7 @@ export default function NewStudentPage() {
             <select
               value={ageGroup}
               onChange={e => setAgeGroup(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] bg-white"
             >
               {AGE_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
             </select>
@@ -76,7 +76,7 @@ export default function NewStudentPage() {
               value={guardianEmail}
               onChange={e => setGuardianEmail(e.target.value)}
               placeholder="guardian@email.com"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
           </div>
           <div>
@@ -86,15 +86,15 @@ export default function NewStudentPage() {
               onChange={e => setNotes(e.target.value)}
               placeholder="Any relevant notes about this student..."
               rows={3}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none"
             />
           </div>
           {error && <p className="text-red-600 text-sm">{error}</p>}
           <div className="flex gap-3">
-            <button type="button" onClick={() => router.back()} className="flex-1 bg-gray-100 text-gray-700 border-2 border-blue-600 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
+            <button type="button" onClick={() => router.back()} className="flex-1 bg-gray-100 text-gray-700 border-2 border-[#a08060] py-2.5 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
               Cancel
             </button>
-            <button type="submit" disabled={loading} className="flex-1 bg-blue-600 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60 transition-colors">
+            <button type="submit" disabled={loading} className="flex-1 bg-[#2a1f17] text-white py-2.5 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors">
               {loading ? 'Saving…' : 'Add Student'}
             </button>
           </div>

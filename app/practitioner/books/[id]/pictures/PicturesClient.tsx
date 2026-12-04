@@ -106,16 +106,16 @@ export default function PicturesClient({ book, auto }: { book: Book; auto: boole
 
       <div className="flex gap-2 flex-wrap mt-4 mb-6">
         {!allDrawn && !running && (
-          <button type="button" onClick={drawMissing} className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-700">🎨 Draw {drawn ? 'the missing pictures' : 'all the pictures'}</button>
+          <button type="button" onClick={drawMissing} className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a]">🎨 Draw {drawn ? 'the missing pictures' : 'all the pictures'}</button>
         )}
         {allDrawn && !shared && (
-          <button type="button" onClick={share} disabled={sharing} className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-green-700 disabled:opacity-60">
+          <button type="button" onClick={share} disabled={sharing} className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] disabled:opacity-60">
             {sharing ? 'Sharing…' : '✓ Looks good — share with families'}
           </button>
         )}
-        {shared && <span className="text-sm font-semibold text-green-700 self-center">✓ Shared — families see it on the lesson and in its transcripts.</span>}
+        {shared && <span className="text-sm font-semibold text-[#5a4a3a] self-center">✓ Shared — families see it on the lesson and in its transcripts.</span>}
         <a href={`/books/${book.id}`} target="_blank" rel="noopener noreferrer" className="border-2 border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold">👀 Preview the book</a>
-        <Link href={`/practitioner/books/${book.id}/edit`} className="text-sm text-blue-600 underline self-center">More settings</Link>
+        <Link href={`/practitioner/books/${book.id}/edit`} className="text-sm text-[#8a7060] underline self-center">More settings</Link>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -123,7 +123,7 @@ export default function PicturesClient({ book, auto }: { book: Book; auto: boole
           <div key={i} className="border border-gray-200 rounded-2xl p-3 bg-white">
             <div className="aspect-square rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center overflow-hidden mb-2">
               {status[i] === 'drawing' ? (
-                <p className="text-sm text-purple-700 animate-pulse">🎨 Drawing page {i + 1}…</p>
+                <p className="text-sm text-[#5a4a3a] animate-pulse">🎨 Drawing page {i + 1}…</p>
               ) : p.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={p.imageUrl} alt={p.caption} className="w-full h-full object-cover" />
@@ -135,10 +135,10 @@ export default function PicturesClient({ book, auto }: { book: Book; auto: boole
             <textarea value={p.caption} rows={2}
               onChange={e => { const v = e.target.value; setPages(prev => prev.map((x, k) => (k === i ? { ...x, caption: v } : x))); pagesRef.current = pagesRef.current.map((x, k) => (k === i ? { ...x, caption: v } : x)) }}
               onBlur={() => save(pagesRef.current)}
-              className="w-full text-sm border border-gray-200 rounded-lg px-2 py-1.5 resize-none focus:outline-none focus:ring-2 focus:ring-purple-300" />
+              className="w-full text-sm border border-gray-200 rounded-lg px-2 py-1.5 resize-none focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
             <div className="flex items-center gap-2 mt-1">
               <button type="button" disabled={status[i] === 'drawing' || (running && !p.imageUrl)} onClick={() => draw(i)}
-                className="text-xs font-semibold text-purple-700 border border-purple-300 px-2.5 py-1 rounded-lg hover:bg-purple-50 disabled:opacity-40">↻ {p.imageUrl ? 'Redraw' : 'Draw'}</button>
+                className="text-xs font-semibold text-[#5a4a3a] border border-[#e8d79f] px-2.5 py-1 rounded-lg hover:bg-[#f0ede8] disabled:opacity-40">↻ {p.imageUrl ? 'Redraw' : 'Draw'}</button>
               {i === 0 && p.imageUrl && <span className="text-[11px] text-gray-400">Redrawing page 1 changes the style — then redraw the others to match.</span>}
             </div>
             {errors[i] && <p className="text-xs text-red-600 mt-1">{errors[i]}</p>}

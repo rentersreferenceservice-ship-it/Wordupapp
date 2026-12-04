@@ -227,7 +227,7 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
   return (
     <form onSubmit={handleSave} className="space-y-5">
       <div className="flex items-center gap-3 mb-2">
-        <Link href="/practitioner/dashboard" className="text-sm text-blue-600 hover:underline">← Dashboard</Link>
+        <Link href="/practitioner/dashboard" className="text-sm text-[#8a7060] hover:underline">← Dashboard</Link>
       </div>
       <h1 className="text-2xl font-bold text-gray-900">Open Session</h1>
 
@@ -239,8 +239,8 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
         onClick={() => setExcludeFromAccuracy(v => !v)}
         className={`w-full flex items-center justify-between px-5 py-4 rounded-2xl border-2 transition-colors ${
           excludeFromAccuracy
-            ? 'bg-amber-50 border-amber-400'
-            : 'bg-white border-gray-200 hover:border-amber-300'
+            ? 'bg-[#fbf5e3] border-[#a08060]'
+            : 'bg-white border-gray-200 hover:border-[#C9A435]'
         }`}
       >
         <div className="text-left">
@@ -261,9 +261,9 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
         <div>
           <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Student</label>
           {selectedStudent ? (
-            <div className="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-xl px-4 py-2.5">
-              <span className="font-semibold text-blue-800">{selectedStudent.name}</span>
-              <button type="button" onClick={() => { setStudentId(''); setSearch('') }} className="text-xs text-blue-400 hover:text-blue-600">Change</button>
+            <div className="flex items-center justify-between bg-[#fbf5e3] border border-[#e8d79f] rounded-xl px-4 py-2.5">
+              <span className="font-semibold text-[#5a4a3a]">{selectedStudent.name}</span>
+              <button type="button" onClick={() => { setStudentId(''); setSearch('') }} className="text-xs text-[#8a7060] hover:text-[#2a1f17]">Change</button>
             </div>
           ) : (
             <div>
@@ -272,7 +272,7 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder="Search students…"
-                className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mb-1"
+                className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] mb-1"
               />
               {search && (
                 <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
@@ -284,7 +284,7 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
                         key={s.id}
                         type="button"
                         onClick={() => { setStudentId(s.id); setSearch('') }}
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-blue-50 border-b border-gray-50 last:border-0"
+                        className="w-full text-left px-3 py-2 text-sm hover:bg-[#f0ede8] border-b border-gray-50 last:border-0"
                       >
                         {s.name} <span className="text-gray-400 text-xs">{s.ageGroup}</span>
                       </button>
@@ -302,7 +302,7 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
             type="date"
             value={sessionDate}
             onChange={e => setSessionDate(e.target.value)}
-            className="border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
           />
         </div>
       </div>
@@ -335,8 +335,8 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
               onClick={() => toggleState(s)}
               className={`px-3 py-1.5 rounded-lg text-sm font-medium border-2 transition-colors ${
                 studentStates.includes(s)
-                  ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'bg-white text-gray-600 border-gray-200 hover:border-indigo-300'
+                  ? 'bg-[#2a1f17] text-white border-[#a08060]'
+                  : 'bg-white text-gray-600 border-gray-200 hover:border-[#C9A435]'
               }`}
             >
               {s}
@@ -414,7 +414,7 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
             value={sessionVideo}
             onChange={e => setSessionVideo(e.target.value)}
             placeholder="https://youtube.com/…"
-            className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+            className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
           />
         </div>
 
@@ -424,7 +424,7 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
             <button
               type="button"
               onClick={() => setShowExternalLink(v => !v)}
-              className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${showExternalLink ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+              className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${showExternalLink ? 'bg-[#2a1f17] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
             >
               External Link
             </button>
@@ -432,7 +432,7 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
               type="button"
               disabled={generatingInvoice}
               onClick={handleGenerateInvoice}
-              className="bg-green-600 text-white border-2 border-green-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-60 transition-colors"
+              className="bg-[#2a1f17] text-white border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
             >
               {generatingInvoice ? 'Creating…' : 'Generate Invoice'}
             </button>
@@ -443,7 +443,7 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
               value={invoiceLink}
               onChange={e => setInvoiceLink(e.target.value)}
               placeholder="https://your-accounting-app.com/invoice/…"
-              className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
           )}
         </div>
@@ -469,7 +469,7 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
                 value={q.question}
                 onChange={e => updateQuestion(q.id, { question: e.target.value })}
                 placeholder="Question…"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
 
               <textarea
@@ -477,12 +477,12 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
                 onChange={e => updateQuestion(q.id, { response: e.target.value })}
                 placeholder="Speller's response…"
                 rows={2}
-                className="w-full border border-pink-200 bg-pink-50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-pink-300 resize-none placeholder-pink-300"
+                className="w-full border border-[#e8d79f] bg-[#fbf5e3] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none placeholder-pink-300"
               />
 
               <div className="flex items-center gap-4">
                 {letters > 0 && (
-                  <span className="text-xs font-semibold text-blue-500">{letters} letters</span>
+                  <span className="text-xs font-semibold text-[#8a7060]">{letters} letters</span>
                 )}
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-gray-500">Misspokes:</span>
@@ -496,7 +496,7 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
         <button
           type="button"
           onClick={addQuestion}
-          className="w-full border-2 border-dashed border-gray-200 text-gray-400 hover:border-blue-400 hover:text-blue-500 rounded-xl py-2.5 text-sm font-medium transition-colors"
+          className="w-full border-2 border-dashed border-gray-200 text-gray-400 hover:border-[#C9A435] hover:text-[#2a1f17] rounded-xl py-2.5 text-sm font-medium transition-colors"
         >
           + Add Question
         </button>
@@ -507,7 +507,7 @@ export default function OpenSessionForm({ students }: { students: Student[] }) {
       <button
         type="submit"
         disabled={saving}
-        className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors"
+        className="w-full bg-[#2a1f17] text-white py-3 rounded-xl font-semibold hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
       >
         {saving ? 'Saving…' : 'Save Session'}
       </button>

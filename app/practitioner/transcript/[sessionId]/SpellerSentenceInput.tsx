@@ -42,10 +42,10 @@ export default function SpellerSentenceInput({
           onBlur={handleBlur}
           placeholder="Type the full sentence the speller gave…"
           rows={2}
-          className="w-full text-sm border-2 border-blue-200 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 resize-none text-gray-800 placeholder-gray-400 bg-blue-50"
+          className="w-full text-sm border-2 border-[#e8d79f] rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-[#C9A435] focus:border-blue-400 resize-none text-gray-800 placeholder-gray-400 bg-[#fbf5e3]"
         />
         {status === 'saving' && <span className="text-xs text-gray-400">Saving…</span>}
-        {status === 'saved' && <span className="text-xs text-green-500">Saved ✓</span>}
+        {status === 'saved' && <span className="text-xs text-[#8a7060]">Saved ✓</span>}
       </div>
       {value && (
         <p className="hidden print:block text-xs text-gray-800 mt-1 italic">{value}</p>

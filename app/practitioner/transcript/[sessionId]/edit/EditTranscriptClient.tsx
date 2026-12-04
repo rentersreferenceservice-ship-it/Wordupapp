@@ -462,8 +462,8 @@ export default function EditTranscriptClient({
         onClick={() => setExcludeFromAccuracy(v => !v)}
         className={`w-full flex items-center justify-between px-5 py-4 rounded-2xl border-2 mb-4 transition-colors ${
           excludeFromAccuracy
-            ? 'bg-amber-50 border-amber-400'
-            : 'bg-white border-gray-200 hover:border-amber-300'
+            ? 'bg-[#fbf5e3] border-[#a08060]'
+            : 'bg-white border-gray-200 hover:border-[#C9A435]'
         }`}
       >
         <div className="text-left">
@@ -500,7 +500,7 @@ export default function EditTranscriptClient({
           </div>
         </div>
 
-        <div className="rounded-xl border border-amber-100 bg-amber-50/40 p-3">
+        <div className="rounded-xl border border-[#e8d79f] bg-[#fbf5e3]/40 p-3">
           <ReadinessPanel ctx={ctx} setCtx={setCtx} onCopyToNotes={line => setSessionNotes(n => (n.trim() ? `${n.trim()}\n${line}` : line))} />
         </div>
 
@@ -511,7 +511,7 @@ export default function EditTranscriptClient({
               <button
                 key={s}
                 onClick={() => toggleState(s)}
-                className={`px-3 py-1.5 rounded-full border-2 text-xs font-medium transition-colors ${studentStates.includes(s) ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-500 hover:border-gray-300'}`}
+                className={`px-3 py-1.5 rounded-full border-2 text-xs font-medium transition-colors ${studentStates.includes(s) ? 'border-[#a08060] bg-[#fbf5e3] text-[#5a4a3a]' : 'border-gray-200 text-gray-500 hover:border-gray-300'}`}
               >
                 {s}
               </button>
@@ -561,7 +561,7 @@ export default function EditTranscriptClient({
             value={sessionVideo}
             onChange={e => setSessionVideo(e.target.value)}
             placeholder="https://..."
-            className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#C9A435]"
           />
         </div>
         <div>
@@ -570,14 +570,14 @@ export default function EditTranscriptClient({
             <button
               type="button"
               onClick={() => setInvoiceMode('link')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${invoiceMode === 'link' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${invoiceMode === 'link' ? 'bg-[#2a1f17] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
             >
               External Link
             </button>
             <button
               type="button"
               onClick={() => setInvoiceMode('generate')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${invoiceMode === 'generate' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${invoiceMode === 'generate' ? 'bg-[#2a1f17] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
             >
               Generate Invoice
             </button>
@@ -589,7 +589,7 @@ export default function EditTranscriptClient({
               value={sessionInvoice}
               onChange={e => setSessionInvoice(e.target.value)}
               placeholder="https://your-accounting-app.com/invoice/..."
-              className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
           ) : (
             <div>
@@ -599,7 +599,7 @@ export default function EditTranscriptClient({
                     href={sessionInvoice}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-600 text-sm font-medium hover:underline"
+                    className="text-[#8a7060] text-sm font-medium hover:underline"
                   >
                     View Invoice →
                   </a>
@@ -622,14 +622,14 @@ export default function EditTranscriptClient({
                       value={invoiceAmount}
                       onChange={e => setInvoiceAmount(e.target.value)}
                       placeholder="Use default rate"
-                      className="w-36 border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                      className="w-36 border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#C9A435]"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={handleGenerateInvoice}
                     disabled={generatingInvoice}
-                    className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-60 transition-colors"
+                    className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
                   >
                     {generatingInvoice ? 'Creating…' : 'Create Invoice'}
                   </button>
@@ -654,7 +654,7 @@ export default function EditTranscriptClient({
                     type="button"
                     onClick={() => moveOpenQuestion(q.id, -1)}
                     disabled={idx === 0}
-                    className="text-xs text-gray-300 hover:text-blue-500 disabled:opacity-30 disabled:hover:text-gray-300"
+                    className="text-xs text-gray-300 hover:text-[#2a1f17] disabled:opacity-30 disabled:hover:text-gray-300"
                     aria-label="Move question up"
                   >
                     ↑
@@ -663,7 +663,7 @@ export default function EditTranscriptClient({
                     type="button"
                     onClick={() => moveOpenQuestion(q.id, 1)}
                     disabled={idx === openQuestions.length - 1}
-                    className="text-xs text-gray-300 hover:text-blue-500 disabled:opacity-30 disabled:hover:text-gray-300"
+                    className="text-xs text-gray-300 hover:text-[#2a1f17] disabled:opacity-30 disabled:hover:text-gray-300"
                     aria-label="Move question down"
                   >
                     ↓
@@ -678,10 +678,10 @@ export default function EditTranscriptClient({
                 value={q.questionText}
                 onChange={e => updateOpenQuestion(q.id, { questionText: e.target.value })}
                 placeholder="Question…"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
               <div>
-                <p className="text-[10px] font-semibold text-pink-500 uppercase tracking-wide mb-1">
+                <p className="text-[10px] font-semibold text-[#8a7060] uppercase tracking-wide mb-1">
                   Speller&apos;s response <span className="text-gray-400 normal-case font-normal">(letters here count toward accuracy graph)</span>
                 </p>
                 <textarea
@@ -715,7 +715,7 @@ export default function EditTranscriptClient({
           <button
             type="button"
             onClick={addOpenQuestion}
-            className="w-full border-2 border-dashed border-gray-200 text-gray-400 hover:border-blue-400 hover:text-blue-500 rounded-xl py-2.5 text-sm font-medium transition-colors"
+            className="w-full border-2 border-dashed border-gray-200 text-gray-400 hover:border-[#C9A435] hover:text-[#2a1f17] rounded-xl py-2.5 text-sm font-medium transition-colors"
           >
             + Add Question
           </button>
@@ -748,7 +748,7 @@ export default function EditTranscriptClient({
                       return next
                     })
                   }}
-                  className="text-xs text-blue-600 font-semibold hover:underline"
+                  className="text-xs text-[#8a7060] font-semibold hover:underline"
                 >
                   Unskip
                 </button>
@@ -796,7 +796,7 @@ export default function EditTranscriptClient({
                   value={slot.word}
                   onChange={e => updateExtraKeyword(Number(hunkNum), idx, { word: e.target.value.toUpperCase() })}
                   placeholder="Add word…"
-                  className="text-sm font-bold text-gray-700 border border-gray-200 rounded px-2 py-1 w-28 outline-none focus:ring-2 focus:ring-blue-500 placeholder:normal-case placeholder:font-normal"
+                  className="text-sm font-bold text-gray-700 border border-gray-200 rounded px-2 py-1 w-28 outline-none focus:ring-2 focus:ring-[#C9A435] placeholder:normal-case placeholder:font-normal"
                 />
                 <span className="text-xs text-gray-400">{slot.word.replace(/\s/g, '').length}L</span>
               </div>
@@ -866,7 +866,7 @@ export default function EditTranscriptClient({
                         value={edit.spellerSentence}
                         onChange={e => update(r.id, { spellerSentence: e.target.value })}
                         placeholder="Speller's full sentence…"
-                        className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#C9A435]"
                       />
                     )}
                   </div>
@@ -918,7 +918,7 @@ export default function EditTranscriptClient({
                         value={edit.spellerSentence}
                         onChange={e => update(r.id, { spellerSentence: e.target.value })}
                         placeholder="Speller's full sentence…"
-                        className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#C9A435]"
                       />
                     )}
                   </div>
@@ -953,14 +953,14 @@ export default function EditTranscriptClient({
                           value={edit.capturedAnswer === 'NOT_ASKED' || edit.capturedAnswer === 'SKIP' ? '' : edit.capturedAnswer}
                           onChange={e => update(r.id, { capturedAnswer: e.target.value })}
                           placeholder="Short answer (word/phrase)…"
-                          className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#C9A435]"
                         />
                         <input
                           type="text"
                           value={edit.spellerSentence}
                           onChange={e => update(r.id, { spellerSentence: e.target.value })}
                           placeholder="Speller's full sentence…"
-                          className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#C9A435]"
                         />
                         <div className="flex items-center gap-1">
                           <span className="text-xs text-gray-400">Misspokes:</span>
@@ -975,17 +975,17 @@ export default function EditTranscriptClient({
           })}
 
           {/* Writing Prompt */}
-          <div className="mt-4 pt-3 border-t border-pink-100">
-            <p className="text-xs font-semibold text-pink-500 uppercase tracking-wide mb-1">Writing Prompt</p>
+          <div className="mt-4 pt-3 border-t border-[#e8d79f]">
+            <p className="text-xs font-semibold text-[#8a7060] uppercase tracking-wide mb-1">Writing Prompt</p>
             {hunkPrompts[Number(hunkNum)] ? (
-              <p className="text-xs text-pink-600 italic mb-2">{hunkPrompts[Number(hunkNum)]}</p>
+              <p className="text-xs text-[#8a7060] italic mb-2">{hunkPrompts[Number(hunkNum)]}</p>
             ) : null}
             <textarea
               value={writingResponses[Number(hunkNum)] ?? ''}
               onChange={e => setWritingResponses(prev => ({ ...prev, [Number(hunkNum)]: e.target.value }))}
               rows={3}
               placeholder="Student's written response…"
-              className="w-full border border-pink-200 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-pink-300 resize-none bg-pink-50 placeholder:text-pink-300"
+              className="w-full border border-[#e8d79f] rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#C9A435] resize-none bg-[#fbf5e3] placeholder:text-pink-300"
             />
             <div className="flex items-center gap-2 mt-2">
               <span className="text-xs text-gray-500">Misspoke:</span>
@@ -1010,7 +1010,7 @@ export default function EditTranscriptClient({
       <button
         onClick={handleSave}
         disabled={saving}
-        className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50"
+        className="w-full bg-[#2a1f17] text-white py-3 rounded-xl font-semibold hover:bg-[#5a4a3a] transition-colors disabled:opacity-50"
       >
         {saving ? 'Saving...' : 'Save Changes'}
       </button>

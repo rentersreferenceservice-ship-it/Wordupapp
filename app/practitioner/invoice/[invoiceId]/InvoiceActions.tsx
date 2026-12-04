@@ -148,7 +148,7 @@ export default function InvoiceActions({
             value={funderName}
             onChange={e => setFunderName(e.target.value)}
             placeholder="e.g. Department of Education, Insurance Co."
-            className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
           />
         </div>
         <div>
@@ -158,7 +158,7 @@ export default function InvoiceActions({
             value={funderEmail}
             onChange={e => setFunderEmail(e.target.value)}
             placeholder="billing@organization.org"
-            className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
           />
         </div>
         <div>
@@ -168,7 +168,7 @@ export default function InvoiceActions({
             value={guardianEmail}
             onChange={e => setGuardianEmail(e.target.value)}
             placeholder="guardian@email.com"
-            className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
           />
         </div>
       </div>
@@ -183,7 +183,7 @@ export default function InvoiceActions({
               type="date"
               value={invoiceDate}
               onChange={e => setInvoiceDate(e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
           </div>
           <div className="flex-1">
@@ -192,7 +192,7 @@ export default function InvoiceActions({
               type="date"
               value={dueDate}
               onChange={e => setDueDate(e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
           </div>
         </div>
@@ -204,7 +204,7 @@ export default function InvoiceActions({
           <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">Extra Line Items</h3>
           <button
             onClick={() => setExtraItems(prev => [...prev, { description: '', amount: 0 }])}
-            className="text-blue-600 hover:text-blue-800 text-xs font-medium"
+            className="text-[#8a7060] hover:text-[#2a1f17] text-xs font-medium"
           >
             + Add Item
           </button>
@@ -220,7 +220,7 @@ export default function InvoiceActions({
                 value={item.description}
                 onChange={e => setExtraItems(prev => prev.map((it, idx) => idx === i ? { ...it, description: e.target.value } : it))}
                 placeholder="e.g. Letter boards, Extra session"
-                className="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
               <span className="text-gray-400 text-sm">$</span>
               <input
@@ -230,7 +230,7 @@ export default function InvoiceActions({
                 value={item.amount || ''}
                 onChange={e => setExtraItems(prev => prev.map((it, idx) => idx === i ? { ...it, amount: parseFloat(e.target.value) || 0 } : it))}
                 placeholder="0.00"
-                className="w-24 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-24 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
               <button
                 onClick={() => setExtraItems(prev => prev.filter((_, idx) => idx !== i))}
@@ -252,7 +252,7 @@ export default function InvoiceActions({
           onChange={e => setNotes(e.target.value)}
           rows={3}
           placeholder="e.g. EFA reimbursement, payment plan details, session notes…"
-          className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+          className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none"
         />
       </div>
 
@@ -268,7 +268,7 @@ export default function InvoiceActions({
               setIsPaid(e.target.checked)
               if (e.target.checked && !amountPaid) setAmountPaid(String(subtotal))
             }}
-            className="w-4 h-4 rounded accent-green-600"
+            className="w-4 h-4 rounded accent-[#2a1f17]"
           />
           <span className="text-sm font-medium text-gray-700">Paid in full</span>
         </label>
@@ -282,10 +282,10 @@ export default function InvoiceActions({
             value={amountPaid}
             onChange={e => setAmountPaid(e.target.value)}
             placeholder="0.00"
-            className="w-32 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-32 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
           />
           {parseFloat(amountPaid) > 0 && (
-            <span className={`text-sm font-semibold ${balance === 0 ? 'text-green-600' : 'text-orange-500'}`}>
+            <span className={`text-sm font-semibold ${balance === 0 ? 'text-[#8a7060]' : 'text-[#8a7060]'}`}>
               {balance === 0 ? '✓ Paid in full' : `$${balance.toFixed(2)} remaining`}
             </span>
           )}
@@ -300,7 +300,7 @@ export default function InvoiceActions({
         <button
           onClick={handleSave}
           disabled={saving}
-          className="w-full bg-blue-600 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60 transition-colors"
+          className="w-full bg-[#2a1f17] text-white py-2.5 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
         >
           {saving ? 'Saving…' : saved ? '✓ Saved' : 'Save Changes'}
         </button>
@@ -312,14 +312,14 @@ export default function InvoiceActions({
         <div className="flex gap-3">
           <button
             onClick={() => window.print()}
-            className="flex-1 bg-gray-100 text-gray-700 border-2 border-blue-600 py-2.5 rounded-xl text-sm font-medium hover:bg-gray-200 transition-colors"
+            className="flex-1 bg-gray-100 text-gray-700 border-2 border-[#a08060] py-2.5 rounded-xl text-sm font-medium hover:bg-gray-200 transition-colors"
           >
             Print / Save PDF
           </button>
           <button
             onClick={handleSendEmail}
             disabled={sending}
-            className="flex-1 bg-green-600 text-white py-2.5 rounded-xl text-sm font-medium hover:bg-green-700 disabled:opacity-60 transition-colors"
+            className="flex-1 bg-[#2a1f17] text-white py-2.5 rounded-xl text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
           >
             {sending ? 'Sending…' : sent ? '✓ Sent' : 'Email Invoice'}
           </button>

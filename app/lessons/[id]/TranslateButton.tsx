@@ -149,7 +149,7 @@ export default function TranslateButton({ lessonId }: { lessonId: string }) {
                 <p className="text-center text-[9pt] text-gray-500 mb-1">By {translatedLesson.author}</p>
               )}
               {translatedLesson.hashtags?.length > 0 && (
-                <p className="text-center text-sm text-blue-500 mb-8">{translatedLesson.hashtags.join(' ')}</p>
+                <p className="text-center text-sm text-[#8a7060] mb-8">{translatedLesson.hashtags.join(' ')}</p>
               )}
 
               {translatedLesson.hunks.map(hunk => (
@@ -173,9 +173,9 @@ export default function TranslateButton({ lessonId }: { lessonId: string }) {
                     ))}
                   </div>
                   {hunk.writingPrompt && (
-                    <div className="mt-3 border border-pink-200 rounded-lg p-3 bg-pink-50">
-                      <p className="text-xs font-semibold text-pink-500 uppercase tracking-wide mb-1">Writing Prompt</p>
-                      <p className="text-sm text-pink-600">{hunk.writingPrompt}</p>
+                    <div className="mt-3 border border-[#e8d79f] rounded-lg p-3 bg-[#fbf5e3]">
+                      <p className="text-xs font-semibold text-[#8a7060] uppercase tracking-wide mb-1">Writing Prompt</p>
+                      <p className="text-sm text-[#8a7060]">{hunk.writingPrompt}</p>
                     </div>
                   )}
                 </section>
@@ -193,7 +193,7 @@ export default function TranslateButton({ lessonId }: { lessonId: string }) {
                 <span className="font-medium text-orange-500">SEMI-OPEN</span> |{' '}
                 <span className="font-medium text-purple-700">MATH</span> |{' '}
                 <span className="font-medium text-blue-600">PRIOR KNOWLEDGE</span> |{' '}
-                <span className="font-medium text-pink-600">OPEN</span> |{' '}
+                <span className="font-medium text-[#8a7060]">OPEN</span> |{' '}
                 <span className="font-medium text-red-600">VAKT</span>
               </div>
             </div>

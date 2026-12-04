@@ -57,7 +57,7 @@ export default function TestimonialManager({ testimonials: initial }: { testimon
             {t.role_description && <p className="text-xs text-gray-500">{t.role_description}</p>}
             <p className="text-xs text-gray-400 mt-0.5">{new Date(t.submitted_at).toLocaleDateString()}</p>
           </div>
-          <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${t.approved ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700'}`}>
+          <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${t.approved ? 'bg-[#fdf9f4] text-[#5a4a3a]' : 'bg-[#fdf9f4] text-[#5a4a3a]'}`}>
             {t.approved ? 'Live' : 'Pending'}
           </span>
         </div>
@@ -96,7 +96,7 @@ export default function TestimonialManager({ testimonials: initial }: { testimon
     <div className="space-y-10">
       <div>
         <h2 className="text-base font-bold text-gray-800 mb-4">
-          Pending Review <span className="ml-1 text-amber-600">({pending.length})</span>
+          Pending Review <span className="ml-1 text-[#8a7060]">({pending.length})</span>
         </h2>
         {pending.length === 0
           ? <p className="text-sm text-gray-400">No pending submissions.</p>
@@ -106,7 +106,7 @@ export default function TestimonialManager({ testimonials: initial }: { testimon
 
       <div>
         <h2 className="text-base font-bold text-gray-800 mb-4">
-          Published <span className="ml-1 text-green-600">({approved.length})</span>
+          Published <span className="ml-1 text-[#8a7060]">({approved.length})</span>
         </h2>
         {approved.length === 0
           ? <p className="text-sm text-gray-400">No published testimonials yet.</p>

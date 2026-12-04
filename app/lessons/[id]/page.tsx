@@ -84,11 +84,11 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
       <div className="min-h-screen">
         <OmbreRow><nav className="relative z-10 print:hidden flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
           <div className="flex gap-3">
-            <Link href="/lessons" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">← All Lessons</Link>
+            <Link href="/lessons" className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">← All Lessons</Link>
           </div>
           <div className="flex gap-3">
             <SuggestEditButton lessonId={id} lessonTitle={lesson.title} variant="button" />
-            <a href="/subscribe" className="bg-yellow-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-yellow-300 transition-colors">
+            <a href="/subscribe" className="bg-[#fdf9f4] text-gray-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-[#f0ede8] transition-colors">
               Subscribe $9.99/mo
             </a>
           </div>
@@ -115,9 +115,9 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           )}
 
           {/* Preview banner */}
-          <div className="mb-6 bg-yellow-50 border-2 border-yellow-300 rounded-xl px-5 py-3 text-center">
-            <p className="text-sm font-semibold text-yellow-800">Preview — Section 1 of {lesson.hunks.length}</p>
-            <p className="text-xs text-yellow-700 mt-0.5">Subscribe to unlock all {lesson.hunks.length} sections, print, and use this lesson in a live session.</p>
+          <div className="mb-6 bg-[#fbf5e3] border-2 border-[#e8d79f] rounded-xl px-5 py-3 text-center">
+            <p className="text-sm font-semibold text-[#5a4a3a]">Preview — Section 1 of {lesson.hunks.length}</p>
+            <p className="text-xs text-[#5a4a3a] mt-0.5">Subscribe to unlock all {lesson.hunks.length} sections, print, and use this lesson in a live session.</p>
           </div>
 
           {/* Hunk 1 — fully visible */}
@@ -163,7 +163,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           <div className="text-center py-6 border-t border-gray-100">
             <p className="text-base font-semibold text-gray-700 mb-1">Unlock all {lesson.hunks.length} sections</p>
             <p className="text-sm text-gray-500 mb-4">Subscribe for $9.99/month to access the full library, print lessons, and run live sessions.</p>
-            <a href="/subscribe" className="inline-block bg-yellow-200 text-gray-800 px-8 py-3 rounded-xl text-sm font-bold hover:bg-yellow-300 transition-colors">
+            <a href="/subscribe" className="inline-block bg-[#fdf9f4] text-gray-800 px-8 py-3 rounded-xl text-sm font-bold hover:bg-[#f0ede8] transition-colors">
               Subscribe $9.99/mo
             </a>
           </div>
@@ -178,8 +178,8 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
     <div className="min-h-screen">
       <OmbreRow><nav className="relative z-10 print:hidden flex items-center justify-between px-6 py-4 max-w-4xl mx-auto">
         <div className="flex gap-3">
-          <Link href="/generate" className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">+ New Lesson</Link>
-          <Link href="/lessons" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">← All Lessons</Link>
+          <Link href="/generate" className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors">+ New Lesson</Link>
+          <Link href="/lessons" className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">← All Lessons</Link>
         </div>
         <div className="flex gap-3 flex-wrap justify-end">
           <SuggestEditButton lessonId={id} lessonTitle={lesson.title} variant="button" />
@@ -188,13 +188,13 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           {(isAdmin || (userId && lesson.practitionerId === userId)) && !lesson.hunks.some(h => h.brainBreak) && <AddBrainBreaksButton lessonId={id} />}
           <a
             href="mailto:wordups2c@gmail.com"
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+            className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors"
           >
             Contact
           </a>
           {isAdmin && <FactCheckButton lessonId={id} />}
           {isAdmin && <VerifyToggle lessonId={id} initialVerified={lesson.verified ?? false} />}
-          {isAdmin && <Link href={`/lessons/${id}/edit`} className="bg-yellow-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-medium hover:bg-yellow-300 transition-colors">Edit Lesson</Link>}
+          {isAdmin && <Link href={`/lessons/${id}/edit`} className="bg-[#fdf9f4] text-gray-800 px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#f0ede8] transition-colors">Edit Lesson</Link>}
           {isAdmin && <EditTypesButton lessonId={id} initialHunks={lesson.hunks} />}
           {isAdmin && <DeleteButton />}
         </div>
@@ -287,7 +287,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           <span className="text-orange-500 font-medium">SEMI-OPEN</span> |{' '}
           <span className="text-purple-700 font-medium">MATH</span> |{' '}
           <span className="text-blue-600 font-medium">PRIOR KNOWLEDGE</span> |{' '}
-          <span className="text-pink-600 font-medium">OPEN</span> |{' '}
+          <span className="text-[#8a7060] font-medium">OPEN</span> |{' '}
           <span className="text-red-600 font-medium">VAKT</span>
         </footer>
 

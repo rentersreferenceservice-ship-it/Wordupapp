@@ -1,7 +1,7 @@
 import type { StudentProfile } from '@/lib/intakeStore'
 
 function Badge() {
-  return <span className="text-xs font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full ml-2">Needs review</span>
+  return <span className="text-xs font-semibold text-[#5a4a3a] bg-[#fdf9f4] px-2 py-0.5 rounded-full ml-2">Needs review</span>
 }
 
 function Row({ label, value, needsReview }: { label: string; value: string | null | undefined; needsReview: boolean }) {

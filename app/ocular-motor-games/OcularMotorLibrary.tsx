@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { ombre } from '@/lib/brandOmbre'
 import type { BrainBreak, EyeHandGame, GameSpeed, GameStyle, TargetSize } from '@/lib/types'
 import { BrainBreakOverlay } from '@/app/components/BrainBreakCard'
 import { useTabletConnection } from '@/app/components/TabletConnectionProvider'
@@ -46,7 +47,7 @@ function Choice<T extends string | number>({ label, value, options, onChange }: 
       <span className="text-xs font-semibold text-gray-500 w-14">{label}</span>
       {options.map(o => (
         <button key={String(o.v)} type="button" onClick={() => onChange(o.v)}
-          className={`px-2.5 py-1 rounded-lg text-xs border-2 ${value === o.v ? 'bg-blue-600 text-white border-blue-600' : 'bg-white border-gray-200 text-gray-700'}`}>
+          className={`px-2.5 py-1 rounded-lg text-xs border-2 ${value === o.v ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white border-gray-200 text-gray-700'}`}>
           {o.label}
         </button>
       ))}
@@ -56,7 +57,7 @@ function Choice<T extends string | number>({ label, value, options, onChange }: 
 
 const SIZES: { v: TargetSize; label: string }[] = [{ v: 'large', label: 'Large' }, { v: 'medium', label: 'Medium' }, { v: 'small', label: 'Small' }]
 
-function GameRow({ meta, style }: { meta: typeof GAMES[number]; style: GameStyle }) {
+function GameRow({ meta, style, shade }: { meta: typeof GAMES[number]; style: GameStyle; shade: ReturnType<typeof ombre> }) {
   const tablet = useTabletConnection()
   // Teens & adults start a step harder; everything is still adjustable.
   const teen = style === 'grownup'
@@ -124,23 +125,23 @@ function GameRow({ meta, style }: { meta: typeof GAMES[number]; style: GameStyle
   const showCount = ['bubbles', 'leftright', 'dots', 'findletter', 'oddone'].includes(meta.key)
 
   return (
-    <div className="border border-gray-200 rounded-2xl p-4 space-y-3 bg-white">
+    <div className="border border-gray-200 rounded-2xl p-4 space-y-3 bg-white" style={{ borderLeft: `8px solid ${shade.backgroundColor}` }}>
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <p className="font-bold text-gray-900">
             {(teen && GROWNUP_ICON[meta.key]) || meta.emoji} {meta.name}
-            <span className="ml-2 text-xs font-medium text-purple-700 bg-purple-50 px-2 py-0.5 rounded-full">{meta.skill}</span>
+            <span className="ml-2 text-xs font-medium text-[#5a4a3a] bg-[#fbf5e3] px-2 py-0.5 rounded-full">{meta.skill}</span>
             <span className="ml-1 text-xs font-medium text-gray-600 bg-gray-100 px-2 py-0.5 rounded-full">{meta.ages}</span>
           </p>
           <p className="text-sm text-gray-500 mt-0.5">{meta.how}</p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          <button type="button" onClick={() => setPlaying(levelsGame)} className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-700">
+          <button type="button" onClick={() => setPlaying(levelsGame)} style={shade} className="border-2 px-4 py-2 rounded-lg text-sm font-semibold hover:brightness-110 transition">
             ▶ Play levels{startLevel > 0 ? ` (from ${startLevel + 1})` : ''}
           </button>
           {tablet.code && (
             <button type="button" onClick={() => { tablet.sendGame(levelsGame); setSentLevels(true); setTimeout(() => setSentLevels(false), 1500) }}
-              className="bg-white text-purple-700 border-2 border-purple-300 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-50">
+              className="bg-white text-[#5a4a3a] border-2 border-[#e8d79f] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#f0ede8]">
               {sentLevels ? '✓ Sent' : '📲 Send levels to tablet'}
             </button>
           )}
@@ -151,7 +152,7 @@ function GameRow({ meta, style }: { meta: typeof GAMES[number]; style: GameStyle
           <span className="text-xs font-semibold text-gray-500 w-14">Start at</span>
           {Array.from({ length: levelCount }, (_, i) => (
             <button key={i} type="button" onClick={() => setStartLevel(i)}
-              className={`w-8 h-8 rounded-full text-xs font-bold border-2 ${startLevel === i ? 'bg-purple-600 text-white border-purple-600' : 'bg-white border-gray-200 text-gray-600'}`}>{i + 1}</button>
+              className={`w-8 h-8 rounded-full text-xs font-bold border-2 ${startLevel === i ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white border-gray-200 text-gray-600'}`}>{i + 1}</button>
           ))}
         </div>
       )}
@@ -161,10 +162,10 @@ function GameRow({ meta, style }: { meta: typeof GAMES[number]; style: GameStyle
       {showCustom && (
       <div className="space-y-2 border-t border-gray-100 pt-3">
         <div className="flex gap-2">
-          <button type="button" onClick={() => setPlaying(build())} className="bg-white text-purple-700 border-2 border-purple-300 px-3 py-1.5 rounded-lg text-sm font-semibold">▶ Play with these settings</button>
+          <button type="button" onClick={() => setPlaying(build())} className="bg-white text-[#5a4a3a] border-2 border-[#e8d79f] px-3 py-1.5 rounded-lg text-sm font-semibold">▶ Play with these settings</button>
           {tablet.code && (
             <button type="button" onClick={() => { tablet.sendGame(build()); setSent(true); setTimeout(() => setSent(false), 1500) }}
-              className="bg-white text-purple-700 border-2 border-purple-300 px-3 py-1.5 rounded-lg text-sm font-semibold">{sent ? '✓ Sent' : '📲 Send these to tablet'}</button>
+              className="bg-white text-[#5a4a3a] border-2 border-[#e8d79f] px-3 py-1.5 rounded-lg text-sm font-semibold">{sent ? '✓ Sent' : '📲 Send these to tablet'}</button>
           )}
         </div>
         {meta.key === 'cardmatch' && (
@@ -244,15 +245,15 @@ export default function OcularMotorLibrary() {
     <div className="space-y-3">
       <div className="flex items-center gap-2 flex-wrap bg-gray-50 rounded-xl px-4 py-3">
         <span className="text-sm font-semibold text-gray-700">Age group:</span>
-        <button type="button" onClick={() => setStyle('playful')} className={`px-3 py-1.5 rounded-lg text-sm border-2 ${!teen ? 'bg-blue-600 text-white border-blue-600' : 'bg-white border-gray-300'}`}>🐸 Kids</button>
-        <button type="button" onClick={() => setStyle('grownup')} className={`px-3 py-1.5 rounded-lg text-sm border-2 ${teen ? 'bg-blue-600 text-white border-blue-600' : 'bg-white border-gray-300'}`}>🔵 Teens & adults</button>
+        <button type="button" onClick={() => setStyle('playful')} className={`px-3 py-1.5 rounded-lg text-sm border-2 ${!teen ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white border-gray-300'}`}>🐸 Kids</button>
+        <button type="button" onClick={() => setStyle('grownup')} className={`px-3 py-1.5 rounded-lg text-sm border-2 ${teen ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white border-gray-300'}`}>🔵 Teens & adults</button>
         <p className="w-full text-xs text-gray-500">
           {teen
             ? 'Teens & adults: plain shapes and letters instead of animals, harder starting settings, and the teen & adult games first.'
             : 'Kids: playful pictures and easy starting settings (large targets, small mazes, 4 cards).'}
         </p>
       </div>
-      {games.map(g => <GameRow key={`${g.key}-${style}`} meta={g} style={style} />)}
+      {games.map((g, i) => <GameRow key={`${g.key}-${style}`} meta={g} style={style} shade={ombre(i, games.length)} />)}
     </div>
   )
 }

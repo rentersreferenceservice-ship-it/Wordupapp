@@ -40,7 +40,7 @@ export function ReadinessPanel({ ctx, setCtx, onCopyToNotes }: {
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} className="w-full text-left">
-        <p className="text-xs font-semibold text-amber-700">Readiness &amp; context <span className="font-normal text-amber-600 underline">edit</span></p>
+        <p className="text-xs font-semibold text-[#5a4a3a]">Readiness &amp; context <span className="font-normal text-[#8a7060] underline">edit</span></p>
         <p className="text-sm text-gray-700 mt-0.5">{summary || 'Nothing checked — tap to fill in.'}</p>
       </button>
     )
@@ -48,8 +48,8 @@ export function ReadinessPanel({ ctx, setCtx, onCopyToNotes }: {
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-xs font-semibold text-amber-700">Readiness &amp; context</p>
-        <button type="button" onClick={() => setOpen(false)} className="text-xs font-semibold text-amber-700 border border-amber-300 px-2 py-0.5 rounded-lg hover:bg-amber-100">Done ▴</button>
+        <p className="text-xs font-semibold text-[#5a4a3a]">Readiness &amp; context</p>
+        <button type="button" onClick={() => setOpen(false)} className="text-xs font-semibold text-[#5a4a3a] border border-[#e8d79f] px-2 py-0.5 rounded-lg hover:bg-[#f0ede8]">Done ▴</button>
       </div>
       <div>
         <p className="text-xs text-gray-400 mb-1.5">Relevant circumstances today</p>
@@ -58,7 +58,7 @@ export function ReadinessPanel({ ctx, setCtx, onCopyToNotes }: {
             const on = (ctx.factors ?? []).includes(f)
             return (
               <button key={f} type="button" onClick={() => setCtx(c => ({ ...c, factors: toggle(c.factors, f) }))}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border-2 transition-colors ${on ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-gray-600 border-gray-200 hover:border-amber-300'}`}>
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-medium border-2 transition-colors ${on ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white text-gray-600 border-gray-200 hover:border-[#C9A435]'}`}>
                 {f}
               </button>
             )
@@ -66,7 +66,7 @@ export function ReadinessPanel({ ctx, setCtx, onCopyToNotes }: {
         </div>
         {(ctx.factors ?? []).includes('Other') && (
           <input type="text" value={ctx.other ?? ''} onChange={e => setCtx(c => ({ ...c, other: e.target.value }))}
-            placeholder="Other — a few words" className="mt-2 w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            placeholder="Other — a few words" className="mt-2 w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
         )}
       </div>
 
@@ -80,7 +80,7 @@ export function ReadinessPanel({ ctx, setCtx, onCopyToNotes }: {
               return (
                 <button key={o} type="button"
                   onClick={() => setCtx(c => ({ ...c, ratings: { ...c.ratings, [r.key]: on ? undefined : o } }))}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold border-2 transition-colors ${on ? 'bg-purple-600 text-white border-purple-600' : 'bg-white text-gray-600 border-gray-200 hover:border-purple-300'}`}>
+                  className={`px-3 py-1 rounded-full text-xs font-semibold border-2 transition-colors ${on ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white text-gray-600 border-gray-200 hover:border-[#C9A435]'}`}>
                   {o}
                 </button>
               )
@@ -92,7 +92,7 @@ export function ReadinessPanel({ ctx, setCtx, onCopyToNotes }: {
       {onCopyToNotes && (
         <button type="button" disabled={!summary}
           onClick={() => { onCopyToNotes(summary); setCopied(true); setTimeout(() => setCopied(false), 1500) }}
-          className="text-xs font-semibold text-purple-700 border-2 border-purple-300 px-3 py-1.5 rounded-lg hover:bg-purple-50 disabled:opacity-40">
+          className="text-xs font-semibold text-[#5a4a3a] border-2 border-[#e8d79f] px-3 py-1.5 rounded-lg hover:bg-[#f0ede8] disabled:opacity-40">
           {copied ? '✓ Added to notes' : '📋 Copy into Session Notes'}
         </button>
       )}
@@ -108,7 +108,7 @@ export function AfterChips({ ctx, setCtx }: { ctx: SessionContext; setCtx: React
         const on = (ctx.after ?? []).includes(a)
         return (
           <button key={a} type="button" onClick={() => setCtx(c => ({ ...c, after: toggle(c.after, a) }))}
-            className={`px-2.5 py-1 rounded-full text-xs font-medium border-2 transition-colors ${on ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-gray-600 border-gray-200 hover:border-sky-300'}`}>
+            className={`px-2.5 py-1 rounded-full text-xs font-medium border-2 transition-colors ${on ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white text-gray-600 border-gray-200 hover:border-[#C9A435]'}`}>
             {a}
           </button>
         )

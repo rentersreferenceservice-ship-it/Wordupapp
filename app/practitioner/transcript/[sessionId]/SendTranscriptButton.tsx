@@ -46,7 +46,7 @@ function EmailInput({ value, onChange, autoFocus, history }: {
         onFocus={() => setOpen(true)}
         placeholder="Recipient email..."
         autoFocus={autoFocus}
-        className="border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 w-56"
+        className="border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#C9A435] w-56"
       />
       {open && suggestions.length > 0 && (
         <ul className="absolute z-50 top-full left-0 mt-1 w-56 bg-white border border-gray-200 rounded-lg shadow-lg max-h-40 overflow-y-auto">
@@ -54,7 +54,7 @@ function EmailInput({ value, onChange, autoFocus, history }: {
             <li
               key={s}
               onMouseDown={e => { e.preventDefault(); onChange(s); setOpen(false) }}
-              className="px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 cursor-pointer truncate"
+              className="px-3 py-2 text-sm text-gray-700 hover:bg-[#f0ede8] cursor-pointer truncate"
             >
               {s}
             </li>
@@ -117,7 +117,7 @@ export default function SendTranscriptButton({ sessionId, defaultTo }: { session
   if (sent) {
     const trimmed = emails.map(e => e.trim()).filter(Boolean)
     return (
-      <span className="text-sm text-green-600 font-medium px-4 py-2">
+      <span className="text-sm text-[#8a7060] font-medium px-4 py-2">
         ✓ Sent to {trimmed.join(', ')}
       </span>
     )
@@ -127,7 +127,7 @@ export default function SendTranscriptButton({ sessionId, defaultTo }: { session
     return (
       <button
         onClick={() => setOpen(true)}
-        className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
+        className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
       >
         Send via Email
       </button>
@@ -160,18 +160,18 @@ export default function SendTranscriptButton({ sessionId, defaultTo }: { session
           type="checkbox"
           checked={includeTranscript}
           onChange={e => setIncludeTranscript(e.target.checked)}
-          className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+          className="rounded border-gray-300 text-[#8a7060] focus:ring-[#C9A435]"
         />
         Include full transcript PDF
       </label>
       <div className="flex items-center gap-2 flex-wrap">
-        <button onClick={addEmail} className="text-blue-600 hover:text-blue-800 text-xs font-medium">
+        <button onClick={addEmail} className="text-[#8a7060] hover:text-[#2a1f17] text-xs font-medium">
           + Add another email
         </button>
         <button
           onClick={handleSend}
           disabled={sending}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-50"
+          className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors disabled:opacity-50"
         >
           {sending ? 'Sending…' : 'Send'}
         </button>

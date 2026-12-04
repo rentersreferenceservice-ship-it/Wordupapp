@@ -55,7 +55,7 @@ export default function BackfillButton() {
         <p className="mt-2 text-xs text-gray-500">{totalLessons} lessons updated, {totalHunks} prompts added so far…</p>
       )}
       {status === 'done' && (
-        <p className="mt-2 text-xs text-green-600">Done! {totalLessons} lessons updated, {totalHunks} writing prompts added.</p>
+        <p className="mt-2 text-xs text-[#8a7060]">Done! {totalLessons} lessons updated, {totalHunks} writing prompts added.</p>
       )}
       {status === 'error' && (
         <p className="mt-2 text-xs text-red-500">{result}</p>

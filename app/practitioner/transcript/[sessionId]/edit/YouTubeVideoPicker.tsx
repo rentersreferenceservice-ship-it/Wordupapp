@@ -68,7 +68,7 @@ export default function YouTubeVideoPicker({ onSelect }: { onSelect: (url: strin
           {notConnected && (
             <div className="px-4 py-5 text-center">
               <p className="text-sm text-gray-600 mb-2">YouTube not connected.</p>
-              <a href="/practitioner/dashboard" target="_blank" className="text-xs text-blue-600 underline">
+              <a href="/practitioner/dashboard" target="_blank" className="text-xs text-[#8a7060] underline">
                 Connect on your dashboard
               </a>
             </div>
@@ -87,7 +87,7 @@ export default function YouTubeVideoPicker({ onSelect }: { onSelect: (url: strin
                   <button
                     type="button"
                     onClick={() => pick(v)}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-blue-50 transition-colors text-left"
+                    className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-[#f0ede8] transition-colors text-left"
                   >
                     {v.thumbnail && (
                       <img src={v.thumbnail} alt="" className="w-16 h-9 rounded object-cover shrink-0 bg-gray-100" />

@@ -158,7 +158,7 @@ export default function BookViewer({ book }: { book: Book }) {
                 <li><span className="font-semibold">2.</span> Tap <span className="font-semibold">Add to Home Screen</span></li>
               </ol>
             )}
-            <button onClick={() => setShowHomeScreenTip(false)} className="mt-5 w-full bg-blue-600 text-white py-2.5 rounded-xl text-sm font-semibold">
+            <button onClick={() => setShowHomeScreenTip(false)} className="mt-5 w-full bg-[#2a1f17] text-white py-2.5 rounded-xl text-sm font-semibold">
               Got it
             </button>
           </div>

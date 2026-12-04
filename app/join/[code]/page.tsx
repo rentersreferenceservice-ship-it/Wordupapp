@@ -43,7 +43,7 @@ export default function JoinPage({ params }: { params: Promise<{ code: string }>
           {status === 'redeeming' && <p className="text-gray-500">Activating your access…</p>}
           {status === 'success' && (
             <>
-              <p className="text-2xl font-bold text-green-600 mb-2">You&apos;re all set!</p>
+              <p className="text-2xl font-bold text-[#8a7060] mb-2">You&apos;re all set!</p>
               <p className="text-gray-600">Your access has been activated. Taking you to the generator…</p>
             </>
           )}
@@ -68,18 +68,18 @@ export default function JoinPage({ params }: { params: Promise<{ code: string }>
           Your practitioner has given you access to the Word Up Letterboard Lesson Generator.
           Create a free account to get started.
         </p>
-        <div className="bg-blue-50 border border-blue-200 rounded-xl px-4 py-2 mb-6 inline-block">
-          <p className="text-xs text-blue-500 font-medium">Access code</p>
-          <p className="font-mono font-bold text-blue-800 text-lg tracking-widest">{upperCode}</p>
+        <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl px-4 py-2 mb-6 inline-block">
+          <p className="text-xs text-[#8a7060] font-medium">Access code</p>
+          <p className="font-mono font-bold text-[#5a4a3a] text-lg tracking-widest">{upperCode}</p>
         </div>
         <div className="space-y-3">
           <SignUpButton forceRedirectUrl={`/join/${upperCode}`}>
-            <button className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition-colors">
+            <button className="w-full bg-[#2a1f17] text-white py-3 rounded-xl font-semibold hover:bg-[#5a4a3a] transition-colors">
               Create Account
             </button>
           </SignUpButton>
           <SignInButton forceRedirectUrl={`/join/${upperCode}`}>
-            <button className="w-full bg-gray-100 text-gray-700 border-2 border-blue-600 py-3 rounded-xl font-medium hover:bg-gray-200 transition-colors text-sm">
+            <button className="w-full bg-gray-100 text-gray-700 border-2 border-[#a08060] py-3 rounded-xl font-medium hover:bg-gray-200 transition-colors text-sm">
               Already have an account? Sign In
             </button>
           </SignInButton>

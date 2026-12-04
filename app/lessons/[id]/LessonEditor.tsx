@@ -101,7 +101,7 @@ export default function LessonEditor({ lesson: original }: { lesson: Lesson }) {
               </button>
               <button
                 onClick={saveEdits}
-                className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors"
+                className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors"
               >
                 Save changes
               </button>
@@ -109,20 +109,20 @@ export default function LessonEditor({ lesson: original }: { lesson: Lesson }) {
           ) : (
             <button
               onClick={() => setEditing(true)}
-              className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
+              className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
             >
               ✏️ Edit lesson
             </button>
           )}
           <button
             onClick={() => window.print()}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+            className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors"
           >
             Print
           </button>
           <a
             href={`/api/lessons/${lesson.id}/docx`}
-            className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
+            className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
           >
             Download DOCX
           </a>
@@ -131,7 +131,7 @@ export default function LessonEditor({ lesson: original }: { lesson: Lesson }) {
 
       {saved && (
         <div className="print:hidden relative z-10 max-w-4xl mx-auto px-8">
-          <p className="text-green-700 text-sm bg-green-50 border border-green-200 rounded-lg px-4 py-2">
+          <p className="text-[#5a4a3a] text-sm bg-[#fbf5e3] border border-[#e8d79f] rounded-lg px-4 py-2">
             Changes saved! Download DOCX or Print to get your edited version.
           </p>
         </div>
@@ -146,7 +146,7 @@ export default function LessonEditor({ lesson: original }: { lesson: Lesson }) {
 
         {/* Hashtags */}
         {lesson.hashtags?.length > 0 && (
-          <p className="text-center text-sm text-blue-500 mb-8">
+          <p className="text-center text-sm text-[#8a7060] mb-8">
             {lesson.hashtags.join(' ')}
           </p>
         )}
@@ -158,7 +158,7 @@ export default function LessonEditor({ lesson: original }: { lesson: Lesson }) {
               <textarea
                 value={hunk.text}
                 onChange={e => updateHunkText(hunkIdx, e.target.value)}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm leading-relaxed mb-3 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-y"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm leading-relaxed mb-3 focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-y"
                 rows={4}
               />
             ) : (
@@ -189,13 +189,13 @@ export default function LessonEditor({ lesson: original }: { lesson: Lesson }) {
                         value={q.question}
                         onChange={e => updateQuestion(hunkIdx, qi, 'question', e.target.value)}
                         placeholder="Question"
-                        className="w-full border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-400"
+                        className="w-full border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-[#C9A435]"
                       />
                       <input
                         value={q.answer}
                         onChange={e => updateQuestion(hunkIdx, qi, 'answer', e.target.value)}
                         placeholder="Answer (ALL CAPS)"
-                        className="w-full border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-400"
+                        className="w-full border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-[#C9A435]"
                       />
                     </div>
                   ) : (
@@ -210,7 +210,7 @@ export default function LessonEditor({ lesson: original }: { lesson: Lesson }) {
               {editing && (
                 <button
                   onClick={() => addQuestion(hunkIdx)}
-                  className="text-sm text-blue-600 hover:underline mt-1"
+                  className="text-sm text-[#8a7060] hover:underline mt-1"
                 >
                   + Add question
                 </button>
@@ -218,22 +218,22 @@ export default function LessonEditor({ lesson: original }: { lesson: Lesson }) {
             </div>
 
             {/* Writing Prompts — Beginner / Intermediate / Pro */}
-            <div className="mt-3 border border-pink-200 rounded-lg p-3 bg-pink-50 space-y-2">
-              <p className="text-xs font-semibold text-pink-500 uppercase tracking-wide">Writing Prompts</p>
+            <div className="mt-3 border border-[#e8d79f] rounded-lg p-3 bg-[#fbf5e3] space-y-2">
+              <p className="text-xs font-semibold text-[#8a7060] uppercase tracking-wide">Writing Prompts</p>
               {(['beginner', 'intermediate', 'pro'] as const).map(tier => {
                 const text = hunk.writingPrompts?.[tier] ?? (tier === 'pro' ? hunk.writingPrompt ?? '' : '')
                 return (
                   <div key={tier}>
-                    <p className="text-[10px] font-semibold text-pink-400 uppercase tracking-wide">{tier}</p>
+                    <p className="text-[10px] font-semibold text-[#8a7060] uppercase tracking-wide">{tier}</p>
                     {editing ? (
                       <textarea
                         value={text}
                         onChange={e => updateWritingPromptTier(hunkIdx, tier, e.target.value)}
                         rows={2}
-                        className="w-full border border-pink-200 rounded px-2 py-1 text-sm text-pink-700 focus:outline-none focus:ring-1 focus:ring-pink-400 bg-white resize-none"
+                        className="w-full border border-[#e8d79f] rounded px-2 py-1 text-sm text-[#5a4a3a] focus:outline-none focus:ring-1 focus:ring-[#C9A435] bg-white resize-none"
                       />
                     ) : (
-                      <p className="text-sm text-pink-600">{text}</p>
+                      <p className="text-sm text-[#8a7060]">{text}</p>
                     )}
                   </div>
                 )
@@ -257,7 +257,7 @@ export default function LessonEditor({ lesson: original }: { lesson: Lesson }) {
           <span className="text-orange-600 font-medium">SEMI-OPEN</span> |{' '}
           <span className="text-purple-700 font-medium">MATH</span> |{' '}
           <span className="text-blue-600 font-medium">PRIOR KNOWLEDGE</span> |{' '}
-          <span className="text-pink-600 font-medium">OPEN</span> |{' '}
+          <span className="text-[#8a7060] font-medium">OPEN</span> |{' '}
           <span className="text-red-600 font-medium">VAKT</span>
         </footer>
 

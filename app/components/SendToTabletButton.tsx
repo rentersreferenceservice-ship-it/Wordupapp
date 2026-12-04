@@ -20,7 +20,7 @@ export default function SendToTabletButton({ questionText }: { questionText: str
       type="button"
       onClick={handleClick}
       title="Send this question to the connected tablet"
-      className="print:hidden shrink-0 text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-lg hover:bg-blue-200 transition-colors whitespace-nowrap"
+      className="print:hidden shrink-0 text-xs bg-[#fdf9f4] text-[#5a4a3a] px-2 py-1 rounded-lg hover:bg-[#f0ede8] transition-colors whitespace-nowrap"
     >
       {justSent ? '✓ Sent' : '📲 Send'}
     </button>

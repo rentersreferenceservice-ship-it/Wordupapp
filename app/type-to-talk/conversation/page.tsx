@@ -19,7 +19,7 @@ export default function ConversationStartPage() {
             Two spellers, each on their own tablet, take turns asking and answering each other — the whole conversation
             stays on both screens like a text thread, and every letter, word and sentence is read aloud as it&apos;s typed.
           </p>
-          <ol className="text-sm text-gray-600 text-left space-y-1 list-decimal list-inside bg-purple-50 rounded-xl px-4 py-3">
+          <ol className="text-sm text-gray-600 text-left space-y-1 list-decimal list-inside bg-[#fbf5e3] rounded-xl px-4 py-3">
             <li>Tap the button below on one tablet.</li>
             <li>Scan the QR code it shows with the other tablet — or copy the link and send it (for example in the Zoom chat).</li>
             <li>Start typing. Tap Send and it appears on both screens.</li>

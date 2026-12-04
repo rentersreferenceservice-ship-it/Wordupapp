@@ -32,11 +32,11 @@ export default function FamilyGames({ token, name, grownup, results }: { token: 
           const lv = startLevel(g.key)
           return (
             <button key={g.key} type="button" onClick={() => setPlaying({ type: 'levels', game: g.key, style, start: lv })}
-              className="text-left bg-white border-2 border-gray-200 hover:border-purple-400 rounded-2xl p-3 transition-colors">
+              className="text-left bg-white border-2 border-gray-200 hover:border-[#C9A435] rounded-2xl p-3 transition-colors">
               <p className="text-3xl">{g.emoji}</p>
               <p className="font-semibold text-gray-900 mt-1">{g.name}</p>
               <p className="text-xs text-gray-500">{g.how}</p>
-              {lv > 0 && <p className="text-xs font-semibold text-purple-700 mt-1">Next: level {lv + 1}</p>}
+              {lv > 0 && <p className="text-xs font-semibold text-[#5a4a3a] mt-1">Next: level {lv + 1}</p>}
             </button>
           )
         })}
@@ -52,16 +52,16 @@ export default function FamilyGames({ token, name, grownup, results }: { token: 
         <p className="text-sm text-gray-500 mt-1">From Word Up. Every game {name} finishes is saved, so you and the practitioner can see progress.</p>
 
         <div className="flex gap-2 mt-4 mb-5">
-          <button type="button" onClick={() => setTab('play')} className={`px-4 py-2 rounded-xl text-sm font-semibold border-2 ${tab === 'play' ? 'bg-purple-600 text-white border-purple-600' : 'bg-white border-gray-200 text-gray-700'}`}>Play</button>
-          <button type="button" onClick={() => { setTab('progress'); router.refresh() }} className={`px-4 py-2 rounded-xl text-sm font-semibold border-2 ${tab === 'progress' ? 'bg-purple-600 text-white border-purple-600' : 'bg-white border-gray-200 text-gray-700'}`}>Progress</button>
+          <button type="button" onClick={() => setTab('play')} className={`px-4 py-2 rounded-xl text-sm font-semibold border-2 ${tab === 'play' ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white border-gray-200 text-gray-700'}`}>Play</button>
+          <button type="button" onClick={() => { setTab('progress'); router.refresh() }} className={`px-4 py-2 rounded-xl text-sm font-semibold border-2 ${tab === 'progress' ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white border-gray-200 text-gray-700'}`}>Progress</button>
         </div>
 
         {tab === 'play' ? (
           <div className="space-y-6">
             <div className="flex items-center gap-2 flex-wrap text-sm">
               <span className="text-gray-600">Pictures:</span>
-              <button type="button" onClick={() => setStyle('playful')} className={`px-3 py-1 rounded-lg border-2 ${style === 'playful' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white border-gray-200'}`}>🐸 Kids</button>
-              <button type="button" onClick={() => setStyle('grownup')} className={`px-3 py-1 rounded-lg border-2 ${style === 'grownup' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white border-gray-200'}`}>🔵 Teens &amp; adults</button>
+              <button type="button" onClick={() => setStyle('playful')} className={`px-3 py-1 rounded-lg border-2 ${style === 'playful' ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white border-gray-200'}`}>🐸 Kids</button>
+              <button type="button" onClick={() => setStyle('grownup')} className={`px-3 py-1 rounded-lg border-2 ${style === 'grownup' ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white border-gray-200'}`}>🔵 Teens &amp; adults</button>
             </div>
             {section('eyes', '👀 Eye games')}
             {section('motor', '✋ Hand & motor planning games')}

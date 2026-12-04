@@ -57,7 +57,7 @@ export default function InvoiceSessionFee({ invoiceId, studentId, initialAmount 
           onKeyDown={e => { if (e.key === 'Enter') handleSave(); if (e.key === 'Escape') setEditing(false) }}
           onBlur={handleSave}
           placeholder="0.00"
-          className="w-24 text-right text-sm font-semibold text-gray-900 border-b-2 border-blue-500 focus:outline-none bg-transparent"
+          className="w-24 text-right text-sm font-semibold text-gray-900 border-b-2 border-[#a08060] focus:outline-none bg-transparent"
         />
       </span>
     )
@@ -66,15 +66,15 @@ export default function InvoiceSessionFee({ invoiceId, studentId, initialAmount 
   return (
     <button
       onClick={() => setEditing(true)}
-      className="text-sm font-semibold text-gray-900 hover:text-blue-600 transition-colors group"
+      className="text-sm font-semibold text-gray-900 hover:text-[#2a1f17] transition-colors group"
       title="Click to edit"
     >
       {saving ? <span className="text-gray-400">Saving…</span>
-        : saved ? <span className="text-green-600">✓ Saved</span>
+        : saved ? <span className="text-[#8a7060]">✓ Saved</span>
         : (
           <span>
             ${(parseFloat(amount) || 0).toFixed(2)}
-            <span className="text-gray-300 group-hover:text-blue-400 text-xs ml-1">✎</span>
+            <span className="text-gray-300 group-hover:text-[#2a1f17] text-xs ml-1">✎</span>
           </span>
         )}
     </button>

@@ -255,7 +255,7 @@ export default function ConversationClient({ code }: { code: string }) {
             <p className="text-xs font-semibold text-gray-500 mb-2 text-center">Tap a name</p>
             <div className="flex flex-wrap justify-center gap-2">
               {recentNames.map(n => (
-                <button key={n} type="button" onClick={() => joinAs(n)} className="px-4 py-2.5 rounded-xl border-2 border-purple-300 text-purple-800 font-semibold hover:bg-purple-50">{n}</button>
+                <button key={n} type="button" onClick={() => joinAs(n)} className="px-4 py-2.5 rounded-xl border-2 border-[#e8d79f] text-[#5a4a3a] font-semibold hover:bg-[#f0ede8]">{n}</button>
               ))}
             </div>
             <p className="text-xs text-gray-400 mt-3 text-center">or type a new name</p>
@@ -267,9 +267,9 @@ export default function ConversationClient({ code }: { code: string }) {
             value={nameDraft}
             onChange={e => setNameDraft(e.target.value)}
             placeholder="Speller's name"
-            className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
           />
-          <button type="submit" disabled={!nameDraft.trim()} className="w-full bg-purple-600 text-white py-3 rounded-xl font-semibold hover:bg-purple-700 disabled:opacity-50 transition-colors">
+          <button type="submit" disabled={!nameDraft.trim()} className="w-full bg-[#2a1f17] text-white py-3 rounded-xl font-semibold hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
             Join the conversation
           </button>
         </form>
@@ -288,13 +288,13 @@ export default function ConversationClient({ code }: { code: string }) {
               ? <span className="text-green-700">✓ Connected with {others.join(', ')}</span>
               : 'Waiting for the other speller to join…'}
           </p>
-          <p className="text-sm text-gray-600">Spelling as <b>{name}</b> · <button type="button" onClick={changeName} className="text-purple-700 underline">Change</button></p>
+          <p className="text-sm text-gray-600">Spelling as <b>{name}</b> · <button type="button" onClick={changeName} className="text-[#5a4a3a] underline">Change</button></p>
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => setShowShare(v => !v)} className="text-sm text-purple-700 border-2 border-purple-600 px-3 py-1.5 rounded-lg hover:bg-purple-50">
+          <button type="button" onClick={() => setShowShare(v => !v)} className="text-sm text-[#5a4a3a] border-2 border-[#a08060] px-3 py-1.5 rounded-lg hover:bg-[#f0ede8]">
             {showShare ? 'Hide invite' : 'Invite'}
           </button>
-          <button type="button" onClick={() => setShowVideoShare(v => !v)} className="text-sm text-purple-700 border-2 border-purple-600 px-3 py-1.5 rounded-lg hover:bg-purple-50">
+          <button type="button" onClick={() => setShowVideoShare(v => !v)} className="text-sm text-[#5a4a3a] border-2 border-[#a08060] px-3 py-1.5 rounded-lg hover:bg-[#f0ede8]">
             📺 Share a video
           </button>
           <button type="button" onClick={handleSave} disabled={messages.length === 0} className="text-sm bg-gray-100 text-gray-700 border-2 border-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-200 disabled:opacity-50">
@@ -304,7 +304,7 @@ export default function ConversationClient({ code }: { code: string }) {
       </div>
 
       {showVideoShare && (
-        <form onSubmit={handleShareVideo} className="bg-white border border-purple-200 rounded-2xl p-4 shadow-sm mb-4 space-y-2">
+        <form onSubmit={handleShareVideo} className="bg-white border border-[#e8d79f] rounded-2xl p-4 shadow-sm mb-4 space-y-2">
           <p className="text-sm font-semibold text-gray-700">Share a YouTube video</p>
           <p className="text-xs text-gray-500">Paste a YouTube link. It opens full-screen on the other tablet; when they close it, their conversation is right where they left it.</p>
           <div className="flex gap-2">
@@ -313,9 +313,9 @@ export default function ConversationClient({ code }: { code: string }) {
               value={videoLink}
               onChange={e => setVideoLink(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=…"
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
-            <button type="submit" disabled={!videoLink.trim()} className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-700 disabled:opacity-50">Send</button>
+            <button type="submit" disabled={!videoLink.trim()} className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] disabled:opacity-50">Send</button>
           </div>
           {videoShareMsg && <p className="text-xs text-gray-600">{videoShareMsg}</p>}
         </form>
@@ -342,7 +342,7 @@ export default function ConversationClient({ code }: { code: string }) {
       )}
 
       {connectionLost && (
-        <div className="bg-amber-50 border border-amber-200 text-amber-700 text-sm rounded-lg px-4 py-2 mb-4 text-center">
+        <div className="bg-[#fbf5e3] border border-[#e8d79f] text-[#5a4a3a] text-sm rounded-lg px-4 py-2 mb-4 text-center">
           Connection lost — reconnecting… nothing you&apos;ve written is lost.
         </div>
       )}
@@ -355,7 +355,7 @@ export default function ConversationClient({ code }: { code: string }) {
           const mine = m.from === deviceId
           return (
             <div key={m.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${mine ? 'bg-purple-600 text-white' : 'bg-gray-100 text-gray-900'}`}>
+              <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${mine ? 'bg-[#2a1f17] text-white' : 'bg-gray-100 text-gray-900'}`}>
                 <div className={`flex items-center justify-between gap-3 text-xs mb-1 ${mine ? 'text-purple-200' : 'text-gray-500'}`}>
                   <span className="font-semibold">{mine ? 'You' : m.name}</span>
                   <button type="button" onClick={() => speak(m.text)} title="Read this message aloud" className="whitespace-nowrap hover:opacity-70">🔊 Read aloud</button>
@@ -380,7 +380,7 @@ export default function ConversationClient({ code }: { code: string }) {
         <button
           type="button"
           onClick={handleSend}
-          className="mt-3 w-full bg-purple-600 text-white py-3 rounded-xl font-semibold hover:bg-purple-700 transition-colors"
+          className="mt-3 w-full bg-[#2a1f17] text-white py-3 rounded-xl font-semibold hover:bg-[#5a4a3a] transition-colors"
         >
           Send
         </button>

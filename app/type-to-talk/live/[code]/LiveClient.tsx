@@ -169,7 +169,7 @@ export default function LiveClient({ code }: { code: string }) {
         <p className="text-sm text-gray-500">You can save a copy of what you wrote to this device.</p>
         <button
           onClick={handleDownload}
-          className="bg-purple-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors"
+          className="bg-[#2a1f17] text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors"
         >
           Save to my device
         </button>
@@ -177,7 +177,7 @@ export default function LiveClient({ code }: { code: string }) {
           <p className="text-sm text-gray-500 mb-2">Want to keep using Type to Talk on this tablet between sessions — with a CRP, when the practitioner isn&apos;t here?</p>
           <a
             href="/type-to-talk"
-            className="inline-block bg-white text-purple-700 border-2 border-purple-600 px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-purple-50 transition-colors"
+            className="inline-block bg-white text-[#5a4a3a] border-2 border-[#a08060] px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-[#f0ede8] transition-colors"
           >
             Open Type to Talk on your own
           </a>
@@ -203,7 +203,7 @@ export default function LiveClient({ code }: { code: string }) {
       <div className="max-w-md mx-auto px-4 py-16 text-center">
         {videoLayer}
         {deviceConnectedNotice && (
-          <div className="bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg px-4 py-2 mb-4 text-center">
+          <div className="bg-[#fbf5e3] border border-[#e8d79f] text-[#5a4a3a] text-sm rounded-lg px-4 py-2 mb-4 text-center">
             ✓ A new device just connected
           </div>
         )}
@@ -220,7 +220,7 @@ export default function LiveClient({ code }: { code: string }) {
           </div>
         )}
         {connectionLost && (
-          <p className="text-amber-600 text-sm mt-3">Connection lost — reconnecting…</p>
+          <p className="text-[#8a7060] text-sm mt-3">Connection lost — reconnecting…</p>
         )}
       </div>
     )
@@ -230,12 +230,12 @@ export default function LiveClient({ code }: { code: string }) {
     <div className="max-w-2xl mx-auto px-4 py-8">
       {videoLayer}
       {deviceConnectedNotice && (
-        <div className="bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg px-4 py-2 mb-4 text-center">
+        <div className="bg-[#fbf5e3] border border-[#e8d79f] text-[#5a4a3a] text-sm rounded-lg px-4 py-2 mb-4 text-center">
           ✓ A new device just connected
         </div>
       )}
       {connectionLost && (
-        <div className="bg-amber-50 border border-amber-200 text-amber-700 text-sm rounded-lg px-4 py-2 mb-4 text-center">
+        <div className="bg-[#fbf5e3] border border-[#e8d79f] text-[#5a4a3a] text-sm rounded-lg px-4 py-2 mb-4 text-center">
           Connection lost — reconnecting… your answer so far is still safe here.
         </div>
       )}

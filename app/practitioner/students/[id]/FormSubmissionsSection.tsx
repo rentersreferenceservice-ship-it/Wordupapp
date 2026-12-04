@@ -39,7 +39,7 @@ function SubmissionDetail({ sub }: { sub: Submission }) {
             <div key={label}><span className="font-medium text-gray-600">{label}:</span> <span className="capitalize">{(val as string) || '—'}</span></div>
           ))}
         </div>
-        {(fd.mostImportant as string) && <div><p className="font-medium text-gray-600 mb-1">Most important observation:</p><p className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">{fd.mostImportant as string}</p></div>}
+        {(fd.mostImportant as string) && <div><p className="font-medium text-gray-600 mb-1">Most important observation:</p><p className="bg-[#fbf5e3] border border-[#e8d79f] rounded-lg px-3 py-2">{fd.mostImportant as string}</p></div>}
         {(fd.recoveryNotes as string) && <div><p className="font-medium text-gray-600 mb-1">Recovery notes:</p><p className="bg-gray-50 rounded-lg px-3 py-2">{fd.recoveryNotes as string}</p></div>}
       </div>
     )
@@ -77,7 +77,7 @@ function SubmissionDetail({ sub }: { sub: Submission }) {
         {(val('eventTimeStart') || val('firstObservableChange') || val('eventDescription')) && (
           <div>
             <p className="font-semibold text-gray-700 mb-1">Suspected Event</p>
-            <div className="bg-blue-50 rounded-lg px-3 py-2 space-y-1">
+            <div className="bg-[#fbf5e3] rounded-lg px-3 py-2 space-y-1">
               {(val('eventTimeStart') || val('eventDuration')) && <p><span className="font-medium text-gray-600">Time:</span> {val('eventTimeStart')}{val('eventTimeEnd') ? ` – ${val('eventTimeEnd')}` : ''}{val('eventDuration') ? ` (${val('eventDuration')})` : ''}</p>}
               {val('activityBefore') && <p><span className="font-medium text-gray-600">Activity before:</span> {val('activityBefore')}</p>}
               {val('firstObservableChange') && <p><span className="font-medium text-gray-600">First change noticed:</span> {val('firstObservableChange')}</p>}
@@ -106,7 +106,7 @@ function SubmissionDetail({ sub }: { sub: Submission }) {
         {val('knownQuestion') && (
           <div>
             <p className="font-semibold text-gray-700 mb-1">KNOWN Question</p>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 space-y-1">
+            <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-lg px-3 py-2 space-y-1">
               <p><span className="font-medium text-gray-600">Result:</span> <span className="capitalize">{val('knownQuestion')}</span></p>
               {val('questionAsked') && <p><span className="font-medium text-gray-600">Question:</span> {val('questionAsked')}</p>}
               {val('questionResponse') && <p><span className="font-medium text-gray-600">Response:</span> {val('questionResponse')}</p>}
@@ -177,7 +177,7 @@ const FORMS: FormCard[] = [
     label: 'Suspected Neurological Event Log',
     description: 'Family fills this out when a suspected episode occurs at home. Send them the link — they fill it out on their phone and it goes straight into this record.',
     who: 'Family',
-    whoColor: 'bg-purple-100 text-purple-700',
+    whoColor: 'bg-[#fdf9f4] text-[#5a4a3a]',
     action: 'share',
   },
   {
@@ -185,7 +185,7 @@ const FORMS: FormCard[] = [
     label: 'Letterboard Session Neurological Event & Motor Performance Log',
     description: 'Fill out during or after a session when a suspected event occurred. Tracks gaze, responsiveness, motor control, and spelling before and after the event.',
     who: 'Practitioner',
-    whoColor: 'bg-blue-100 text-blue-700',
+    whoColor: 'bg-[#fdf9f4] text-[#5a4a3a]',
     action: 'fill',
     fillPath: 'forms/event-log',
   },
@@ -194,7 +194,7 @@ const FORMS: FormCard[] = [
     label: 'Session Energy, Motor & Performance Pattern Log',
     description: 'Fill out to track changes in energy, regulation, visual orientation, and motor control across the session at multiple time intervals.',
     who: 'Practitioner',
-    whoColor: 'bg-green-100 text-green-700',
+    whoColor: 'bg-[#fdf9f4] text-[#5a4a3a]',
     action: 'fill',
     fillPath: 'forms/energy-log',
   },
@@ -259,27 +259,27 @@ export default function FormSubmissionsSection({
                     <button
                       onClick={handleGetLink}
                       disabled={loadingLink}
-                      className="text-sm font-semibold bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 disabled:opacity-50 transition-colors"
+                      className="text-sm font-semibold bg-[#2a1f17] text-white px-4 py-2 rounded-lg hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors"
                     >
                       {loadingLink ? 'Getting link…' : 'Get shareable link'}
                     </button>
                     {linkError && <p className="text-xs text-red-500">{linkError}</p>}
                   </div>
                 ) : (
-                  <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
-                    <p className="text-xs font-semibold text-purple-800 mb-2">Send this link to the family:</p>
+                  <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-lg p-3">
+                    <p className="text-xs font-semibold text-[#5a4a3a] mb-2">Send this link to the family:</p>
                     <a
                       href={familyLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block text-xs text-purple-700 break-all underline mb-3 font-mono leading-relaxed"
+                      className="block text-xs text-[#5a4a3a] break-all underline mb-3 font-mono leading-relaxed"
                     >
                       {familyLink}
                     </a>
                     <div className="flex gap-2 flex-wrap">
                       <button
                         onClick={handleCopy}
-                        className="text-xs font-semibold bg-purple-600 text-white px-3 py-1.5 rounded-lg hover:bg-purple-700 transition-colors"
+                        className="text-xs font-semibold bg-[#2a1f17] text-white px-3 py-1.5 rounded-lg hover:bg-[#5a4a3a] transition-colors"
                       >
                         {copied ? '✓ Copied!' : 'Copy link'}
                       </button>
@@ -287,12 +287,12 @@ export default function FormSubmissionsSection({
                         href={familyLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-semibold border border-purple-400 text-purple-700 px-3 py-1.5 rounded-lg hover:bg-purple-100 transition-colors"
+                        className="text-xs font-semibold border border-[#a08060] text-[#5a4a3a] px-3 py-1.5 rounded-lg hover:bg-[#f0ede8] transition-colors"
                       >
                         Preview what they see →
                       </a>
                     </div>
-                    <p className="text-xs text-purple-600 mt-2">The family uses this same link every time — each submission is saved separately below.</p>
+                    <p className="text-xs text-[#8a7060] mt-2">The family uses this same link every time — each submission is saved separately below.</p>
                   </div>
                 )}
               </div>
@@ -301,7 +301,7 @@ export default function FormSubmissionsSection({
             {form.action === 'fill' && form.fillPath && (
               <Link
                 href={`/practitioner/students/${studentId}/${form.fillPath}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold bg-[#2a1f17] text-white px-4 py-2 rounded-lg hover:bg-[#5a4a3a] transition-colors"
               >
                 Fill out now →
               </Link>
@@ -350,7 +350,7 @@ export default function FormSubmissionsSection({
                       <Link
                         href={`/practitioner/students/${studentId}/forms/submissions/${sub.id}`}
                         onClick={e => e.stopPropagation()}
-                        className="text-xs font-semibold text-blue-600 hover:underline"
+                        className="text-xs font-semibold text-[#8a7060] hover:underline"
                       >
                         Full report →
                       </Link>

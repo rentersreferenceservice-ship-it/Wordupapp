@@ -247,15 +247,15 @@ export default function BookEditor({ book, lessons }: { book: Book; lessons: { i
             <label className="block text-sm font-medium text-gray-700 mb-2">Visibility</label>
             <div className="flex gap-2">
               <button type="button" onClick={() => setVisibility('private')}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium border-2 transition-colors ${visibility === 'private' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-600 border-gray-200'}`}>
+                className={`px-3 py-1.5 rounded-lg text-sm font-medium border-2 transition-colors ${visibility === 'private' ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white text-gray-600 border-gray-200'}`}>
                 Private
               </button>
               <button type="button" onClick={() => setVisibility('link')}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium border-2 transition-colors ${visibility === 'link' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-600 border-gray-200'}`}>
+                className={`px-3 py-1.5 rounded-lg text-sm font-medium border-2 transition-colors ${visibility === 'link' ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white text-gray-600 border-gray-200'}`}>
                 Shared by Link
               </button>
               <button type="button" onClick={() => setVisibility('public')}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium border-2 transition-colors ${visibility === 'public' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-600 border-gray-200'}`}>
+                className={`px-3 py-1.5 rounded-lg text-sm font-medium border-2 transition-colors ${visibility === 'public' ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white text-gray-600 border-gray-200'}`}>
                 Public (in library)
               </button>
             </div>
@@ -268,14 +268,14 @@ export default function BookEditor({ book, lessons }: { book: Book; lessons: { i
                 <button type="button" onClick={copyLink} className="bg-gray-100 text-gray-700 px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-gray-200">
                   {copied ? '✓ Copied' : 'Copy link'}
                 </button>
-                <a href={shareUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline">Preview</a>
+                <a href={shareUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-[#8a7060] hover:underline">Preview</a>
               </div>
             )}
           </div>
 
           {error && <p className="text-sm text-red-600">{error}</p>}
           <div className="flex items-center justify-between">
-            <button onClick={saveDetails} disabled={savingDetails} className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors">
+            <button onClick={saveDetails} disabled={savingDetails} className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
               {savingDetails ? 'Saving…' : detailsSaved ? '✓ Saved' : 'Save Details'}
             </button>
             <button onClick={handleDelete} disabled={deleting} className="text-red-500 text-sm font-medium hover:text-red-700 disabled:opacity-50">
@@ -289,7 +289,7 @@ export default function BookEditor({ book, lessons }: { book: Book; lessons: { i
       <div className="bg-white rounded-2xl border border-gray-200 p-6">
         <h2 className="text-lg font-semibold text-gray-900 mb-4">Pages</h2>
 
-        <div className="mb-6 bg-blue-50 border border-blue-100 rounded-xl p-4">
+        <div className="mb-6 bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-4">
           <p className="text-sm font-semibold text-gray-700 mb-2">Add Multiple Images at Once</p>
           <p className="text-xs text-gray-500 mb-2">Pick all the images you saved from ChatGPT — they&apos;ll line up with empty pages automatically, and you can change any of them below.</p>
           <input
@@ -320,7 +320,7 @@ export default function BookEditor({ book, lessons }: { book: Book; lessons: { i
                 </div>
               ))}
               <div className="flex gap-2 pt-1">
-                <button onClick={confirmBulkUpload} disabled={bulkUploading} className="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors">
+                <button onClick={confirmBulkUpload} disabled={bulkUploading} className="bg-[#2a1f17] text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
                   {bulkUploading ? 'Uploading…' : `Upload ${bulkFiles.length} image${bulkFiles.length === 1 ? '' : 's'}`}
                 </button>
                 <button onClick={cancelBulk} disabled={bulkUploading} className="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-gray-200 disabled:opacity-50">
@@ -339,7 +339,7 @@ export default function BookEditor({ book, lessons }: { book: Book; lessons: { i
                 <img src={page.imageUrl} alt={`Page ${idx + 1}`} className="w-20 h-20 object-cover rounded-lg border border-gray-200 shrink-0" />
               ) : (
                 <div className="w-20 h-20 shrink-0 rounded-lg border-2 border-dashed border-gray-200 flex items-center justify-center">
-                  <label className="text-xs text-blue-600 text-center cursor-pointer px-1">
+                  <label className="text-xs text-[#8a7060] text-center cursor-pointer px-1">
                     Upload
                     <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden"
                       onChange={async e => {
@@ -365,7 +365,7 @@ export default function BookEditor({ book, lessons }: { book: Book; lessons: { i
               <div className="flex flex-col gap-1 shrink-0 text-xs">
                 <button onClick={() => moveUp(idx)} disabled={idx === 0} className="text-gray-400 hover:text-gray-700 disabled:opacity-30">▲ Up</button>
                 <button onClick={() => moveDown(idx)} disabled={idx === pages.length - 1} className="text-gray-400 hover:text-gray-700 disabled:opacity-30">▼ Down</button>
-                <button onClick={() => duplicatePage(idx)} className="text-purple-500 hover:text-purple-700">Duplicate</button>
+                <button onClick={() => duplicatePage(idx)} className="text-[#8a7060] hover:text-[#2a1f17]">Duplicate</button>
                 <button onClick={() => deletePage(idx)} className="text-red-400 hover:text-red-600">Delete</button>
               </div>
             </div>

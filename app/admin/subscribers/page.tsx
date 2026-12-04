@@ -64,7 +64,7 @@ export default async function AdminSubscribersPage() {
                     <td className="px-5 py-3 text-gray-500">{sub.lessonsThisMonth}</td>
                     <td className="px-5 py-3 text-gray-500 font-mono text-xs">
                       {sub.stripeCustomerId ? (
-                        <a href={`https://dashboard.stripe.com/customers/${sub.stripeCustomerId}`} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                        <a href={`https://dashboard.stripe.com/customers/${sub.stripeCustomerId}`} target="_blank" rel="noopener noreferrer" className="text-[#8a7060] hover:underline">
                           {sub.stripeCustomerId}
                         </a>
                       ) : '—'}

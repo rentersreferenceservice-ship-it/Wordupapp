@@ -16,7 +16,7 @@ export default async function ToolsAssessmentsPage() {
     <main className="min-h-screen bg-gray-50 px-4 py-8">
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center gap-3 mb-6">
-          <Link href="/practitioner/dashboard" className="text-sm text-blue-600 hover:underline">← Dashboard</Link>
+          <Link href="/practitioner/dashboard" className="text-sm text-[#8a7060] hover:underline">← Dashboard</Link>
         </div>
         <h1 className="text-2xl font-bold text-gray-900 mb-2">Tools &amp; Assessments</h1>
         <p className="text-sm text-gray-500 mb-8">Printable forms and clinical observation tools for letterboard practitioners and families.</p>
@@ -27,7 +27,7 @@ export default async function ToolsAssessmentsPage() {
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
-                <div className="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-1">Printable PDF Form</div>
+                <div className="text-xs font-semibold text-[#8a7060] uppercase tracking-wide mb-1">Printable PDF Form</div>
                 <h2 className="text-base font-bold text-gray-900 mb-2">
                   Letterboard Session Neurological Event &amp; Motor Performance Observation Log
                 </h2>
@@ -37,7 +37,7 @@ export default async function ToolsAssessmentsPage() {
                 <Link
                   href="/practitioner/tools-assessments/seizure-log-practitioner"
                   target="_blank"
-                  className="inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#2a1f17] text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] transition-colors"
                 >
                   Open &amp; Print Form →
                 </Link>
@@ -49,7 +49,7 @@ export default async function ToolsAssessmentsPage() {
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
-                <div className="text-xs font-semibold text-purple-700 uppercase tracking-wide mb-1">Printable PDF Form</div>
+                <div className="text-xs font-semibold text-[#5a4a3a] uppercase tracking-wide mb-1">Printable PDF Form</div>
                 <h2 className="text-base font-bold text-gray-900 mb-2">
                   Letterboard Session Energy, Motor &amp; Performance Pattern Tracking Log
                 </h2>
@@ -59,7 +59,7 @@ export default async function ToolsAssessmentsPage() {
                 <Link
                   href="/practitioner/tools-assessments/session-energy-log"
                   target="_blank"
-                  className="inline-flex items-center gap-2 bg-purple-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-purple-800 transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#2a1f17] text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] transition-colors"
                 >
                   Open &amp; Print Form →
                 </Link>
@@ -71,7 +71,7 @@ export default async function ToolsAssessmentsPage() {
           <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
-                <div className="text-xs font-semibold text-green-700 uppercase tracking-wide mb-1">Printable PDF Form</div>
+                <div className="text-xs font-semibold text-[#5a4a3a] uppercase tracking-wide mb-1">Printable PDF Form</div>
                 <h2 className="text-base font-bold text-gray-900 mb-2">
                   Suspected Neurological Event Observation Log — Family / Home Tracking Form
                 </h2>
@@ -81,7 +81,7 @@ export default async function ToolsAssessmentsPage() {
                 <Link
                   href="/practitioner/tools-assessments/seizure-log-family"
                   target="_blank"
-                  className="inline-flex items-center gap-2 bg-green-700 text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-green-800 transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#2a1f17] text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] transition-colors"
                 >
                   Open &amp; Print Form →
                 </Link>

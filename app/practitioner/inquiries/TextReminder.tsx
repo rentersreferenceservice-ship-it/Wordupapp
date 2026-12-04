@@ -37,10 +37,10 @@ export default function TextReminder({ requestId, link, studentName, practitione
         type="tel" placeholder="Parent's phone (optional)"
         className="border border-gray-300 rounded-lg px-2.5 py-1.5 text-sm w-44" />
       <a href={smsHref} onClick={() => { if (phone !== (initialPhone ?? '')) savePhone() }}
-        className="bg-green-600 text-white px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-green-700">💬 Text reminder</a>
+        className="bg-[#2a1f17] text-white px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a]">💬 Text reminder</a>
       <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(message); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch {} }}
         className="text-sm text-gray-500 underline">{copied ? '✓ Copied' : 'Copy message'}</button>
-      {saved && <span className="text-xs text-green-700">✓ Number saved</span>}
+      {saved && <span className="text-xs text-[#5a4a3a]">✓ Number saved</span>}
     </div>
   )
 }

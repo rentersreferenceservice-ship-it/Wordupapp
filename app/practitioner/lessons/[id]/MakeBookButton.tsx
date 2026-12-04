@@ -36,10 +36,10 @@ export default function MakeBookButton({ lessonId }: { lessonId: string }) {
   return (
     <span className="inline-flex flex-col items-start">
       <button type="button" onClick={make} disabled={busy}
-        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-60 ${requested ? 'bg-amber-400 text-gray-900 animate-pulse hover:bg-amber-500' : 'bg-[#fdf9f4] text-[#5a4a3a] border-2 border-[#a08060] hover:bg-[#f0ede8]'}`}>
+        className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-60 ${requested ? 'bg-[#C9A435] text-gray-900 animate-pulse hover:bg-amber-500' : 'bg-[#fdf9f4] text-[#5a4a3a] border-2 border-[#a08060] hover:bg-[#f0ede8]'}`}>
         {busy ? '📖 Writing the book…' : requested ? '📖 Make the flip book now' : '📖 Make a flip book'}
       </button>
-      {requested && !busy && <span className="text-[11px] text-amber-700 mt-1">Check the lesson first, then tap — the book uses this lesson&apos;s facts.</span>}
+      {requested && !busy && <span className="text-[11px] text-[#5a4a3a] mt-1">Check the lesson first, then tap — the book uses this lesson&apos;s facts.</span>}
       {error && <span className="text-xs text-red-600 mt-1 max-w-[220px]">{error}</span>}
     </span>
   )

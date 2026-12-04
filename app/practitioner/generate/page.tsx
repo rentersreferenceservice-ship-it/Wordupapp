@@ -51,8 +51,8 @@ function Chip({ label, selected, onClick, disabled }: { label: string; selected:
       disabled={disabled}
       className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
         selected
-          ? 'bg-blue-600 text-white border-blue-600'
-          : 'bg-white text-gray-600 border-gray-300 hover:border-blue-400 hover:text-blue-600'
+          ? 'bg-[#2a1f17] text-white border-[#a08060]'
+          : 'bg-white text-gray-600 border-gray-300 hover:border-[#C9A435] hover:text-[#2a1f17]'
       } disabled:opacity-50 disabled:cursor-not-allowed`}
     >
       {label}
@@ -104,7 +104,7 @@ export default function PractitionerGeneratePage() {
   return (
     <main className="min-h-screen px-6 py-8 max-w-2xl mx-auto">
       <div className="mb-6">
-        <a href="/practitioner/library" className="text-sm text-blue-600 hover:underline">← My Lesson Library</a>
+        <a href="/practitioner/library" className="text-sm text-[#8a7060] hover:underline">← My Lesson Library</a>
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
@@ -119,7 +119,7 @@ export default function PractitionerGeneratePage() {
               value={topic}
               onChange={e => setTopic(e.target.value)}
               placeholder="e.g. Photosynthesis, The American Revolution, Emotions"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               disabled={loading}
               onKeyDown={e => e.key === 'Enter' && handleGenerate()}
             />
@@ -130,7 +130,7 @@ export default function PractitionerGeneratePage() {
             <select
               value={ageGroup}
               onChange={e => setAgeGroup(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] bg-white"
               disabled={loading}
             >
               {AGE_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
@@ -172,7 +172,7 @@ export default function PractitionerGeneratePage() {
           </div>
 
           <label className="flex items-start gap-3 cursor-pointer select-none">
-            <input type="checkbox" checked={makeBook} onChange={e => setMakeBook(e.target.checked)} disabled={loading} className="mt-1 w-5 h-5 accent-purple-600" />
+            <input type="checkbox" checked={makeBook} onChange={e => setMakeBook(e.target.checked)} disabled={loading} className="mt-1 w-5 h-5 accent-[#2a1f17]" />
             <span>
               <span className="block text-sm font-medium text-gray-700">📖 Also make a flip book</span>
               <span className="block text-xs text-gray-400">After you check the lesson, one tap writes a picture book from it and draws every page in one matching style (about 40¢).</span>
@@ -184,7 +184,7 @@ export default function PractitionerGeneratePage() {
           <button
             onClick={handleGenerate}
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium text-sm hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            className="w-full bg-[#2a1f17] text-white py-3 rounded-lg font-medium text-sm hover:bg-[#5a4a3a] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
           >
             {loading ? 'Generating lesson — this may take a minute…' : 'Generate Lesson'}
           </button>

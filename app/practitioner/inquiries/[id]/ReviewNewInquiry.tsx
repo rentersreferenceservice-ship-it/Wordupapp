@@ -104,7 +104,7 @@ export default function ReviewNewInquiry({
         <button onClick={handleDismiss} disabled={saving} className="flex-1 bg-gray-100 text-gray-700 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors disabled:opacity-50">
           Dismiss
         </button>
-        <button onClick={handleApprove} disabled={saving || !childName} className="flex-1 bg-blue-600 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-50">
+        <button onClick={handleApprove} disabled={saving || !childName} className="flex-1 bg-[#2a1f17] text-white py-2.5 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors disabled:opacity-50">
           {saving ? 'Creating…' : 'Approve & Create Student'}
         </button>
       </div>

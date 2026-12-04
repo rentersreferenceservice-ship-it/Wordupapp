@@ -15,7 +15,7 @@ export default async function BookPicturesPage({ params, searchParams }: { param
   if (!book || book.practitionerId !== userId) redirect('/practitioner/books')
   return (
     <main className="min-h-screen px-4 sm:px-6 py-8 max-w-4xl mx-auto">
-      <Link href="/practitioner/books" className="text-sm text-blue-600 hover:underline mb-4 block">← My Books</Link>
+      <Link href="/practitioner/books" className="text-sm text-[#8a7060] hover:underline mb-4 block">← My Books</Link>
       <PicturesClient book={book} auto={!!auto} />
     </main>
   )

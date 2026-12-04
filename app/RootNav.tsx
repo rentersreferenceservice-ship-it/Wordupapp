@@ -50,7 +50,7 @@ export default function RootNav() {
         <>
           <a
             href="/subscribe"
-            className="bg-yellow-300 text-gray-900 px-4 py-2 rounded-lg text-sm font-bold border-2 border-yellow-400 hover:bg-yellow-400 transition-colors"
+            className="bg-[#C9A435] text-gray-900 px-4 py-2 rounded-lg text-sm font-bold border-2 border-[#a08060] hover:bg-yellow-400 transition-colors"
           >
             Subscribe
           </a>

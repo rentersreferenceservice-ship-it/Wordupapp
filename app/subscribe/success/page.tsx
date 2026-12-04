@@ -49,7 +49,7 @@ export default async function SubscribeSuccessPage({
         </p>
         <Link
           href="/"
-          className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium text-sm hover:bg-blue-700 transition-colors inline-block"
+          className="bg-[#2a1f17] text-white px-6 py-3 rounded-lg font-medium text-sm hover:bg-[#5a4a3a] transition-colors inline-block"
         >
           Start Generating Lessons
         </Link>

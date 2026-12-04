@@ -212,7 +212,7 @@ export default function SmartNotesField({ value, onChange, placeholder = 'Sessio
         className={`w-full border rounded-xl px-3 py-2 text-sm outline-none resize-none transition-colors ${
           listening
             ? 'border-red-400 ring-2 ring-red-200 bg-red-50'
-            : 'border-gray-200 focus:ring-2 focus:ring-blue-500'
+            : 'border-gray-200 focus:ring-2 focus:ring-[#C9A435]'
         } ${className}`}
       />
 
@@ -235,7 +235,7 @@ export default function SmartNotesField({ value, onChange, placeholder = 'Sessio
           type="button"
           onClick={handleAiEdit}
           disabled={aiLoading || !value.trim()}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border-2 bg-white border-gray-200 text-gray-600 hover:border-indigo-400 hover:text-indigo-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border-2 bg-white border-gray-200 text-gray-600 hover:border-[#C9A435] hover:text-[#2a1f17] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
         >
           {aiLoading ? '⏳ Converting…' : '📋 Convert to Clinical Note'}
         </button>
@@ -261,13 +261,13 @@ export default function SmartNotesField({ value, onChange, placeholder = 'Sessio
                 <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Your original</p>
                 <p className="text-sm text-gray-600 whitespace-pre-wrap leading-relaxed">{value}</p>
               </div>
-              <div className="p-5 bg-indigo-50 flex flex-col">
-                <p className="text-[10px] font-bold text-indigo-500 uppercase tracking-widest mb-2">AI version ✨ — edit before approving</p>
+              <div className="p-5 bg-[#fbf5e3] flex flex-col">
+                <p className="text-[10px] font-bold text-[#8a7060] uppercase tracking-widest mb-2">AI version ✨ — edit before approving</p>
                 <textarea
                   value={aiDraft}
                   onChange={e => setAiDraft(e.target.value)}
                   rows={8}
-                  className="w-full flex-1 text-sm text-gray-800 leading-relaxed font-medium bg-white border border-indigo-200 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-400 resize-none"
+                  className="w-full flex-1 text-sm text-gray-800 leading-relaxed font-medium bg-white border border-[#e8d79f] rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-[#C9A435] resize-none"
                 />
               </div>
             </div>
@@ -279,7 +279,7 @@ export default function SmartNotesField({ value, onChange, placeholder = 'Sessio
                 Keep original
               </button>
               <button onClick={() => { onChange(aiDraft!); setAiDraft(null) }}
-                className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">
+                className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#2a1f17] text-white hover:bg-[#5a4a3a] transition-colors">
                 Use AI version
               </button>
             </div>

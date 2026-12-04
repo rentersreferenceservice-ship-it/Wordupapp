@@ -163,7 +163,7 @@ export default function GeneratePage() {
           <div className="text-center py-10">
             <img src="/word_up_clean.jpeg" alt="Word Up Logo" className="mx-auto mb-6" style={{ width: 160 }} />
             <div className="flex justify-center mb-4">
-              <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin" />
+              <div className="w-8 h-8 border-4 border-[#e8d79f] border-t-blue-600 rounded-full animate-spin" />
             </div>
             <p className="text-gray-700 font-semibold text-sm">Generating your lesson…</p>
             <p className="text-gray-400 text-xs mt-1">This usually takes about a minute. Please wait.</p>
@@ -178,9 +178,9 @@ export default function GeneratePage() {
         </div>
 
         {!isSignedIn && (
-          <div className="bg-blue-50 border border-blue-200 rounded-xl px-5 py-4 text-center mb-3">
-            <p className="text-sm font-semibold text-blue-800">2 free lessons — no account needed</p>
-            <p className="text-xs text-blue-600 mt-0.5">Try 1 month free — no risk. Your card won&apos;t be charged until after your 30-day trial. Just $9.99/month after that, cancel anytime.</p>
+          <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl px-5 py-4 text-center mb-3">
+            <p className="text-sm font-semibold text-[#5a4a3a]">2 free lessons — no account needed</p>
+            <p className="text-xs text-[#8a7060] mt-0.5">Try 1 month free — no risk. Your card won&apos;t be charged until after your 30-day trial. Just $9.99/month after that, cancel anytime.</p>
           </div>
         )}
         <div className="text-center mb-5">
@@ -194,7 +194,7 @@ export default function GeneratePage() {
         </div>
 
         {showSubscribe && (
-          <div className="bg-yellow-50 border border-yellow-300 rounded-xl p-5 mb-4">
+          <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-5 mb-4">
             <p className="font-semibold text-gray-800 mb-1 text-center">Try 1 month free</p>
             <p className="text-sm text-gray-600 mb-4 text-center">Try 1 month free — no risk. Your card won&apos;t be charged until after your 30-day trial. Just $9.99/month after that, cancel anytime.</p>
             <div className="mb-4">
@@ -204,7 +204,7 @@ export default function GeneratePage() {
                 value={referral}
                 onChange={e => setReferral(e.target.value)}
                 placeholder="e.g. a practitioner's name, community room, social media…"
-                className="w-full border border-yellow-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 bg-white"
+                className="w-full border border-[#e8d79f] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] bg-white"
               />
             </div>
             <div className="text-center">
@@ -236,7 +236,7 @@ export default function GeneratePage() {
               value={topic}
               onChange={e => setTopic(e.target.value)}
               placeholder="e.g. Photosynthesis, The American Revolution, Emotions"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               disabled={loading}
               onKeyDown={e => e.key === 'Enter' && handleGenerate()}
             />
@@ -247,7 +247,7 @@ export default function GeneratePage() {
             <select
               value={ageGroup}
               onChange={e => setAgeGroup(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] bg-white"
               disabled={loading}
             >
               {AGE_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
@@ -296,7 +296,7 @@ export default function GeneratePage() {
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                 disabled={loading}
               />
             </div>
@@ -315,7 +315,7 @@ export default function GeneratePage() {
         </div>
 
         <div className="text-center mt-4">
-          <a href="/submit" className="text-sm text-blue-600 hover:underline">Submit a lesson</a>
+          <a href="/submit" className="text-sm text-[#8a7060] hover:underline">Submit a lesson</a>
         </div>
         </>
         )}

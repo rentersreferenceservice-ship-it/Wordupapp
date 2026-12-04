@@ -15,7 +15,7 @@ export default function AtHomePage() {
         <HomeActivities />
         <p className="text-sm text-gray-500 pt-2">
           For session exercises, the pre-session warm-up and Reach &amp; Poke, see{' '}
-          <Link href="/motor-planning" className="text-blue-600 underline">Motor Planning Exercises</Link>.
+          <Link href="/motor-planning" className="text-[#8a7060] underline">Motor Planning Exercises</Link>.
         </p>
       </div>
     </main>

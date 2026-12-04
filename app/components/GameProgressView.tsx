@@ -37,14 +37,14 @@ export default function GameProgressView({ results, emptyText }: { results: Game
               <div className="flex-1 min-w-[180px]">
                 <p className="font-semibold text-gray-900">{gameEmoji(game)} {gameName(game)}</p>
                 <p className="text-xs text-gray-500 mt-0.5">
-                  {best != null && <>Highest level <b className="text-purple-700">{best}</b> · </>}
-                  {scored.length > 0 && <>Best score <b className="text-purple-700">{Math.max(...scored.map(r => r.score!))} of {scored.find(r => r.score === Math.max(...scored.map(s => s.score!)))!.total}</b> · </>}
+                  {best != null && <>Highest level <b className="text-[#5a4a3a]">{best}</b> · </>}
+                  {scored.length > 0 && <>Best score <b className="text-[#5a4a3a]">{Math.max(...scored.map(r => r.score!))} of {scored.find(r => r.score === Math.max(...scored.map(s => s.score!)))!.total}</b> · </>}
                   Played {rows.length}× · Last {day(rows[0].played_at)}
                 </p>
               </div>
               <div className="flex items-end gap-1 h-10" title="Most recent plays, oldest to newest">
                 {recent.map(r => (
-                  <div key={r.id} className={`w-2.5 rounded-sm ${r.source === 'home' ? 'bg-green-400' : 'bg-purple-400'}`}
+                  <div key={r.id} className={`w-2.5 rounded-sm ${r.source === 'home' ? 'bg-[#C9A435]' : 'bg-[#C9A435]'}`}
                     style={{ height: `${Math.max(12, Math.round(val(r) * 100))}%` }}
                     title={`${day(r.played_at)} — ${r.level != null ? `level ${r.level}` : 'finished'}${r.score != null ? `, ${r.score} of ${r.total}` : ''} (${SOURCE[r.source]})`} />
                 ))}
@@ -53,7 +53,7 @@ export default function GameProgressView({ results, emptyText }: { results: Game
           )
         })}
       </div>
-      <p className="text-xs text-gray-400"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-purple-400 align-middle" /> in a session · <span className="inline-block w-2.5 h-2.5 rounded-sm bg-green-400 align-middle" /> at home. Taller bars = higher level or score.</p>
+      <p className="text-xs text-gray-400"><span className="inline-block w-2.5 h-2.5 rounded-sm bg-[#C9A435] align-middle" /> in a session · <span className="inline-block w-2.5 h-2.5 rounded-sm bg-[#C9A435] align-middle" /> at home. Taller bars = higher level or score.</p>
 
       <details className="text-sm">
         <summary className="cursor-pointer text-gray-600 font-medium">Recent activity</summary>
@@ -73,9 +73,9 @@ export default function GameProgressView({ results, emptyText }: { results: Game
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="bg-purple-50 rounded-xl px-4 py-2">
-      <p className="text-2xl font-bold text-purple-700">{value}</p>
-      <p className="text-xs text-purple-900">{label}</p>
+    <div className="bg-[#fbf5e3] rounded-xl px-4 py-2">
+      <p className="text-2xl font-bold text-[#5a4a3a]">{value}</p>
+      <p className="text-xs text-[#5a4a3a]">{label}</p>
     </div>
   )
 }

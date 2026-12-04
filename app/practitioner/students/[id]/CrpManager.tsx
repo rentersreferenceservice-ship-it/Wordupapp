@@ -48,7 +48,7 @@ export default function CrpManager({ studentId, initialCrps }: { studentId: stri
         {!adding && (
           <button
             onClick={() => setAdding(true)}
-            className="text-sm text-blue-600 hover:text-blue-800 font-medium"
+            className="text-sm text-[#8a7060] hover:text-[#2a1f17] font-medium"
           >
             + Add CRP
           </button>
@@ -86,12 +86,12 @@ export default function CrpManager({ studentId, initialCrps }: { studentId: stri
             onKeyDown={e => { if (e.key === 'Enter') handleAdd(); if (e.key === 'Escape') { setAdding(false); setName('') } }}
             placeholder="CRP name (e.g. Maria, Mom)"
             autoFocus
-            className="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex-1 border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
           />
           <button
             onClick={handleAdd}
             disabled={saving || !name.trim()}
-            className="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
+            className="bg-[#2a1f17] text-white px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors"
           >
             {saving ? '…' : 'Add'}
           </button>

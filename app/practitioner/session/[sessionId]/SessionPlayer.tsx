@@ -939,7 +939,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
             </a>
             <div>
               <p className="text-xs text-gray-400">Hunk</p>
-              <p className="text-3xl font-bold text-blue-600">{currentHunk + 1}</p>
+              <p className="text-3xl font-bold text-[#8a7060]">{currentHunk + 1}</p>
               <p className="text-xs text-gray-400">of {lesson.hunks.length}</p>
             </div>
             {/* Timer */}
@@ -951,19 +951,19 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                   value={timerMinutesInput}
                   onChange={e => setTimerMinutesInput(e.target.value)}
                   placeholder="min"
-                  className="w-14 px-2 py-1 rounded-lg text-xs font-semibold bg-white border border-gray-300 text-center focus:outline-none focus:ring-2 focus:ring-green-400"
+                  className="w-14 px-2 py-1 rounded-lg text-xs font-semibold bg-white border border-gray-300 text-center focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                   aria-label="Timer minutes"
                 />
                 <span className="text-xs text-gray-400">min</span>
-                <button onClick={() => startTimer(Number(timerMinutesInput))} className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-green-50 text-green-700 border border-green-200 hover:bg-green-100 transition-colors">Start</button>
+                <button onClick={() => startTimer(Number(timerMinutesInput))} className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#fbf5e3] text-[#5a4a3a] border border-[#e8d79f] hover:bg-[#f0ede8] transition-colors">Start</button>
               </div>
             ) : (
               <div className={`text-center ${timeLeft === 0 ? 'animate-pulse' : timeLeft <= 300 ? 'animate-pulse' : ''}`}>
                 <p className="text-xs text-gray-400">Time Left</p>
                 <p className={`text-2xl font-bold tabular-nums ${
                   timeLeft === 0 ? 'text-red-600' :
-                  timeLeft <= 300 ? 'text-amber-500' :
-                  'text-green-600'
+                  timeLeft <= 300 ? 'text-[#8a7060]' :
+                  'text-[#8a7060]'
                 }`}>
                   {formatTime(timeLeft)}
                 </p>
@@ -1002,7 +1002,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
               {ttError && (
                 <div className="flex items-center gap-2">
                   <p className="text-sm text-red-600">{ttError}</p>
-                  <button type="button" onClick={ensureTtChannel} className="text-xs text-blue-600 hover:underline">Retry</button>
+                  <button type="button" onClick={ensureTtChannel} className="text-xs text-[#8a7060] hover:underline">Retry</button>
                 </div>
               )}
               {ttQrDataUrl && (
@@ -1023,7 +1023,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
 
         {/* Progress bar */}
         <div className="w-full bg-gray-200 rounded-full h-2 mb-4">
-          <div className="bg-blue-600 h-2 rounded-full transition-all" style={{ width: `${((currentHunk + 1) / lesson.hunks.length) * 100}%` }} />
+          <div className="bg-[#2a1f17] h-2 rounded-full transition-all" style={{ width: `${((currentHunk + 1) / lesson.hunks.length) * 100}%` }} />
         </div>
 
         {/* Observation panel — persistent */}
@@ -1038,8 +1038,8 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                 onClick={() => selectCrp(null)}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold border-2 transition-colors ${
                   crpId === null
-                    ? 'bg-blue-600 border-blue-600 text-white'
-                    : 'border-blue-300 text-blue-600 hover:bg-blue-50'
+                    ? 'bg-[#2a1f17] border-[#a08060] text-white'
+                    : 'border-[#e8d79f] text-[#8a7060] hover:bg-[#f0ede8]'
                 }`}
               >
                 Practitioner
@@ -1077,9 +1077,9 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                   onKeyDown={e => { if (e.key === 'Enter') handleAddCrp(); if (e.key === 'Escape') { setAddingCrp(false); setNewCrpName('') } }}
                   placeholder="CRP name…"
                   autoFocus
-                  className="flex-1 border border-gray-200 rounded-lg px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="flex-1 border border-gray-200 rounded-lg px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                 />
-                <button onClick={handleAddCrp} disabled={savingCrp || !newCrpName.trim()} className="bg-blue-600 text-white px-3 py-1 rounded-lg text-xs font-medium disabled:opacity-50">
+                <button onClick={handleAddCrp} disabled={savingCrp || !newCrpName.trim()} className="bg-[#2a1f17] text-white px-3 py-1 rounded-lg text-xs font-medium disabled:opacity-50">
                   {savingCrp ? '…' : 'Add'}
                 </button>
                 <button onClick={() => { setAddingCrp(false); setNewCrpName('') }} className="text-gray-400 text-xs px-1">Cancel</button>
@@ -1115,7 +1115,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
           </div>
 
           {/* Session readiness & context */}
-          <div className="mb-3 rounded-xl border border-amber-100 bg-amber-50/40 p-3">
+          <div className="mb-3 rounded-xl border border-[#e8d79f] bg-[#fbf5e3]/40 p-3">
             <ReadinessPanel ctx={ctx} setCtx={setCtx} onCopyToNotes={line => setSessionNotes(n => (n.trim() ? `${n.trim()}\n${line}` : line))} />
           </div>
 
@@ -1128,8 +1128,8 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                 onClick={() => toggleState(s)}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium border-2 transition-colors ${
                   studentStates.includes(s)
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : 'bg-white text-gray-600 border-gray-200 hover:border-indigo-300'
+                    ? 'bg-[#2a1f17] text-white border-[#a08060]'
+                    : 'bg-white text-gray-600 border-gray-200 hover:border-[#C9A435]'
                 }`}
               >
                 {s}
@@ -1156,14 +1156,14 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                 value={sessionVideo}
                 onChange={e => setSessionVideo(e.target.value)}
                 placeholder="https://youtube.com/…"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
             </div>
             <div>
               <p className="text-xs text-gray-400 mb-1">Invoice</p>
               <div className="flex gap-2 mb-2">
-                <button type="button" onClick={() => setInvoiceMode('link')} className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${invoiceMode === 'link' ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>External Link</button>
-                <button type="button" onClick={() => setInvoiceMode('generate')} className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${invoiceMode === 'generate' ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>Generate Invoice</button>
+                <button type="button" onClick={() => setInvoiceMode('link')} className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${invoiceMode === 'link' ? 'bg-[#2a1f17] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>External Link</button>
+                <button type="button" onClick={() => setInvoiceMode('generate')} className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${invoiceMode === 'generate' ? 'bg-[#2a1f17] text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}>Generate Invoice</button>
               </div>
               {invoiceMode === 'link' ? (
                 <input
@@ -1171,13 +1171,13 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                   value={sessionInvoice}
                   onChange={e => setSessionInvoice(e.target.value)}
                   placeholder="https://your-accounting-app.com/invoice/…"
-                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                 />
               ) : (
                 <div>
                   {sessionInvoice.startsWith('/practitioner/invoice/') ? (
                     <div className="flex items-center gap-3">
-                      <a href={sessionInvoice} className="text-blue-600 text-sm font-medium hover:underline">View Invoice →</a>
+                      <a href={sessionInvoice} className="text-[#8a7060] text-sm font-medium hover:underline">View Invoice →</a>
                       <button type="button" onClick={() => setSessionInvoice('')} className="text-xs text-gray-400 hover:text-gray-600">Remove</button>
                     </div>
                   ) : (
@@ -1185,7 +1185,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                       type="button"
                       onClick={handleGenerateInvoice}
                       disabled={generatingInvoice}
-                      className="bg-green-600 text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-60 transition-colors"
+                      className="bg-[#2a1f17] text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
                     >
                       {generatingInvoice ? 'Creating…' : 'Create Invoice'}
                     </button>
@@ -1252,7 +1252,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                     <MisspokeCounter value={kw.misspokeCount} onChange={d => updateKeywordMisspoke(i, d)} />
                     <button
                       onClick={() => toggleKeywordAsked(i)}
-                      className={`text-xs px-2 py-0.5 rounded border transition-colors ${kw.asked ? 'text-gray-400 border-gray-200 hover:bg-red-50 hover:text-red-500 hover:border-red-200' : 'text-blue-500 border-blue-200 hover:bg-blue-50'}`}
+                      className={`text-xs px-2 py-0.5 rounded border transition-colors ${kw.asked ? 'text-gray-400 border-gray-200 hover:bg-red-50 hover:text-red-500 hover:border-red-200' : 'text-[#8a7060] border-[#e8d79f] hover:bg-[#f0ede8]'}`}
                     >
                       {kw.asked ? 'Skip' : 'Undo'}
                     </button>
@@ -1277,7 +1277,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                     {!ek.skipped && <MisspokeCounter value={ek.misspokeCount} onChange={d => updateExtraKeyword(i, { misspokeCount: Math.max(0, ek.misspokeCount + d) })} />}
                     <button
                       onClick={() => updateExtraKeyword(i, { skipped: !ek.skipped, misspokeCount: 0 })}
-                      className={`text-xs px-2 py-0.5 rounded border transition-colors ${ek.skipped ? 'text-blue-500 border-blue-200 hover:bg-blue-50' : 'text-gray-400 border-gray-200 hover:bg-red-50 hover:text-red-500 hover:border-red-200'}`}
+                      className={`text-xs px-2 py-0.5 rounded border transition-colors ${ek.skipped ? 'text-[#8a7060] border-[#e8d79f] hover:bg-[#f0ede8]' : 'text-gray-400 border-gray-200 hover:bg-red-50 hover:text-red-500 hover:border-red-200'}`}
                     >
                       {ek.skipped ? 'Undo' : 'Skip'}
                     </button>
@@ -1288,16 +1288,16 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
           </div>
 
           {/* Writing Prompt */}
-          <div className="mb-5 mt-1 p-4 bg-pink-50 rounded-xl border border-pink-100">
+          <div className="mb-5 mt-1 p-4 bg-[#fbf5e3] rounded-xl border border-[#e8d79f]">
             <div className="flex items-center justify-between mb-1">
-              <p className="text-xs font-semibold text-pink-500 uppercase tracking-wide">Writing Prompt</p>
+              <p className="text-xs font-semibold text-[#8a7060] uppercase tracking-wide">Writing Prompt</p>
               <div className="flex items-center gap-2">
-                <div className="flex rounded-lg border border-pink-200 overflow-hidden text-xs">
+                <div className="flex rounded-lg border border-[#e8d79f] overflow-hidden text-xs">
                   {(['beginner', 'intermediate', 'pro'] as const).map(level => (
                     <button
                       key={level}
                       onClick={() => setWritingLevel(level)}
-                      className={`px-2 py-1 capitalize transition-colors ${writingLevel === level ? 'bg-pink-500 text-white' : 'bg-white text-pink-500 hover:bg-pink-50'}`}
+                      className={`px-2 py-1 capitalize transition-colors ${writingLevel === level ? 'bg-[#2a1f17] text-white' : 'bg-white text-[#8a7060] hover:bg-[#f0ede8]'}`}
                     >
                       {level}
                     </button>
@@ -1309,8 +1309,8 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                     onClick={() => handleSendToTt(currentHunk, -1, getEffectiveWritingPrompt(currentHunk) ?? '', 'writingResponse')}
                     className={`text-xs px-2 py-0.5 rounded border shrink-0 transition-colors font-medium ${
                       activeTtQuestion?.hunkIdx === currentHunk && activeTtQuestion?.questionIdx === -1
-                        ? 'text-purple-700 bg-purple-100 border-purple-300'
-                        : 'text-purple-600 border-purple-200 bg-white hover:bg-purple-50'
+                        ? 'text-[#5a4a3a] bg-[#fdf9f4] border-[#e8d79f]'
+                        : 'text-[#8a7060] border-[#e8d79f] bg-white hover:bg-[#f0ede8]'
                     }`}
                   >
                     {activeTtQuestion?.hunkIdx === currentHunk && activeTtQuestion?.questionIdx === -1 ? '✓ Sent to Speller’s Tablet' : 'Send to Speller’s Tablet'}
@@ -1319,7 +1319,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                 {!capture.writingSkipped && editingWP !== currentHunk && (
                   <button
                     onClick={() => { setEditDraft(getEffectiveWritingPrompt(currentHunk) ?? ''); setEditingWP(currentHunk) }}
-                    className="text-gray-300 hover:text-pink-400 text-sm transition-colors"
+                    className="text-gray-300 hover:text-[#2a1f17] text-sm transition-colors"
                     title="Edit writing prompt"
                   >✏</button>
                 )}
@@ -1332,16 +1332,16 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                   onChange={e => setEditDraft(e.target.value)}
                   rows={2}
                   autoFocus
-                  className="w-full border border-pink-300 rounded-lg px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-pink-400 resize-none"
+                  className="w-full border border-[#e8d79f] rounded-lg px-3 py-1.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none"
                 />
                 <div className="flex gap-2">
-                  <button onClick={() => commitWritingPromptEdit(currentHunk)} className="text-xs bg-pink-500 text-white px-3 py-1 rounded-lg hover:bg-pink-600">Save</button>
+                  <button onClick={() => commitWritingPromptEdit(currentHunk)} className="text-xs bg-[#2a1f17] text-white px-3 py-1 rounded-lg hover:bg-[#5a4a3a]">Save</button>
                   <button onClick={() => setEditingWP(null)} className="text-xs text-gray-500 hover:text-gray-700">Cancel</button>
                 </div>
               </div>
             ) : (
               getEffectiveWritingPrompt(currentHunk) && !capture.writingSkipped && (
-                <p className="text-xs text-pink-600 italic mb-2">{getEffectiveWritingPrompt(currentHunk)}</p>
+                <p className="text-xs text-[#8a7060] italic mb-2">{getEffectiveWritingPrompt(currentHunk)}</p>
               )
             )}
             {capture.writingSkipped ? (
@@ -1352,12 +1352,12 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                 onChange={e => updateWritingResponse(e.target.value)}
                 placeholder="Type the student's written response…"
                 rows={3}
-                className="w-full text-sm border-2 border-pink-200 rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-pink-300 focus:border-pink-300 resize-none text-gray-800 placeholder-pink-300 bg-white"
+                className="w-full text-sm border-2 border-[#e8d79f] rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-[#C9A435] focus:border-pink-300 resize-none text-gray-800 placeholder-pink-300 bg-white"
               />
             )}
             <div className="flex items-center gap-4 mt-2">
               {!capture.writingSkipped && capture.writingResponse && (
-                <span className="text-xs font-semibold text-blue-500">
+                <span className="text-xs font-semibold text-[#8a7060]">
                   {capture.writingResponse.replace(/\s/g, '').length} letters
                 </span>
               )}
@@ -1369,7 +1369,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
               )}
               <button
                 onClick={toggleWritingSkipped}
-                className={`text-xs font-semibold px-3 py-1 rounded-full border-2 transition-colors ml-auto ${capture.writingSkipped ? 'bg-blue-100 text-blue-600 border-blue-300 hover:bg-blue-200' : 'bg-white text-red-500 border-red-300 hover:bg-red-50'}`}
+                className={`text-xs font-semibold px-3 py-1 rounded-full border-2 transition-colors ml-auto ${capture.writingSkipped ? 'bg-[#fdf9f4] text-[#8a7060] border-[#e8d79f] hover:bg-[#f0ede8]' : 'bg-white text-red-500 border-red-300 hover:bg-red-50'}`}
               >
                 {capture.writingSkipped ? 'Undo Skip' : 'Skip'}
               </button>
@@ -1397,10 +1397,10 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                           onChange={e => setEditDraft(e.target.value)}
                           rows={2}
                           autoFocus
-                          className="w-full border border-blue-300 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                          className="w-full border border-[#e8d79f] rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none"
                         />
                         <div className="flex gap-2">
-                          <button onClick={() => commitQuestionEdit(currentHunk, i)} className="text-xs bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700">Save</button>
+                          <button onClick={() => commitQuestionEdit(currentHunk, i)} className="text-xs bg-[#2a1f17] text-white px-3 py-1 rounded-lg hover:bg-[#5a4a3a]">Save</button>
                           <button onClick={() => setEditingQKey(null)} className="text-xs text-gray-500 hover:text-gray-700">Cancel</button>
                         </div>
                       </div>
@@ -1409,7 +1409,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                         <p className={`flex-1 text-sm font-semibold ${q.asked ? '' : 'text-gray-400 line-through'}`} style={q.asked ? { color } : {}}>{q.questionText}</p>
                         <button
                           onClick={() => { setEditDraft(q.questionText); setEditingQKey(`${currentHunk}-${i}`) }}
-                          className="text-gray-300 hover:text-blue-500 text-sm transition-colors shrink-0"
+                          className="text-gray-300 hover:text-[#2a1f17] text-sm transition-colors shrink-0"
                           title="Edit question"
                         >✏</button>
                       </div>
@@ -1419,8 +1419,8 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                         onClick={() => handleSendToTt(currentHunk, i, q.questionText, isOpen ? 'capturedAnswer' : 'spellerSentence')}
                         className={`text-xs px-2 py-0.5 rounded border shrink-0 transition-colors font-medium ${
                           activeTtQuestion?.hunkIdx === currentHunk && activeTtQuestion?.questionIdx === i
-                            ? 'text-purple-700 bg-purple-100 border-purple-300'
-                            : 'text-purple-600 border-purple-200 hover:bg-purple-50'
+                            ? 'text-[#5a4a3a] bg-[#fdf9f4] border-[#e8d79f]'
+                            : 'text-[#8a7060] border-[#e8d79f] hover:bg-[#f0ede8]'
                         }`}
                       >
                         {activeTtQuestion?.hunkIdx === currentHunk && activeTtQuestion?.questionIdx === i ? '✓ Sent to Speller’s Tablet' : 'Send to Speller’s Tablet'}
@@ -1428,7 +1428,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                     )}
                     <button
                       onClick={() => toggleQuestionAsked(i)}
-                      className={`text-xs px-2 py-0.5 rounded border shrink-0 transition-colors ${q.asked ? 'text-gray-400 border-gray-200 hover:bg-red-50 hover:text-red-500 hover:border-red-200' : 'text-blue-500 border-blue-200 hover:bg-blue-50'}`}
+                      className={`text-xs px-2 py-0.5 rounded border shrink-0 transition-colors ${q.asked ? 'text-gray-400 border-gray-200 hover:bg-red-50 hover:text-red-500 hover:border-red-200' : 'text-[#8a7060] border-[#e8d79f] hover:bg-[#f0ede8]'}`}
                     >
                       {q.asked ? 'Skip' : 'Undo'}
                     </button>
@@ -1441,7 +1441,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                         <div className="flex flex-wrap gap-2">
                           {q.expectedAnswer.split('/').map(a => a.trim()).filter(Boolean).map((ans, ai) => (
                             <span key={ai} className="flex items-center gap-1.5">
-                              <span className="px-3 py-1.5 rounded-lg text-sm font-medium bg-green-50 border border-green-200 text-green-800">{ans}</span>
+                              <span className="px-3 py-1.5 rounded-lg text-sm font-medium bg-[#fbf5e3] border border-[#e8d79f] text-[#5a4a3a]">{ans}</span>
                               <span className="px-2 py-1 rounded-lg text-xs font-semibold bg-gray-100 text-gray-500">{ans.replace(/\s/g, '').length}</span>
                             </span>
                           ))}
@@ -1456,7 +1456,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                         onChange={e => setSpellerSentence(i, e.target.value)}
                         placeholder="Speller's full sentence…"
                         rows={2}
-                        className="w-full border-2 border-green-200 bg-green-50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-400 resize-none placeholder-gray-400"
+                        className="w-full border-2 border-[#e8d79f] bg-[#fbf5e3] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none placeholder-gray-400"
                       />
                     </div>
                   )}
@@ -1476,7 +1476,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                               className={`px-3 py-1.5 rounded-lg text-sm font-medium border-2 transition-colors ${
                                 q.completedAnswers.includes(ans)
                                   ? 'text-white border-transparent'
-                                  : 'bg-white border-gray-200 text-gray-700 hover:border-orange-300'
+                                  : 'bg-white border-gray-200 text-gray-700 hover:border-[#C9A435]'
                               }`}
                               style={q.completedAnswers.includes(ans) ? { backgroundColor: color, borderColor: color } : {}}
                             >
@@ -1491,7 +1491,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                         onChange={e => setSpellerSentence(i, e.target.value)}
                         placeholder="Speller's full sentence…"
                         rows={2}
-                        className="w-full border-2 border-orange-200 bg-orange-50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 resize-none placeholder-gray-400"
+                        className="w-full border-2 border-[#e8d79f] bg-[#fbf5e3] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none placeholder-gray-400"
                       />
                     </div>
                   )}
@@ -1504,7 +1504,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                         value={q.capturedAnswer}
                         onChange={e => setCapturedAnswer(i, e.target.value)}
                         placeholder="Type student's response…"
-                        className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                       />
                       <div className="flex items-center gap-3">
                         <span className="text-xs text-gray-500">Misspoke:</span>
@@ -1520,7 +1520,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                   {isMath && (
                     <div className="space-y-2">
                       {q.expectedAnswer && (
-                        <p className="text-xs text-gray-500">Answer: <span className="font-semibold text-purple-700">{q.expectedAnswer}</span></p>
+                        <p className="text-xs text-gray-500">Answer: <span className="font-semibold text-[#5a4a3a]">{q.expectedAnswer}</span></p>
                       )}
                       <div className="flex gap-2">
                         <button
@@ -1541,7 +1541,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                         onChange={e => setSpellerSentence(i, e.target.value)}
                         placeholder="Speller's full sentence…"
                         rows={2}
-                        className="w-full border-2 border-purple-200 bg-purple-50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400 resize-none placeholder-gray-400"
+                        className="w-full border-2 border-[#e8d79f] bg-[#fbf5e3] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none placeholder-gray-400"
                       />
                     </div>
                   )}
@@ -1591,7 +1591,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
         {saveError && <p className="text-sm text-red-600 text-center pb-2">{saveError}</p>}
         <div className="flex gap-3">
           {currentHunk > 0 && (
-            <button onClick={() => setCurrentHunk(h => h - 1)} className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-3 rounded-xl font-medium text-sm hover:bg-gray-200 transition-colors">
+            <button onClick={() => setCurrentHunk(h => h - 1)} className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-3 rounded-xl font-medium text-sm hover:bg-gray-200 transition-colors">
               ← Back
             </button>
           )}
@@ -1617,7 +1617,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                   return next
                 })
               }}
-              className="bg-blue-50 text-blue-600 px-4 py-3 rounded-xl font-medium text-sm border border-blue-200 hover:bg-blue-100 transition-colors"
+              className="bg-[#fbf5e3] text-[#8a7060] px-4 py-3 rounded-xl font-medium text-sm border border-[#e8d79f] hover:bg-[#f0ede8] transition-colors"
             >
               Unskip
             </button>
@@ -1643,11 +1643,11 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
             </button>
           )}
           {!isLast ? (
-            <button onClick={() => { autoSave(); setCurrentHunk(h => h + 1) }} className="flex-1 bg-blue-600 text-white py-3 rounded-xl font-medium text-sm hover:bg-blue-700 transition-colors">
+            <button onClick={() => { autoSave(); setCurrentHunk(h => h + 1) }} className="flex-1 bg-[#2a1f17] text-white py-3 rounded-xl font-medium text-sm hover:bg-[#5a4a3a] transition-colors">
               Next Hunk →
             </button>
           ) : (
-            <button onClick={handleComplete} disabled={saving} className="flex-1 bg-green-600 text-white py-3 rounded-xl font-bold text-sm hover:bg-green-700 disabled:opacity-60 transition-colors">
+            <button onClick={handleComplete} disabled={saving} className="flex-1 bg-[#2a1f17] text-white py-3 rounded-xl font-bold text-sm hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors">
               {saving ? 'Saving…' : '✓ Complete Session'}
             </button>
           )}

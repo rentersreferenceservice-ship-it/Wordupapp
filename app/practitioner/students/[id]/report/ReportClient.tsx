@@ -291,17 +291,17 @@ export default function ReportClient({
 
       {/* Header */}
       <div className="flex items-center gap-3 mb-6 no-print">
-        <Link href={`/practitioner/students/${studentId}`} className="text-sm text-blue-600 hover:underline">← {studentName}</Link>
+        <Link href={`/practitioner/students/${studentId}`} className="text-sm text-[#8a7060] hover:underline">← {studentName}</Link>
         <h1 className="text-xl font-bold text-gray-900">{reportType}</h1>
         {saveStatus === 'saving' && <span className="text-xs text-gray-400 ml-auto">Saving…</span>}
-        {saveStatus === 'saved' && <span className="text-xs text-green-600 ml-auto">✓ Saved</span>}
-        {saveStatus === 'unsaved' && <span className="text-xs text-yellow-500 ml-auto">Unsaved changes</span>}
+        {saveStatus === 'saved' && <span className="text-xs text-[#8a7060] ml-auto">✓ Saved</span>}
+        {saveStatus === 'unsaved' && <span className="text-xs text-[#8a7060] ml-auto">Unsaved changes</span>}
       </div>
 
       {/* Saved reports list */}
       {localSavedReports.length > 0 && (
         <div className="no-print mb-5">
-          <button onClick={() => setShowSavedList(v => !v)} className="text-xs text-blue-600 hover:underline font-semibold">
+          <button onClick={() => setShowSavedList(v => !v)} className="text-xs text-[#8a7060] hover:underline font-semibold">
             {showSavedList ? '▾' : '▸'} {localSavedReports.length} saved report{localSavedReports.length !== 1 ? 's' : ''}
           </button>
           {showSavedList && (
@@ -315,7 +315,7 @@ export default function ReportClient({
                       <p className="text-xs text-gray-400">{new Date(r.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Link href={`/practitioner/students/${studentId}/report?load=${r.id}`} className="text-xs text-blue-600 hover:underline font-semibold">Open</Link>
+                      <Link href={`/practitioner/students/${studentId}/report?load=${r.id}`} className="text-xs text-[#8a7060] hover:underline font-semibold">Open</Link>
                       <button onClick={() => handleDeleteReport(r.id)} className="text-xs text-red-400 hover:text-red-600">Delete</button>
                     </div>
                   </div>
@@ -333,7 +333,7 @@ export default function ReportClient({
         <div className="flex flex-wrap gap-2 mb-5">
           {['Progress Report', 'Annual Funding Proposal'].map(type => (
             <button key={type} onClick={() => setReportType(type)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${reportType === type ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 text-gray-600 hover:border-blue-400'}`}>
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${reportType === type ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'border-gray-300 text-gray-600 hover:border-[#C9A435]'}`}>
               {type}
             </button>
           ))}
@@ -345,7 +345,7 @@ export default function ReportClient({
             const q = getQuarterRange(offset)
             return (
               <button key={offset} onClick={() => { setStartDate(q.start); setEndDate(q.end) }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${startDate === q.start && endDate === q.end ? 'bg-blue-600 text-white border-blue-600' : 'border-gray-300 text-gray-600 hover:border-blue-400'}`}>
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${startDate === q.start && endDate === q.end ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'border-gray-300 text-gray-600 hover:border-[#C9A435]'}`}>
                 {q.label}
               </button>
             )
@@ -361,7 +361,7 @@ export default function ReportClient({
             <input type="date" value={endDate} onChange={e => setEndDate(e.target.value)} className="border border-gray-300 rounded-lg px-3 py-2 text-sm" />
           </div>
           <button onClick={handleGenerate} disabled={loading || !startDate || !endDate}
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 transition-colors">
+            className="bg-[#2a1f17] text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
             {loading ? 'Generating…' : 'Generate'}
           </button>
         </div>
@@ -386,7 +386,7 @@ export default function ReportClient({
               {settings.businessAddress && <div className="text-xs text-gray-500 whitespace-pre-line">{settings.businessAddress}</div>}
               {settings.businessPhone && <div className="text-xs text-gray-500">{settings.businessPhone}</div>}
               {settings.businessEmail && <div className="text-xs text-gray-500">{settings.businessEmail}</div>}
-              {settings.websiteUrl && <div className="text-xs text-blue-600">{settings.websiteUrl}</div>}
+              {settings.websiteUrl && <div className="text-xs text-[#8a7060]">{settings.websiteUrl}</div>}
             </div>
             <div className="text-right">
               <div className="text-base font-bold text-gray-900">{studentName}</div>
@@ -405,10 +405,10 @@ export default function ReportClient({
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
-                  { label: 'Sessions', value: statSessions, set: setStatSessions, color: 'text-blue-700', bg: 'bg-blue-50' },
+                  { label: 'Sessions', value: statSessions, set: setStatSessions, color: 'text-[#5a4a3a]', bg: 'bg-[#fbf5e3]' },
                   { label: 'Avg Accuracy', value: statAvg, set: setStatAvg, color: 'text-green-700', bg: 'bg-green-50' },
-                  { label: 'Progress', value: statProgress, set: setStatProgress, color: 'text-indigo-700', bg: 'bg-indigo-50' },
-                  { label: 'Best Session', value: statBest, set: setStatBest, color: 'text-purple-700', bg: 'bg-purple-50' },
+                  { label: 'Progress', value: statProgress, set: setStatProgress, color: 'text-[#5a4a3a]', bg: 'bg-[#fbf5e3]' },
+                  { label: 'Best Session', value: statBest, set: setStatBest, color: 'text-[#5a4a3a]', bg: 'bg-[#fbf5e3]' },
                 ].map(s => (
                   <div key={s.label} className={`${s.bg} rounded-xl p-3 text-center`}>
                     <input value={s.value} onChange={e => s.set(e.target.value)} className={`w-full text-center text-xl font-bold ${s.color} bg-transparent focus:outline-none`} />
@@ -431,7 +431,7 @@ export default function ReportClient({
                           type="checkbox"
                           checked={milestoneChecks[item] ?? false}
                           onChange={e => { setMilestoneChecks(prev => ({ ...prev, [item]: e.target.checked })); setSaveStatus('unsaved') }}
-                          className="w-4 h-4 rounded accent-blue-600"
+                          className="w-4 h-4 rounded accent-[#2a1f17]"
                         />
                         <span className="text-sm text-gray-700">{item}</span>
                       </label>
@@ -443,7 +443,7 @@ export default function ReportClient({
                     onChange={e => { setMilestoneCustom(e.target.value); setSaveStatus('unsaved') }}
                     rows={2}
                     placeholder="e.g. Wrote first open sentence"
-                    className="w-full text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"
+                    className="w-full text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none"
                   />
                 </div>
                 <p className="print-only text-sm text-gray-800 whitespace-pre-wrap leading-relaxed">
@@ -451,7 +451,7 @@ export default function ReportClient({
                 </p>
               </>
             ) : (
-              <textarea value={milestonesText} onChange={e => setMilestonesText(e.target.value)} rows={Math.max(2, milestonesText.split('\n').length + 1)} className="w-full text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none" />
+              <textarea value={milestonesText} onChange={e => setMilestonesText(e.target.value)} rows={Math.max(2, milestonesText.split('\n').length + 1)} className="w-full text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none" />
             )}
           </Section>
 
@@ -461,7 +461,7 @@ export default function ReportClient({
               value={observationsText}
               onChange={e => { setObservationsText(e.target.value); setSaveStatus('unsaved') }}
               rows={Math.max(4, observationsText.split('\n').length + 1)}
-              className="w-full text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none font-mono"
+              className="w-full text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none font-mono"
             />
           </Section>
 
@@ -490,7 +490,7 @@ export default function ReportClient({
                         type={f.type}
                         value={f.value}
                         onChange={e => f.set(e.target.value)}
-                        className="w-full text-center text-lg font-bold text-gray-800 bg-white border border-gray-300 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        className="w-full text-center text-lg font-bold text-gray-800 bg-white border border-gray-300 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                         placeholder="—"
                       />
                     </div>
@@ -502,30 +502,30 @@ export default function ReportClient({
           )}
 
           {show.narrative && (
-            <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-4 relative group">
+            <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-5 mb-4 relative group">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-xs font-bold text-blue-700 uppercase tracking-wide">Progress Narrative</h2>
+                <h2 className="text-xs font-bold text-[#5a4a3a] uppercase tracking-wide">Progress Narrative</h2>
                 <button onClick={() => hide('narrative')} className="no-print opacity-0 group-hover:opacity-100 text-blue-200 hover:text-red-400 text-lg leading-none transition-opacity">×</button>
               </div>
-              <textarea value={narrative} onChange={e => setNarrative(e.target.value)} rows={8} className="w-full bg-white border border-blue-200 rounded-lg p-3 text-sm text-gray-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none" />
+              <textarea value={narrative} onChange={e => setNarrative(e.target.value)} rows={8} className="w-full bg-white border border-[#e8d79f] rounded-lg p-3 text-sm text-gray-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none" />
             </div>
           )}
 
           {show.goals && (
-            <div className="bg-green-50 border border-green-200 rounded-xl p-5 mb-6 relative group">
+            <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-5 mb-6 relative group">
               <div className="flex items-center justify-between mb-1">
-                <h2 className="text-xs font-bold text-green-700 uppercase tracking-wide">Recommended Goals</h2>
+                <h2 className="text-xs font-bold text-[#5a4a3a] uppercase tracking-wide">Recommended Goals</h2>
                 <button onClick={() => hide('goals')} className="no-print opacity-0 group-hover:opacity-100 text-green-200 hover:text-red-400 text-lg leading-none transition-opacity">×</button>
               </div>
-              <p className="text-xs text-green-600 mb-3 no-print">AI-suggested — review and edit before sharing.</p>
-              <textarea value={goals} onChange={e => setGoals(e.target.value)} rows={6} className="w-full bg-white border border-green-200 rounded-lg p-3 text-sm text-gray-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-green-400 resize-none" />
+              <p className="text-xs text-[#8a7060] mb-3 no-print">AI-suggested — review and edit before sharing.</p>
+              <textarea value={goals} onChange={e => setGoals(e.target.value)} rows={6} className="w-full bg-white border border-[#e8d79f] rounded-lg p-3 text-sm text-gray-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none" />
             </div>
           )}
 
           <div className="no-print space-y-4">
             <div className="flex gap-3">
               <button onClick={handleSave} disabled={saveStatus === 'saving' || saveStatus === 'saved'}
-                className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-colors ${saveStatus === 'saved' ? 'bg-green-100 text-green-700 cursor-default' : 'bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50'}`}>
+                className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-colors ${saveStatus === 'saved' ? 'bg-[#fdf9f4] text-[#5a4a3a] cursor-default' : 'bg-[#2a1f17] text-white hover:bg-[#5a4a3a] disabled:opacity-50'}`}>
                 {saveStatus === 'saving' ? 'Saving…' : saveStatus === 'saved' ? '✓ Saved' : 'Save Report'}
               </button>
               <button onClick={() => window.print()} className="flex-1 bg-gray-800 text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-gray-900 transition-colors">
@@ -539,24 +539,24 @@ export default function ReportClient({
                 <input type="email" placeholder="recipient@example.com" value={emailInput}
                   onChange={e => setEmailInput(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addEmail() } }}
-                  className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+                  className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
                 <button onClick={addEmail} className="bg-gray-100 border border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">Add</button>
               </div>
               {emailList.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-3">
                   {emailList.map(e => (
-                    <span key={e} className="flex items-center gap-1.5 bg-blue-50 border border-blue-200 rounded-full px-3 py-1 text-xs font-medium text-blue-700">
+                    <span key={e} className="flex items-center gap-1.5 bg-[#fbf5e3] border border-[#e8d79f] rounded-full px-3 py-1 text-xs font-medium text-[#5a4a3a]">
                       {e}
-                      <button onClick={() => setEmailList(prev => prev.filter(x => x !== e))} className="text-blue-400 hover:text-blue-600 leading-none">×</button>
+                      <button onClick={() => setEmailList(prev => prev.filter(x => x !== e))} className="text-[#8a7060] hover:text-[#2a1f17] leading-none">×</button>
                     </span>
                   ))}
                 </div>
               )}
               {saveStatus !== 'saved' && (
-                <p className="text-xs text-amber-600 font-medium mb-2">Save the report before emailing so recipients get a print link.</p>
+                <p className="text-xs text-[#8a7060] font-medium mb-2">Save the report before emailing so recipients get a print link.</p>
               )}
               <button onClick={handleSend} disabled={sending || !emailList.length || saveStatus !== 'saved'}
-                className="bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 transition-colors">
+                className="bg-[#2a1f17] text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
                 {sending ? 'Sending…' : `Send to ${emailList.length || 0} recipient${emailList.length !== 1 ? 's' : ''}`}
               </button>
               {sendStatus && <p className={`text-sm mt-2 ${sendStatus.startsWith('Error') ? 'text-red-500' : 'text-green-600 font-semibold'}`}>{sendStatus}</p>}

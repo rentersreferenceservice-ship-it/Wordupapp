@@ -44,7 +44,7 @@ export default async function TypeToTalkPage({ searchParams }: { searchParams: P
         <div className="max-w-2xl mx-auto space-y-5">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">Type to Talk</h1>
-            <p className="text-xs font-bold text-purple-600 uppercase tracking-wide mt-1">Free for all spellers — no account needed</p>
+            <p className="text-xs font-bold text-[#8a7060] uppercase tracking-wide mt-1">Free for all spellers — no account needed</p>
             <p className="text-sm text-gray-600 mt-2 leading-relaxed">
               Type to Talk is a real-time spelling and communication practice tool. Type on any keyboard — the on-screen keyboard on a tablet
               or a phone works, and so does a Bluetooth keyboard — and hear it read back as you go: each letter is spoken as it&apos;s poked,
@@ -56,20 +56,20 @@ export default async function TypeToTalkPage({ searchParams }: { searchParams: P
           </div>
 
           {lesson && (
-            <div className="bg-white border border-blue-200 rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
+            <div className="bg-white border border-[#e8d79f] rounded-xl px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
               <div>
-                <p className="text-xs font-semibold text-blue-500 uppercase tracking-wide">Using with lesson</p>
-                <p className="text-sm font-semibold text-blue-900">{lesson.title}</p>
+                <p className="text-xs font-semibold text-[#8a7060] uppercase tracking-wide">Using with lesson</p>
+                <p className="text-sm font-semibold text-[#5a4a3a]">{lesson.title}</p>
               </div>
-              <Link href={`/lessons/${lesson.id}`} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 underline whitespace-nowrap">
+              <Link href={`/lessons/${lesson.id}`} target="_blank" rel="noopener noreferrer" className="text-xs text-[#8a7060] underline whitespace-nowrap">
                 View lesson
               </Link>
             </div>
           )}
 
-          <Link href="/type-to-talk/conversation" className="block bg-purple-50 border-2 border-purple-200 rounded-2xl p-5 hover:border-purple-400 transition-colors">
-            <p className="text-sm font-semibold text-purple-900">Tablet to Tablet →</p>
-            <p className="text-xs text-purple-700 mt-0.5">Two spellers, two tablets — ask and answer each other back and forth. Works in the same room or over Zoom.</p>
+          <Link href="/type-to-talk/conversation" className="block bg-[#fbf5e3] border-2 border-[#e8d79f] rounded-2xl p-5 hover:border-[#C9A435] transition-colors">
+            <p className="text-sm font-semibold text-[#5a4a3a]">Tablet to Tablet →</p>
+            <p className="text-xs text-[#5a4a3a] mt-0.5">Two spellers, two tablets — ask and answer each other back and forth. Works in the same room or over Zoom.</p>
           </Link>
 
           {/* Share */}
@@ -77,7 +77,7 @@ export default async function TypeToTalkPage({ searchParams }: { searchParams: P
             {qrDataUrl && (
               <a href={shareUrl} className="shrink-0" title="Open Type to Talk">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={qrDataUrl} alt="QR code linking to this Type to Talk page — tap to open, or scan with a camera" width={100} height={100} className="bg-white rounded-lg border border-gray-100 hover:border-purple-400 transition-colors" />
+                <img src={qrDataUrl} alt="QR code linking to this Type to Talk page — tap to open, or scan with a camera" width={100} height={100} className="bg-white rounded-lg border border-gray-100 hover:border-[#C9A435] transition-colors" />
               </a>
             )}
             <div className="flex-1 min-w-[200px]">
@@ -90,7 +90,7 @@ export default async function TypeToTalkPage({ searchParams }: { searchParams: P
                 <a
                   href={qrDataUrl}
                   download="type-to-talk-qr.png"
-                  className="bg-gray-100 text-gray-700 border-2 border-purple-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors whitespace-nowrap"
+                  className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors whitespace-nowrap"
                 >
                   Save QR Code
                 </a>

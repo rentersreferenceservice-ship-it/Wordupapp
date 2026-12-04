@@ -65,7 +65,7 @@ export default async function SharedReportPage({ params }: { params: Promise<{ i
             {s?.business_address && <div className="text-xs text-gray-500 whitespace-pre-line">{s.business_address}</div>}
             {s?.business_phone && <div className="text-xs text-gray-500">{s.business_phone}</div>}
             {s?.business_email && <div className="text-xs text-gray-500">{s.business_email}</div>}
-            {s?.website_url && <div className="text-xs text-blue-600">{s.website_url}</div>}
+            {s?.website_url && <div className="text-xs text-[#8a7060]">{s.website_url}</div>}
           </div>
           <div className="text-right">
             <div className="text-base font-bold text-gray-900">{studentName}</div>
@@ -79,10 +79,10 @@ export default async function SharedReportPage({ params }: { params: Promise<{ i
             <h2 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3">Accuracy Summary</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
-                { label: 'Sessions', value: sc.statSessions, color: 'text-blue-700', bg: 'bg-blue-50' },
+                { label: 'Sessions', value: sc.statSessions, color: 'text-[#5a4a3a]', bg: 'bg-[#fbf5e3]' },
                 { label: 'Avg Accuracy', value: sc.statAvg, color: 'text-green-700', bg: 'bg-green-50' },
-                { label: 'Progress', value: sc.statProgress, color: 'text-indigo-700', bg: 'bg-indigo-50' },
-                { label: 'Best Session', value: sc.statBest, color: 'text-purple-700', bg: 'bg-purple-50' },
+                { label: 'Progress', value: sc.statProgress, color: 'text-[#5a4a3a]', bg: 'bg-[#fbf5e3]' },
+                { label: 'Best Session', value: sc.statBest, color: 'text-[#5a4a3a]', bg: 'bg-[#fbf5e3]' },
               ].map(item => (
                 <div key={item.label} className={`${item.bg} rounded-xl p-3 text-center`}>
                   <p className={`text-xl font-bold ${item.color}`}>{item.value || '—'}</p>
@@ -127,15 +127,15 @@ export default async function SharedReportPage({ params }: { params: Promise<{ i
         )}
 
         {show.narrative && report.narrative && (
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 mb-4">
-            <h2 className="text-xs font-bold text-blue-700 uppercase tracking-wide mb-3">Progress Narrative</h2>
+          <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-5 mb-4">
+            <h2 className="text-xs font-bold text-[#5a4a3a] uppercase tracking-wide mb-3">Progress Narrative</h2>
             <p className="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed">{report.narrative}</p>
           </div>
         )}
 
         {show.goals && report.goals && (
-          <div className="bg-green-50 border border-green-200 rounded-xl p-5 mb-6">
-            <h2 className="text-xs font-bold text-green-700 uppercase tracking-wide mb-3">Recommended Goals</h2>
+          <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-5 mb-6">
+            <h2 className="text-xs font-bold text-[#5a4a3a] uppercase tracking-wide mb-3">Recommended Goals</h2>
             <p className="text-sm text-gray-800 whitespace-pre-wrap leading-relaxed">{report.goals}</p>
           </div>
         )}

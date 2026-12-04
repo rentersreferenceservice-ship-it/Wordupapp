@@ -37,7 +37,7 @@ export default function FinishLessonButton({ sessionId, startHunk }: { sessionId
         onClick={handleClick}
         disabled={loading}
         title={`Start a new session today at page ${startHunk}`}
-        className="text-xs font-semibold text-purple-700 hover:underline disabled:opacity-50"
+        className="text-xs font-semibold text-[#5a4a3a] hover:underline disabled:opacity-50"
       >
         {loading ? 'Starting…' : `▶ Finish lesson (from page ${startHunk})`}
       </button>

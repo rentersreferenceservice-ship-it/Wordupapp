@@ -16,8 +16,8 @@ export default function AddToHomeScreen({ variant = 'link', buttonStyle }: { var
         onClick={() => setShow(true)}
         style={variant === 'button' ? buttonStyle : undefined}
         className={variant === 'button'
-          ? 'bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors'
-          : 'text-xs text-blue-600 font-medium hover:underline'}
+          ? 'bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors'
+          : 'text-xs text-[#8a7060] font-medium hover:underline'}
       >
         {variant === 'button' ? '📲 Add to Home Screen' : '+ Home Screen'}
       </button>
@@ -39,14 +39,14 @@ export default function AddToHomeScreen({ variant = 'link', buttonStyle }: { var
                 <li><span className="font-semibold">1.</span> Go to your home screen and <span className="font-semibold">long-press</span> the Word Up practitioner icon until a menu appears</li>
                 <li><span className="font-semibold">2.</span> Tap <span className="font-semibold">Remove</span> or <span className="font-semibold">Uninstall</span> to delete the old shortcut</li>
                 <li><span className="font-semibold">3.</span> Open the <span className="font-semibold">Chrome app</span> directly — do not tap the Word Up shortcut</li>
-                <li><span className="font-semibold">4.</span> Type <span className="font-semibold text-blue-600">worduplessongenerator.com/practitioner/dashboard</span> in the address bar</li>
+                <li><span className="font-semibold">4.</span> Type <span className="font-semibold text-[#8a7060]">worduplessongenerator.com/practitioner/dashboard</span> in the address bar</li>
                 <li><span className="font-semibold">5.</span> Tap the <span className="font-semibold">three dots ⋮</span> in the top right → <span className="font-semibold">Add to Home Screen</span></li>
               </ol>
             )}
 
             <button
               onClick={() => setShow(false)}
-              className="mt-5 w-full bg-blue-600 text-white py-2.5 rounded-xl text-sm font-semibold"
+              className="mt-5 w-full bg-[#2a1f17] text-white py-2.5 rounded-xl text-sm font-semibold"
             >
               Got it
             </button>

@@ -200,23 +200,23 @@ export default function FactCheckButton({ lessonId }: { lessonId: string }) {
           {stage === 'results' && result && (
             <>
               {result.autoVerified && (
-                <div className="bg-green-50 border border-green-300 rounded-xl p-4">
+                <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-4">
                   <p className="text-green-800 font-semibold">Perplexity confirmed accuracy. Lesson auto-verified — you&apos;ll receive a confirmation email.</p>
                 </div>
               )}
 
               {!result.perplexityClean && (
-                <div className="bg-yellow-50 border border-yellow-300 rounded-xl p-4">
-                  <p className="text-yellow-800 font-semibold">Perplexity found issues. Click &quot;Apply Fixes&quot; and Claude will rewrite only the flagged facts for you to review before anything saves.</p>
+                <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-4">
+                  <p className="text-[#5a4a3a] font-semibold">Perplexity found issues. Click &quot;Apply Fixes&quot; and Claude will rewrite only the flagged facts for you to review before anything saves.</p>
                 </div>
               )}
 
-              <div className={`rounded-xl border p-4 ${result.perplexityClean ? 'border-green-300 bg-green-50' : 'border-red-300 bg-red-50'}`}>
+              <div className={`rounded-xl border p-4 ${result.perplexityClean ? 'border-[#e8d79f] bg-[#fbf5e3]' : 'border-red-300 bg-red-50'}`}>
                 <p className="text-sm font-bold mb-2">Perplexity AI — {result.perplexityClean ? '✓ Clean' : '⚠️ Issues Found'}</p>
                 <p className="text-sm text-gray-700 whitespace-pre-wrap">{result.perplexity}</p>
               </div>
 
-              <div className={`rounded-xl border p-4 ${result.geminiUnavailable ? 'border-gray-200 bg-gray-50' : result.geminiClean ? 'border-green-300 bg-green-50' : 'border-yellow-200 bg-yellow-50'}`}>
+              <div className={`rounded-xl border p-4 ${result.geminiUnavailable ? 'border-gray-200 bg-gray-50' : result.geminiClean ? 'border-[#e8d79f] bg-[#fbf5e3]' : 'border-[#e8d79f] bg-[#fbf5e3]'}`}>
                 <p className="text-sm font-bold mb-2">Claude Opus (Advisory) — {result.geminiUnavailable ? 'Unavailable' : result.geminiClean ? '✓ Clean' : 'Notes'}</p>
                 <p className="text-sm text-gray-700 whitespace-pre-wrap">{result.gemini}</p>
               </div>
@@ -274,13 +274,13 @@ export default function FactCheckButton({ lessonId }: { lessonId: string }) {
                         {q.question && (
                           <>
                             <p className="text-xs font-semibold text-green-600 mb-1">Question {q.index + 1} text corrected:</p>
-                            <p className="text-sm text-gray-800 bg-green-50 rounded-lg p-3">{q.question}</p>
+                            <p className="text-sm text-gray-800 bg-[#fbf5e3] rounded-lg p-3">{q.question}</p>
                           </>
                         )}
                         {q.answer && (
                           <>
                             <p className="text-xs font-semibold text-green-600 mb-1">Question {q.index + 1} answer corrected:</p>
-                            <p className="text-sm text-gray-800 bg-green-50 rounded-lg p-3">{q.answer}</p>
+                            <p className="text-sm text-gray-800 bg-[#fbf5e3] rounded-lg p-3">{q.answer}</p>
                           </>
                         )}
                       </div>
@@ -300,7 +300,7 @@ export default function FactCheckButton({ lessonId }: { lessonId: string }) {
                         <p className="text-xs font-semibold text-red-600 mb-1">Citation {cc.index + 1} — Original:</p>
                         <p className="text-sm text-gray-600 bg-red-50 rounded-lg p-3 leading-relaxed">{cc.originalCitation}</p>
                         <p className="text-xs font-semibold text-green-600 mt-2 mb-1">Corrected:</p>
-                        <p className="text-sm text-gray-800 bg-green-50 rounded-lg p-3 leading-relaxed">{cc.citation}</p>
+                        <p className="text-sm text-gray-800 bg-[#fbf5e3] rounded-lg p-3 leading-relaxed">{cc.citation}</p>
                       </div>
                     ))}
                   </div>
@@ -310,7 +310,7 @@ export default function FactCheckButton({ lessonId }: { lessonId: string }) {
               {error && <p className="text-sm text-red-600">{error}</p>}
 
               {(changes.length > 0 || citationChanges.length > 0) && (
-                <button onClick={confirmFixes} className="w-full bg-green-600 text-white py-3 rounded-xl text-sm font-bold hover:bg-green-700 transition-colors">
+                <button onClick={confirmFixes} className="w-full bg-[#2a1f17] text-white py-3 rounded-xl text-sm font-bold hover:bg-[#5a4a3a] transition-colors">
                   ✓ Confirm & Save — Fact Check Will Re-run Automatically
                 </button>
               )}

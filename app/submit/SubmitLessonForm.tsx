@@ -28,15 +28,15 @@ function compressImage(base64Data: string, ext: string): Promise<string> {
 function InsertButton({ onClick }: { onClick: () => void }) {
   return (
     <div className="flex items-center gap-2 my-1 group">
-      <div className="flex-1 h-px bg-gray-100 group-hover:bg-blue-200 transition-colors" />
+      <div className="flex-1 h-px bg-gray-100 group-hover:bg-[#f0ede8] transition-colors" />
       <button
         onClick={onClick}
-        className="text-gray-300 hover:text-blue-500 text-xs font-medium transition-colors px-1"
+        className="text-gray-300 hover:text-[#2a1f17] text-xs font-medium transition-colors px-1"
         title="Insert question here"
       >
         + insert
       </button>
-      <div className="flex-1 h-px bg-gray-100 group-hover:bg-blue-200 transition-colors" />
+      <div className="flex-1 h-px bg-gray-100 group-hover:bg-[#f0ede8] transition-colors" />
     </div>
   )
 }
@@ -238,8 +238,8 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
           <h1 className="text-2xl font-bold text-gray-900 mb-2">Lesson Saved!</h1>
           <p className="text-gray-500 text-sm mb-6">Your lesson is ready to use.</p>
           <div className="flex flex-col gap-3">
-            <a href={viewHref} className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium text-sm hover:bg-blue-700 transition-colors">View Lesson</a>
-            <a href={libraryHref} className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-6 py-3 rounded-lg font-medium text-sm hover:bg-gray-200 transition-colors">Back to Library</a>
+            <a href={viewHref} className="bg-[#2a1f17] text-white px-6 py-3 rounded-lg font-medium text-sm hover:bg-[#5a4a3a] transition-colors">View Lesson</a>
+            <a href={libraryHref} className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-6 py-3 rounded-lg font-medium text-sm hover:bg-gray-200 transition-colors">Back to Library</a>
           </div>
         </div>
       </main>
@@ -250,11 +250,11 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
     return (
       <main className="min-h-screen px-6 py-8 max-w-3xl mx-auto">
         <div className="mb-6 flex items-center justify-between">
-          <button onClick={() => setStep('upload')} className="text-sm text-blue-600 hover:underline">← Upload different file</button>
+          <button onClick={() => setStep('upload')} className="text-sm text-[#8a7060] hover:underline">← Upload different file</button>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium text-sm hover:bg-blue-700 disabled:opacity-60 transition-colors"
+            className="bg-[#2a1f17] text-white px-5 py-2 rounded-lg font-medium text-sm hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
           >
             {saving ? 'Saving…' : 'Save Lesson'}
           </button>
@@ -266,20 +266,20 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
           <h2 className="text-lg font-semibold text-gray-900">Lesson Details</h2>
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1">Title</label>
-            <input value={title} onChange={e => setTitle(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Lesson title" />
+            <input value={title} onChange={e => setTitle(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" placeholder="Lesson title" />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1">Author Name</label>
-            <input value={author} onChange={e => setAuthor(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. Jane Smith" />
+            <input value={author} onChange={e => setAuthor(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" placeholder="e.g. Jane Smith" />
           </div>
           <div className="flex gap-3">
             <div className="flex-1">
               <label className="block text-xs font-medium text-gray-500 mb-1">Topic</label>
-              <input value={topic} onChange={e => setTopic(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. Photosynthesis" />
+              <input value={topic} onChange={e => setTopic(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" placeholder="e.g. Photosynthesis" />
             </div>
             <div className="flex-1">
               <label className="block text-xs font-medium text-gray-500 mb-1">Age Group</label>
-              <select value={ageGroup} onChange={e => setAgeGroup(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+              <select value={ageGroup} onChange={e => setAgeGroup(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] bg-white">
                 {AGE_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
               </select>
             </div>
@@ -307,7 +307,7 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
               value={hunk.text}
               onChange={e => updateHunkText(hi, e.target.value)}
               rows={3}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mb-3 resize-none"
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] mb-3 resize-none"
               placeholder="Hunk body text…"
             />
             <div className="mb-4 space-y-1.5">
@@ -315,7 +315,7 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
               <input
                 value={hunk.imageUrl || ''}
                 onChange={e => updateHunkImage(hi, 'imageUrl', e.target.value)}
-                className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                 placeholder="https://…"
               />
               {hunk.imageUrl && (
@@ -323,7 +323,7 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
                   <input
                     value={hunk.imageAlt || ''}
                     onChange={e => updateHunkImage(hi, 'imageAlt', e.target.value)}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                     placeholder="Image description (alt text)"
                   />
                   <img src={hunk.imageUrl} alt={hunk.imageAlt || ''} className="w-full h-32 object-cover rounded-lg mt-1" onError={e => (e.currentTarget.style.display = 'none')} />
@@ -338,7 +338,7 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
                     <select
                       value={q.type}
                       onChange={e => updateQuestion(hi, qi, 'type', e.target.value)}
-                      className={`border border-gray-200 rounded-lg px-2 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white shrink-0 ${TYPE_COLORS[q.type]}`}
+                      className={`border border-gray-200 rounded-lg px-2 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#C9A435] bg-white shrink-0 ${TYPE_COLORS[q.type]}`}
                     >
                       {QUESTION_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                     </select>
@@ -346,13 +346,13 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
                       <input
                         value={q.question}
                         onChange={e => updateQuestion(hi, qi, 'question', e.target.value)}
-                        className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                         placeholder="Question text"
                       />
                       <input
                         value={q.answer}
                         onChange={e => updateQuestion(hi, qi, 'answer', e.target.value)}
-                        className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                         placeholder="Answer (optional)"
                       />
                     </div>
@@ -374,7 +374,7 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
                   key={i}
                   value={c}
                   onChange={e => setCitations(prev => prev.map((x, j) => j === i ? e.target.value : x))}
-                  className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-gray-200 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
                 />
               ))}
             </div>
@@ -385,7 +385,7 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
           <button
             onClick={handleSave}
             disabled={saving}
-            className="bg-blue-600 text-white px-8 py-3 rounded-lg font-medium text-sm hover:bg-blue-700 disabled:opacity-60 transition-colors"
+            className="bg-[#2a1f17] text-white px-8 py-3 rounded-lg font-medium text-sm hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
           >
             {saving ? 'Saving…' : 'Save Lesson'}
           </button>
@@ -397,7 +397,7 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
   return (
     <main className="min-h-screen px-6 py-8 max-w-xl mx-auto">
       <div className="mb-6">
-        <a href={backHref} className="text-sm text-blue-600 hover:underline">← Back</a>
+        <a href={backHref} className="text-sm text-[#8a7060] hover:underline">← Back</a>
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
@@ -413,21 +413,21 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
               type="file"
               accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
               onChange={e => setSelectedFile(e.target.files?.[0] ?? null)}
-              className="block w-full text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 cursor-pointer bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="block w-full text-sm text-gray-700 border border-gray-300 rounded-lg px-3 py-2 cursor-pointer bg-white focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
             />
-            {selectedFile && <p className="text-xs text-green-700 font-medium mt-1">✓ {selectedFile.name}</p>}
+            {selectedFile && <p className="text-xs text-[#5a4a3a] font-medium mt-1">✓ {selectedFile.name}</p>}
           </div>
 
           <div className="text-xs text-gray-400 space-y-2">
             <p><span className="font-medium text-gray-500">Word (.docx) recommended</span> — question colors and images are extracted automatically.</p>
-            <p><span className="font-medium text-amber-600">PDF:</span> text and question types are read, but images will not be included.</p>
+            <p><span className="font-medium text-[#8a7060]">PDF:</span> text and question types are read, but images will not be included.</p>
             <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1">
               <span className="text-green-700 font-medium">KNOWN</span>
               <span className="text-orange-500 font-medium">SEMI-OPEN</span>
               <span className="text-blue-600 font-medium">PRIOR KNOWLEDGE</span>
               <span className="text-purple-700 font-medium">MATH</span>
               <span className="text-red-600 font-medium">VAKT</span>
-              <span className="text-pink-600 font-medium">OPEN</span>
+              <span className="text-[#8a7060] font-medium">OPEN</span>
             </div>
           </div>
 
@@ -441,7 +441,7 @@ export default function SubmitLessonForm({ practitionerMode, backHref }: Props) 
           <button
             onClick={handleUpload}
             disabled={parsing}
-            className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium text-sm hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            className="w-full bg-[#2a1f17] text-white py-3 rounded-lg font-medium text-sm hover:bg-[#5a4a3a] disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
           >
             {parsing ? (selectedFile?.name.endsWith('.pdf') ? 'AI is reading the lesson…' : 'Reading lesson…') : 'Upload & Review'}
           </button>

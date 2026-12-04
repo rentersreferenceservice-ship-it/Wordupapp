@@ -200,7 +200,7 @@ function SuggestEditModal({ lessons, onClose }: { lessons: Lesson[]; onClose: ()
         </div>
         {sent ? (
           <div className="text-center py-6">
-            <p className="text-green-600 font-semibold text-lg">Sent!</p>
+            <p className="text-[#8a7060] font-semibold text-lg">Sent!</p>
             <p className="text-sm text-gray-500 mt-1">Thank you — we&apos;ll review your suggestion.</p>
           </div>
         ) : (
@@ -208,23 +208,23 @@ function SuggestEditModal({ lessons, onClose }: { lessons: Lesson[]; onClose: ()
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Lesson Name <span className="text-red-500">*</span></label>
               <input type="text" value={lessonTitle} onChange={e => setLessonTitle(e.target.value)} placeholder="e.g. Photosynthesis" list="lesson-titles-pub"
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
               <datalist id="lesson-titles-pub">{lessons.map(l => <option key={l.id} value={l.title} />)}</datalist>
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Hunk Number</label>
               <input type="number" min={1} max={8} value={hunkNumber} onChange={e => setHunkNumber(e.target.value)} placeholder="1–8"
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">What needs to be edited <span className="text-red-500">*</span></label>
               <textarea value={whatToEdit} onChange={e => setWhatToEdit(e.target.value)} placeholder="Describe what is incorrect or needs improvement…" rows={4}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Supporting link / citation <span className="text-gray-400 font-normal">(required for factual corrections)</span></label>
               <input type="url" value={citation} onChange={e => setCitation(e.target.value)} placeholder="https://…"
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
             </div>
             {error && <p className="text-red-600 text-sm">{error}</p>}
             <button type="submit" disabled={sending}
@@ -313,10 +313,10 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
 
       {/* Preview banner for non-subscribers */}
       {!isSubscribed && (
-        <div className="mb-4 bg-yellow-50 border-2 border-yellow-300 rounded-xl px-5 py-3 flex items-center justify-between gap-4">
+        <div className="mb-4 bg-[#fbf5e3] border-2 border-[#e8d79f] rounded-xl px-5 py-3 flex items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold text-yellow-800">You&apos;re browsing in preview mode</p>
-            <p className="text-xs text-yellow-700 mt-0.5">Open any lesson to see the first section. Subscribe to access all hunks, copy, print, and use lessons in sessions.</p>
+            <p className="text-sm font-semibold text-[#5a4a3a]">You&apos;re browsing in preview mode</p>
+            <p className="text-xs text-[#5a4a3a] mt-0.5">Open any lesson to see the first section. Subscribe to access all hunks, copy, print, and use lessons in sessions.</p>
           </div>
           <a href="/subscribe" style={ombre(1, 2)} className="shrink-0 border-2 px-4 py-2 rounded-lg text-sm font-bold hover:brightness-110 transition whitespace-nowrap">
             Subscribe $9.99/mo
@@ -363,7 +363,7 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
           value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder="Search lessons…"
-          className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full bg-white border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
         />
       </div>
 
@@ -385,18 +385,18 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
       {lessons.length === 0 ? (
         <div className="text-center py-20 text-gray-400">
           <p className="text-lg">No lessons yet.</p>
-          <Link href="/generate" className="text-blue-600 text-sm hover:underline mt-2 inline-block">Generate your first lesson</Link>
+          <Link href="/generate" className="text-[#8a7060] text-sm hover:underline mt-2 inline-block">Generate your first lesson</Link>
         </div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-16 text-gray-400">
           <p>No lessons match these filters.</p>
-          <button onClick={() => { setAgeFilter('All Ages'); setSubjectFilter('All Subjects'); setSearch('') }} className="text-blue-600 text-sm hover:underline mt-2">Clear filters</button>
+          <button onClick={() => { setAgeFilter('All Ages'); setSubjectFilter('All Subjects'); setSearch('') }} className="text-[#8a7060] text-sm hover:underline mt-2">Clear filters</button>
         </div>
       ) : (
         <ul className="space-y-3">
           {filtered.map(lesson => (
             <li key={lesson.id}>
-              <Link href={`/lessons/${lesson.id}`} className="block bg-white border-4 border-gray-300 rounded-xl px-5 py-4 hover:border-blue-500 hover:shadow-md transition-all">
+              <Link href={`/lessons/${lesson.id}`} className="block bg-white border-4 border-gray-300 rounded-xl px-5 py-4 hover:border-[#C9A435] hover:shadow-md transition-all">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="font-medium text-gray-900">{lesson.title}</span>
                   {lesson.verified && (
@@ -404,7 +404,7 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
                   )}
                 </div>
                 <div className="text-sm text-gray-500 mt-0.5 flex gap-2 flex-wrap items-center">
-                  <span className="font-semibold text-blue-600">#{lessonNumbers[lesson.id]}</span>
+                  <span className="font-semibold text-[#8a7060]">#{lessonNumbers[lesson.id]}</span>
                   <span>·</span>
                   <span>{lesson.ageGroup}</span>
                   <span>·</span>

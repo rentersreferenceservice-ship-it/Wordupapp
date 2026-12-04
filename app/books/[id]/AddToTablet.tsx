@@ -38,7 +38,7 @@ export default function AddToTablet({ title, coverUrl }: { title: string; coverU
   }
 
   const step = (n: number, text: React.ReactNode) => (
-    <li className="flex gap-3 items-start"><span className="shrink-0 w-7 h-7 rounded-full bg-purple-600 text-white font-bold flex items-center justify-center">{n}</span><span className="pt-0.5">{text}</span></li>
+    <li className="flex gap-3 items-start"><span className="shrink-0 w-7 h-7 rounded-full bg-[#2a1f17] text-white font-bold flex items-center justify-center">{n}</span><span className="pt-0.5">{text}</span></li>
   )
 
   return (
@@ -48,14 +48,14 @@ export default function AddToTablet({ title, coverUrl }: { title: string; coverU
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {coverUrl ? <img src={coverUrl} alt="" className="w-20 h-20 rounded-xl object-cover border border-gray-200" /> : <span className="text-5xl">📖</span>}
           <div>
-            <p className="text-xs font-semibold text-purple-700 uppercase tracking-wide">Add to this tablet</p>
+            <p className="text-xs font-semibold text-[#5a4a3a] uppercase tracking-wide">Add to this tablet</p>
             <h1 className="text-xl font-bold text-gray-900">{title}</h1>
           </div>
         </div>
         <p className="text-sm text-gray-600 mb-4">Put this book on the tablet&apos;s home screen as its own icon. Tapping the icon opens just this book, full screen.</p>
 
         {added ? (
-          <p className="text-lg font-semibold text-green-600 mb-4">✓ Added! Look for the book&apos;s icon on the home screen.</p>
+          <p className="text-lg font-semibold text-[#8a7060] mb-4">✓ Added! Look for the book&apos;s icon on the home screen.</p>
         ) : platform === 'apple' ? (
           <ol className="space-y-3 text-gray-800 mb-4">
             {step(1, <>Make sure this page is open in <b>Safari</b>.</>)}
@@ -64,7 +64,7 @@ export default function AddToTablet({ title, coverUrl }: { title: string; coverU
             {step(4, <>You can shorten the name so your speller recognizes it, then tap <b>Add</b>.</>)}
           </ol>
         ) : platform === 'android' && installEvent ? (
-          <button type="button" onClick={install} className="w-full bg-purple-600 text-white py-3 rounded-xl text-lg font-semibold mb-4">📲 Add to tablet</button>
+          <button type="button" onClick={install} className="w-full bg-[#2a1f17] text-white py-3 rounded-xl text-lg font-semibold mb-4">📲 Add to tablet</button>
         ) : platform === 'android' ? (
           <ol className="space-y-3 text-gray-800 mb-4">
             {step(1, <>Make sure this page is open in <b>Chrome</b>.</>)}

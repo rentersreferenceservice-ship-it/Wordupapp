@@ -171,14 +171,14 @@ export default function NoLessonSessionForm({ students, practitionerName, today 
   if (sent) {
     return (
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 text-center">
-        <p className="text-green-600 font-semibold text-lg mb-1">✓ Sent</p>
+        <p className="text-[#8a7060] font-semibold text-lg mb-1">✓ Sent</p>
         <p className="text-sm text-gray-500 mb-4">The update was emailed to {to}.</p>
         <button
           onClick={() => {
             clearDraft()
             router.push('/practitioner/dashboard')
           }}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
+          className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors"
         >
           Back to Dashboard
         </button>
@@ -242,24 +242,24 @@ export default function NoLessonSessionForm({ students, practitionerName, today 
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">Invoice</label>
           {generatedInvoiceId ? (
-            <div className="border border-green-200 bg-green-50 rounded-md px-3 py-2">
+            <div className="border border-[#e8d79f] bg-[#fbf5e3] rounded-md px-3 py-2">
               <div className="flex items-center gap-2">
-                <span className="text-sm text-green-700 font-medium flex-1">Invoice generated</span>
-                <a href={`/practitioner/invoice/${generatedInvoiceId}`} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 underline">View</a>
+                <span className="text-sm text-[#5a4a3a] font-medium flex-1">Invoice generated</span>
+                <a href={`/practitioner/invoice/${generatedInvoiceId}`} target="_blank" rel="noopener noreferrer" className="text-xs text-[#8a7060] underline">View</a>
                 <button onClick={() => setInvoice('')} className="text-xs text-gray-400 hover:text-red-500">Remove</button>
               </div>
-              <p className="text-xs text-green-700 mt-1">Opened in a new tab — click the fee amount there to bill a partial or reduced session.</p>
+              <p className="text-xs text-[#5a4a3a] mt-1">Opened in a new tab — click the fee amount there to bill a partial or reduced session.</p>
             </div>
           ) : (
             <div>
               <button
                 onClick={handleGenerateInvoice}
                 disabled={generatingInvoice || !studentId}
-                className="bg-green-600 text-white border-2 border-green-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-60 transition-colors"
+                className="bg-[#2a1f17] text-white border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
               >
                 {generatingInvoice ? 'Creating…' : 'Generate Invoice'}
               </button>
-              {!studentId && <p className="text-xs text-amber-600 mt-1">Select a student above to generate an invoice.</p>}
+              {!studentId && <p className="text-xs text-[#8a7060] mt-1">Select a student above to generate an invoice.</p>}
               {invoiceError && <p className="text-xs text-red-600 mt-1">{invoiceError}</p>}
             </div>
           )}
@@ -285,7 +285,7 @@ export default function NoLessonSessionForm({ students, practitionerName, today 
         </div>
 
         <div className="flex items-center gap-2 pt-1">
-          <button onClick={handleSend} disabled={sending} className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-50">{sending ? 'Sending…' : 'Send'}</button>
+          <button onClick={handleSend} disabled={sending} className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] transition-colors disabled:opacity-50">{sending ? 'Sending…' : 'Send'}</button>
           <button
             onClick={handleSaveDraft}
             disabled={savingDraft || !studentId}

@@ -77,7 +77,7 @@ function FieldInput({ label, value, onChange, placeholder, type = 'text' }: { la
     <div className="mb-4">
       <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
       <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
-        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
     </div>
   )
 }
@@ -87,7 +87,7 @@ function FieldArea({ label, value, onChange, placeholder }: { label: string; val
     <div className="mb-4">
       <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
       <textarea rows={3} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
-        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none" />
+        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none" />
     </div>
   )
 }
@@ -172,8 +172,8 @@ export default function IntakeForm() {
     return (
       <main className="min-h-screen bg-white flex items-center justify-center px-4">
         <div className="max-w-md w-full text-center bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
-          <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          <div className="w-14 h-14 bg-[#fdf9f4] rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg className="w-8 h-8 text-[#8a7060]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
@@ -278,7 +278,7 @@ export default function IntakeForm() {
           <p className="text-sm text-gray-500 mb-4">Anything you skip just gets flagged for your practitioner to follow up on — nothing here blocks submitting.</p>
           {error && <p className="text-sm text-red-600 mb-3">{error}</p>}
           <button onClick={handleSubmit} disabled={submitting}
-            className="bg-blue-600 text-white px-6 py-3 rounded-lg text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 transition-colors">
+            className="bg-[#2a1f17] text-white px-6 py-3 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
             {submitting ? 'Submitting…' : 'Submit'}
           </button>
         </div>

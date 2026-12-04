@@ -7,13 +7,13 @@ import { ombre } from '@/lib/brandOmbre'
 // flow, in the order they appear — even buttons that come from separate
 // components with their own colors. Pop-up windows (fixed overlays) opened
 // by those buttons are left alone. Re-applies when buttons change.
-export default function OmbreRow({ children }: { children: React.ReactNode }) {
+export default function OmbreRow({ children, selector = 'a, button' }: { children: React.ReactNode; selector?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const root = ref.current
     if (!root) return
     const paint = () => {
-      const items = [...root.querySelectorAll<HTMLElement>('a, button')]
+      const items = [...root.querySelectorAll<HTMLElement>(selector)]
         .filter(el => !el.closest('.fixed') && !el.closest('[data-no-ombre]'))
       items.forEach((el, i) => {
         const s = ombre(i, items.length)
@@ -30,6 +30,6 @@ export default function OmbreRow({ children }: { children: React.ReactNode }) {
     const obs = new MutationObserver(() => paint())
     obs.observe(root, { childList: true, subtree: true })
     return () => obs.disconnect()
-  }, [])
+  }, [selector])
   return <div ref={ref} style={{ display: 'contents' }}>{children}</div>
 }

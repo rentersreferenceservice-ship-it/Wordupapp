@@ -37,12 +37,12 @@ export default function AskFreestyleClient() {
           onChange={e => setQuestion(e.target.value)}
           placeholder="What would you like for dinner?"
           rows={3}
-          className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
+          className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none"
         />
         <button
           type="submit"
           disabled={!code || !question.trim()}
-          className="w-full bg-purple-600 text-white py-3 rounded-xl font-semibold hover:bg-purple-700 disabled:opacity-50 transition-colors"
+          className="w-full bg-[#2a1f17] text-white py-3 rounded-xl font-semibold hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors"
         >
           Send
         </button>
@@ -63,7 +63,7 @@ export default function AskFreestyleClient() {
       </div>
 
       {sent && (
-        <div className="bg-green-50 border border-green-200 text-green-700 text-sm rounded-lg px-4 py-3 text-center">
+        <div className="bg-[#fbf5e3] border border-[#e8d79f] text-[#5a4a3a] text-sm rounded-lg px-4 py-3 text-center">
           ✓ Sent: &quot;{sent}&quot;
         </div>
       )}

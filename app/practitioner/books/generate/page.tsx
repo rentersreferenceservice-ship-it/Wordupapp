@@ -106,7 +106,7 @@ export default function GenerateBookPage() {
   if (pages) {
     return (
       <main className="min-h-screen px-6 py-8 max-w-2xl mx-auto">
-        <button onClick={() => setPages(null)} className="text-sm text-blue-600 hover:underline mb-4 block">← Start over</button>
+        <button onClick={() => setPages(null)} className="text-sm text-[#8a7060] hover:underline mb-4 block">← Start over</button>
         <h1 className="text-xl font-bold text-gray-900 mb-1">{title}</h1>
         <p className="text-sm text-gray-500 mb-6">
           Edit captions if you&apos;d like, then send each page straight to ChatGPT to make the picture (or copy the line yourself). When you&apos;re ready, create the book — you&apos;ll add each image afterward in the editor.
@@ -128,7 +128,7 @@ export default function GenerateBookPage() {
                   href={`https://chatgpt.com/?q=${encodeURIComponent(page.caption)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block bg-green-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-green-700 transition-colors"
+                  className="inline-block bg-[#2a1f17] text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-[#5a4a3a] transition-colors"
                 >
                   Open in ChatGPT →
                 </a>
@@ -138,7 +138,7 @@ export default function GenerateBookPage() {
         </div>
 
         {error && <p className="text-sm text-red-600 mb-3">{error}</p>}
-        <button onClick={handleCreateBook} disabled={saving} className="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 disabled:opacity-50 transition-colors">
+        <button onClick={handleCreateBook} disabled={saving} className="w-full bg-[#2a1f17] text-white py-3 rounded-xl font-semibold hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
           {saving ? 'Creating…' : 'Create Book With These Captions'}
         </button>
       </main>
@@ -154,23 +154,23 @@ export default function GenerateBookPage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Topic</label>
             <input type="text" value={topic} onChange={e => setTopic(e.target.value)} placeholder="How big the universe is"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Main character&apos;s name <span className="text-gray-400 font-normal">(optional)</span></label>
             <input type="text" value={characterName} onChange={e => setCharacterName(e.target.value)} placeholder="Joey — leave blank if there's no main character"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Character appearance <span className="text-gray-400 font-normal">(optional)</span></label>
             <textarea value={characterDescription} onChange={e => setCharacterDescription(e.target.value)} rows={2}
               placeholder="A young boy with brown hair, blue striped shirt, jeans"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Genre / field of study <span className="text-gray-400 font-normal">(optional)</span></label>
             <input type="text" value={genre} onChange={e => setGenre(e.target.value)} placeholder="Science, social story, life skills, history…"
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Age group</label>
@@ -181,14 +181,14 @@ export default function GenerateBookPage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Number of pages</label>
             <input type="number" min={3} max={24} value={pageCount} onChange={e => setPageCount(parseInt(e.target.value, 10) || 9)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
           </div>
           {error && <p className="text-red-600 text-sm">{error}</p>}
           <div className="flex gap-3">
-            <button type="button" onClick={() => router.back()} className="flex-1 bg-gray-100 text-gray-700 border-2 border-blue-600 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
+            <button type="button" onClick={() => router.back()} className="flex-1 bg-gray-100 text-gray-700 border-2 border-[#a08060] py-2.5 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
               Cancel
             </button>
-            <button type="submit" disabled={generating} className="flex-1 bg-blue-600 text-white py-2.5 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60 transition-colors">
+            <button type="submit" disabled={generating} className="flex-1 bg-[#2a1f17] text-white py-2.5 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors">
               {generating ? 'Generating…' : 'Generate'}
             </button>
           </div>

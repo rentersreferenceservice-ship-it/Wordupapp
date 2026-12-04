@@ -75,7 +75,7 @@ export default function RequestUpdatedInfoButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-sm text-blue-600 hover:underline"
+        className="text-sm text-[#8a7060] hover:underline"
       >
         Request Updated Info
       </button>
@@ -87,7 +87,7 @@ export default function RequestUpdatedInfoButton({
       <p className="text-sm font-semibold text-gray-700 mb-3">Request Updated Info</p>
 
       {emailSent ? (
-        <p className="text-sm text-green-700">✓ Sent by email to {email}.</p>
+        <p className="text-sm text-[#5a4a3a]">✓ Sent by email to {email}.</p>
       ) : (
         <div className="mb-3">
           <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Send to</label>
@@ -113,13 +113,13 @@ export default function RequestUpdatedInfoButton({
             </div>
           )}
           {knownEmails.length === 0 && (
-            <p className="text-xs text-amber-600 mb-2">No email on file for this student yet — type one above (it won&apos;t be saved to their record, just used for this send).</p>
+            <p className="text-xs text-[#8a7060] mb-2">No email on file for this student yet — type one above (it won&apos;t be saved to their record, just used for this send).</p>
           )}
           <button
             type="button"
             onClick={sendByEmail}
             disabled={sending}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
+            className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors"
           >
             {sending ? 'Sending…' : 'Send by email'}
           </button>
@@ -128,7 +128,7 @@ export default function RequestUpdatedInfoButton({
 
       <div className="border-t border-gray-100 pt-3 mt-1">
         {!link ? (
-          <button type="button" onClick={requestLink} disabled={sending} className="text-sm text-purple-600 hover:underline disabled:opacity-50">
+          <button type="button" onClick={requestLink} disabled={sending} className="text-sm text-[#8a7060] hover:underline disabled:opacity-50">
             Or get a link to text yourself
           </button>
         ) : (
@@ -143,7 +143,7 @@ export default function RequestUpdatedInfoButton({
               </button>
               <a
                 href={`sms:?&body=${encodeURIComponent(`Hi — could you take a few minutes to fill out an updated info form for us? ${link}`)}`}
-                className="text-xs text-blue-600 hover:underline"
+                className="text-xs text-[#8a7060] hover:underline"
               >
                 Open in Messages
               </a>

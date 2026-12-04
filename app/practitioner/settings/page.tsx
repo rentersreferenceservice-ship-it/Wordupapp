@@ -81,7 +81,7 @@ export default function PractitionerSettingsPage() {
 
   return (
     <main className="min-h-screen px-6 py-8 max-w-2xl mx-auto">
-      <Link href="/practitioner/dashboard" className="text-sm text-blue-600 hover:underline mb-4 block">← Dashboard</Link>
+      <Link href="/practitioner/dashboard" className="text-sm text-[#8a7060] hover:underline mb-4 block">← Dashboard</Link>
       <h1 className="text-2xl font-bold text-gray-900 mb-1">Practice Settings</h1>
       <p className="text-sm text-gray-500 mb-6">This information appears on every invoice you generate.</p>
 
@@ -98,7 +98,7 @@ export default function PractitionerSettingsPage() {
                 <img src={logoUrl} alt="Logo" className="h-14 object-contain rounded border border-gray-200 p-1 bg-white" />
                 <div className="flex gap-2">
                   <button type="button" onClick={() => logoInputRef.current?.click()}
-                    className="text-xs text-blue-600 hover:underline">
+                    className="text-xs text-[#8a7060] hover:underline">
                     Replace
                   </button>
                   <button type="button" onClick={() => setLogoUrl('')}
@@ -109,7 +109,7 @@ export default function PractitionerSettingsPage() {
               </div>
             ) : (
               <button type="button" onClick={() => logoInputRef.current?.click()} disabled={uploadingLogo}
-                className="flex items-center gap-2 px-4 py-2 border-2 border-dashed border-gray-300 rounded-lg text-sm text-gray-500 hover:border-blue-400 hover:text-blue-600 transition-colors disabled:opacity-50">
+                className="flex items-center gap-2 px-4 py-2 border-2 border-dashed border-gray-300 rounded-lg text-sm text-gray-500 hover:border-[#C9A435] hover:text-[#2a1f17] transition-colors disabled:opacity-50">
                 {uploadingLogo ? 'Uploading…' : '+ Upload Logo'}
               </button>
             )}
@@ -127,7 +127,7 @@ export default function PractitionerSettingsPage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Website URL</label>
             <input type="url" value={websiteUrl} onChange={e => setWebsiteUrl(e.target.value)} placeholder="https://yourpractice.com"
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
           </div>
         </div>
 
@@ -138,25 +138,25 @@ export default function PractitionerSettingsPage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Business / Practice Name</label>
             <input type="text" value={businessName} onChange={e => setBusinessName(e.target.value)} required placeholder="Word Up, LLC"
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
           </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Address</label>
             <textarea value={businessAddress} onChange={e => setBusinessAddress(e.target.value)} rows={2} placeholder="123 Main St&#10;City, State 00000"
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none" />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
               <input type="tel" value={businessPhone} onChange={e => setBusinessPhone(e.target.value)} placeholder="(555) 000-0000"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
               <input type="email" value={businessEmail} onChange={e => setBusinessEmail(e.target.value)} placeholder="you@practice.com"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
             </div>
           </div>
         </div>
@@ -169,33 +169,33 @@ export default function PractitionerSettingsPage() {
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Default Session Rate ($)</label>
               <input type="number" min="0" step="0.01" value={sessionRate} onChange={e => setSessionRate(e.target.value)} placeholder="150.00"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Starting Invoice Number</label>
               <input type="number" min="1" value={nextInvoiceNumber} onChange={e => setNextInvoiceNumber(e.target.value)} required
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
             </div>
           </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Payment Terms</label>
             <input type="text" value={paymentTerms} onChange={e => setPaymentTerms(e.target.value)} placeholder="Due upon receipt"
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
           </div>
         </div>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         <button type="submit" disabled={saving}
-          className="w-full bg-blue-600 text-white py-3 rounded-xl font-medium text-sm hover:bg-blue-700 disabled:opacity-60 transition-colors">
+          className="w-full bg-[#2a1f17] text-white py-3 rounded-xl font-medium text-sm hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors">
           {saving ? 'Saving…' : saved ? '✓ Saved' : 'Save Settings'}
         </button>
       </form>
 
       <div className="mt-8 pt-6 border-t border-gray-100 text-center">
         <p className="text-xs text-gray-400 mb-2">Subscription & Billing</p>
-        <ManageSubscriptionButton className="text-sm text-blue-600 hover:underline" />
+        <ManageSubscriptionButton className="text-sm text-[#8a7060] hover:underline" />
         <p className="text-xs text-gray-400 mt-1">Cancel, update payment method, or view billing history</p>
       </div>
     </main>

@@ -17,7 +17,7 @@ export default async function EditBookPage({ params }: { params: Promise<{ id: s
 
   return (
     <main className="min-h-screen px-6 py-8 max-w-2xl mx-auto">
-      <Link href="/practitioner/books" className="text-sm text-blue-600 hover:underline mb-4 block">← My Books</Link>
+      <Link href="/practitioner/books" className="text-sm text-[#8a7060] hover:underline mb-4 block">← My Books</Link>
       <BookEditor book={book} lessons={(await listLessonSummaries()).map(l => ({ id: l.id, title: l.title }))} />
     </main>
   )

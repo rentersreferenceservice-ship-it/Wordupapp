@@ -16,11 +16,11 @@ function TollInput({ invoiceId, forHome, initial, label }: { invoiceId: string; 
     if (res?.ok) { setSaved(true); setTimeout(() => setSaved(false), 1500) }
   }
   return (
-    <label className="inline-flex items-center gap-2 text-sm text-blue-900">
+    <label className="inline-flex items-center gap-2 text-sm text-[#5a4a3a]">
       {label} $
       <input type="number" min="0" step="0.01" value={value} onChange={e => setValue(e.target.value)} onBlur={save} placeholder="0.00"
-        className="w-24 border border-blue-200 rounded-lg px-2 py-1 text-sm bg-white" />
-      {saved && <span className="text-xs text-green-700">✓ Saved</span>}
+        className="w-24 border border-[#e8d79f] rounded-lg px-2 py-1 text-sm bg-white" />
+      {saved && <span className="text-xs text-[#5a4a3a]">✓ Saved</span>}
     </label>
   )
 }
@@ -87,8 +87,8 @@ export default function InvoiceMileagePicker({ invoiceId, options, currentMiles,
   const choices: Option[] = [...options, { miles: 0, label: 'No mileage for this trip' }]
 
   return (
-    <div className="print:hidden max-w-2xl mx-auto mb-6 border border-blue-200 bg-blue-50 rounded-xl px-4 py-3">
-      <p className="text-sm font-semibold text-blue-900 mb-2">Mileage for this trip <span className="font-normal text-blue-700">(for your records — not shown on the invoice)</span></p>
+    <div className="print:hidden max-w-2xl mx-auto mb-6 border border-[#e8d79f] bg-[#fbf5e3] rounded-xl px-4 py-3">
+      <p className="text-sm font-semibold text-[#5a4a3a] mb-2">Mileage for this trip <span className="font-normal text-[#5a4a3a]">(for your records — not shown on the invoice)</span></p>
       <div className="flex flex-wrap gap-2">
         {choices.map(o => (
           <button
@@ -97,7 +97,7 @@ export default function InvoiceMileagePicker({ invoiceId, options, currentMiles,
             onClick={() => choose(o.miles)}
             disabled={saving}
             className={`px-3 py-2 rounded-lg text-sm border-2 transition-colors ${
-              selected === o.miles ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-blue-200 text-blue-800 hover:border-blue-400'
+              selected === o.miles ? 'bg-[#2a1f17] border-[#a08060] text-white' : 'bg-white border-[#e8d79f] text-[#5a4a3a] hover:border-[#C9A435]'
             }`}
           >
             {o.miles > 0 ? `${o.miles} mi` : ''}{o.miles > 0 && o.label ? ' — ' : ''}{o.label}
@@ -105,13 +105,13 @@ export default function InvoiceMileagePicker({ invoiceId, options, currentMiles,
         ))}
       </div>
       {homeMiles ? (
-        <div className="mt-3 pt-3 border-t border-blue-200 flex items-center gap-3 flex-wrap">
+        <div className="mt-3 pt-3 border-t border-[#e8d79f] flex items-center gap-3 flex-wrap">
           <button
             type="button"
             onClick={toggleHome}
             disabled={saving}
             className={`px-3 py-2 rounded-lg text-sm border-2 transition-colors ${
-              home ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-blue-200 text-blue-800 hover:border-blue-400'
+              home ? 'bg-[#2a1f17] border-[#a08060] text-white' : 'bg-white border-[#e8d79f] text-[#5a4a3a] hover:border-[#C9A435]'
             }`}
           >
             {home ? `✓ Drive home added — ${homeMiles} mi` : `+ Add drive home — ${homeMiles} mi`}
@@ -119,15 +119,15 @@ export default function InvoiceMileagePicker({ invoiceId, options, currentMiles,
           <span className="text-xs text-blue-700">{home ? 'Tap again to remove it.' : 'Use when this was your last stop of the day.'}</span>
         </div>
       ) : (
-        <p className="text-xs text-blue-700 mt-2">To add the drive home after this session, set &quot;miles home&quot; on this speller&apos;s Edit page.</p>
+        <p className="text-xs text-[#5a4a3a] mt-2">To add the drive home after this session, set &quot;miles home&quot; on this speller&apos;s Edit page.</p>
       )}
       {tollsReady ? (
-        <div className="mt-3 pt-3 border-t border-blue-200 flex items-center gap-4 flex-wrap">
+        <div className="mt-3 pt-3 border-t border-[#e8d79f] flex items-center gap-4 flex-wrap">
           <TollInput invoiceId={invoiceId} forHome={false} initial={tripTolls} label="Tolls getting there" />
           <TollInput invoiceId={invoiceId} forHome initial={homeTolls} label="Tolls when leaving" />
         </div>
       ) : (
-        <p className="text-xs text-blue-700 mt-2">Tolls will appear here once the tolls database step is done.</p>
+        <p className="text-xs text-[#5a4a3a] mt-2">Tolls will appear here once the tolls database step is done.</p>
       )}
       {error && <p className="text-xs text-red-600 mt-1">{error}</p>}
     </div>

@@ -10,8 +10,8 @@ export const dynamic = 'force-dynamic'
 
 const STATUS_STYLES: Record<string, string> = {
   sent: 'bg-gray-100 text-gray-600',
-  submitted: 'bg-amber-100 text-amber-700',
-  approved: 'bg-green-100 text-green-700',
+  submitted: 'bg-[#fdf9f4] text-[#5a4a3a]',
+  approved: 'bg-[#fdf9f4] text-[#5a4a3a]',
   dismissed: 'bg-gray-100 text-gray-400',
 }
 
@@ -33,7 +33,7 @@ export default async function InquiriesPage() {
 
   return (
     <main className="min-h-screen px-6 py-8 max-w-3xl mx-auto">
-      <Link href="/practitioner/dashboard" className="text-sm text-blue-600 hover:underline mb-4 block">← Dashboard</Link>
+      <Link href="/practitioner/dashboard" className="text-sm text-[#8a7060] hover:underline mb-4 block">← Dashboard</Link>
       <h1 className="text-2xl font-bold text-gray-900 mb-6">Pending Intakes &amp; Updates</h1>
 
       {requests.length === 0 ? (
@@ -41,7 +41,7 @@ export default async function InquiriesPage() {
       ) : (
         <>
         {unanswered > 0 && (
-          <div className="mb-4 bg-green-50 border border-green-200 rounded-xl px-4 py-3 text-sm text-green-900">
+          <div className="mb-4 bg-[#fbf5e3] border border-[#e8d79f] rounded-xl px-4 py-3 text-sm text-[#5a4a3a]">
             <b>{unanswered} {unanswered === 1 ? 'family hasn’t' : 'families haven’t'} filled out their form yet.</b> Tap <b>💬 Text reminder</b> to open Messages on your phone with the reminder and their link already written — then pick the parent and send. Saving a phone number fills it in next time.
           </div>
         )}

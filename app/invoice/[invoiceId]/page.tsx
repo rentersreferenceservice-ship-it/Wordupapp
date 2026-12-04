@@ -51,7 +51,7 @@ export default async function PublicInvoicePage({ params }: { params: Promise<{ 
       <article className="max-w-2xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-8 print:rounded-none print:shadow-none print:border-0 print:p-0" style={{ fontFamily: 'Arial, sans-serif' }}>
 
         {showDueDateChangeNotice(invoice.invoice_date) && (
-          <div className="mb-6 bg-yellow-50 border-2 border-yellow-300 rounded-xl px-4 py-3 text-sm text-yellow-800">
+          <div className="mb-6 bg-[#fbf5e3] border-2 border-[#e8d79f] rounded-xl px-4 py-3 text-sm text-[#5a4a3a]">
             {DUE_DATE_CHANGE_NOTICE}
           </div>
         )}
@@ -67,7 +67,7 @@ export default async function PublicInvoicePage({ params }: { params: Promise<{ 
             {settings?.business_address && <div className="text-xs text-gray-500 whitespace-pre-line">{settings.business_address}</div>}
             {settings?.business_phone && <div className="text-xs text-gray-500">{settings.business_phone}</div>}
             {settings?.business_email && <div className="text-xs text-gray-500">{settings.business_email}</div>}
-            {settings?.website_url && <div className="text-xs text-blue-600">{settings.website_url}</div>}
+            {settings?.website_url && <div className="text-xs text-[#8a7060]">{settings.website_url}</div>}
           </div>
           <div className="text-right">
             <div className="text-sm text-gray-500">Invoice #<span className="font-bold text-gray-900">{invoice.invoice_number}</span></div>
@@ -128,7 +128,7 @@ export default async function PublicInvoicePage({ params }: { params: Promise<{ 
                 <span className="text-green-600 font-semibold">−{fmt(amountPaid)}</span>
               </div>
             )}
-            <div className="flex justify-between font-bold text-white bg-blue-800 rounded-lg px-4 py-2.5 mt-1 text-sm">
+            <div className="flex justify-between font-bold text-white bg-[#2a1f17] rounded-lg px-4 py-2.5 mt-1 text-sm">
               <span>Balance Due</span>
               <span>{fmt(balanceDue)}</span>
             </div>

@@ -73,17 +73,17 @@ export default function InvoicesCollapsible({ invoices, todayStr, studentId }: {
             const overdue = !inv.is_paid && inv.due_date && inv.due_date < todayStr
             const statusLabel = inv.is_paid ? 'Paid' : overdue ? 'Overdue' : paid > 0 ? 'Partial' : 'Unpaid'
             const statusColor = inv.is_paid
-              ? 'bg-green-100 text-green-700'
+              ? 'bg-[#fdf9f4] text-[#5a4a3a]'
               : overdue
               ? 'bg-red-600 text-white'
               : paid > 0
-              ? 'bg-yellow-100 text-yellow-700'
+              ? 'bg-[#fdf9f4] text-[#5a4a3a]'
               : 'bg-red-100 text-red-600'
             return (
               <li key={inv.id}>
                 <Link href={`/practitioner/invoice/${inv.id}`} className="flex items-center justify-between p-3 rounded-lg hover:bg-gray-50 transition-colors group">
                   <div>
-                    <p className="text-sm font-medium text-gray-900 group-hover:text-blue-600">Invoice #{inv.invoice_number}</p>
+                    <p className="text-sm font-medium text-gray-900 group-hover:text-[#2a1f17]">Invoice #{inv.invoice_number}</p>
                     <p className="text-xs text-gray-400">
                       {new Date(inv.invoice_date + 'T00:00:00').toLocaleDateString()}
                       {inv.due_date ? ` · Due ${new Date(inv.due_date + 'T00:00:00').toLocaleDateString()}` : ''}
@@ -108,7 +108,7 @@ export default function InvoicesCollapsible({ invoices, todayStr, studentId }: {
           {!showNewForm ? (
             <button
               onClick={() => setShowNewForm(true)}
-              className="text-sm font-semibold text-blue-600 hover:text-blue-700"
+              className="text-sm font-semibold text-[#8a7060] hover:text-[#2a1f17]"
             >
               + New Invoice
             </button>
@@ -120,7 +120,7 @@ export default function InvoicesCollapsible({ invoices, todayStr, studentId }: {
                 value={description}
                 onChange={e => setDescription(e.target.value)}
                 placeholder="Description (e.g. Materials fee, Makeup session)"
-                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#C9A435]"
               />
               <div className="flex items-center gap-2">
                 <span className="text-gray-500 text-sm">$</span>
@@ -131,7 +131,7 @@ export default function InvoicesCollapsible({ invoices, todayStr, studentId }: {
                   value={amount}
                   onChange={e => setAmount(e.target.value)}
                   placeholder="0.00"
-                  className="w-32 border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-400"
+                  className="w-32 border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#C9A435]"
                 />
               </div>
               {error && <p className="text-xs text-red-600">{error}</p>}
@@ -139,7 +139,7 @@ export default function InvoicesCollapsible({ invoices, todayStr, studentId }: {
                 <button
                   onClick={handleCreate}
                   disabled={creating}
-                  className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 transition-colors"
+                  className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors"
                 >
                   {creating ? 'Creating…' : 'Create Invoice'}
                 </button>

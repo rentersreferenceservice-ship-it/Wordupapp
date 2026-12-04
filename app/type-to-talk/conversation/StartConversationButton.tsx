@@ -16,7 +16,7 @@ export default function StartConversationButton() {
     <button
       type="button"
       onClick={() => router.push(`/type-to-talk/conversation/${newCode()}`)}
-      className="w-full bg-purple-600 text-white py-3 rounded-xl font-semibold hover:bg-purple-700 transition-colors"
+      className="w-full bg-[#2a1f17] text-white py-3 rounded-xl font-semibold hover:bg-[#5a4a3a] transition-colors"
     >
       Start a new conversation
     </button>

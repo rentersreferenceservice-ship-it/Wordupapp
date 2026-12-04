@@ -50,10 +50,10 @@ function CheckBtn({ label, checked, onChange }: { label: string; checked: boolea
       type="button"
       onClick={onChange}
       className={`flex items-center gap-2 text-left text-sm px-3 py-2 rounded-lg border transition-colors w-full ${
-        checked ? 'bg-blue-50 border-blue-400 text-blue-900' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-400'
+        checked ? 'bg-[#fbf5e3] border-[#a08060] text-[#5a4a3a]' : 'bg-white border-gray-200 text-gray-700 hover:border-gray-400'
       }`}
     >
-      <span className={`flex-shrink-0 w-4 h-4 rounded border ${checked ? 'bg-blue-500 border-blue-500' : 'border-gray-400'} flex items-center justify-center`}>
+      <span className={`flex-shrink-0 w-4 h-4 rounded border ${checked ? 'bg-[#2a1f17] border-[#a08060]' : 'border-gray-400'} flex items-center justify-center`}>
         {checked && <svg viewBox="0 0 10 8" className="w-3 h-3 text-white fill-current"><path d="M1 4l3 3 5-6" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/></svg>}
       </span>
       {label}
@@ -64,9 +64,9 @@ function CheckBtn({ label, checked, onChange }: { label: string; checked: boolea
 function TriBtn({ label, value, current, onSelect }: { label: string; value: Tri; current: Tri; onSelect: (v: Tri) => void }) {
   const active = current === value
   const colors: Record<string, string> = {
-    yes: active ? 'bg-green-100 border-green-500 text-green-800 font-semibold' : 'border-gray-200 text-gray-600 hover:border-green-400',
+    yes: active ? 'bg-[#fdf9f4] border-[#a08060] text-[#5a4a3a] font-semibold' : 'border-gray-200 text-gray-600 hover:border-[#C9A435]',
     no: active ? 'bg-red-100 border-red-400 text-red-800 font-semibold' : 'border-gray-200 text-gray-600 hover:border-red-400',
-    unsure: active ? 'bg-yellow-100 border-yellow-500 text-yellow-800 font-semibold' : 'border-gray-200 text-gray-600 hover:border-yellow-400',
+    unsure: active ? 'bg-[#fdf9f4] border-[#a08060] text-[#5a4a3a] font-semibold' : 'border-gray-200 text-gray-600 hover:border-[#C9A435]',
   }
   return (
     <button type="button" onClick={() => onSelect(value)} className={`px-4 py-2 rounded-lg border text-sm transition-colors ${colors[value as string] ?? ''}`}>
@@ -93,7 +93,7 @@ function FieldInput({ label, value, onChange, placeholder, type = 'text' }: { la
     <div className="mb-4">
       <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
       <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
-        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
     </div>
   )
 }
@@ -103,7 +103,7 @@ function FieldArea({ label, value, onChange, placeholder, rows = 3 }: { label: s
     <div className="mb-4">
       <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
       <textarea rows={rows} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
-        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none" />
+        className="w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none" />
     </div>
   )
 }
@@ -124,7 +124,7 @@ function CheckGroup({ label, options, values, onChange, otherValue, onOther }: {
             <CheckBtn label="Other" checked={(otherValue ?? '') !== ''} onChange={() => {}} />
             <input type="text" value={otherValue ?? ''} onChange={e => onOther(e.target.value)}
               placeholder="Describe…"
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
           </div>
         )}
       </div>
@@ -208,8 +208,8 @@ export default function ObserveForm() {
       <main className="min-h-screen bg-white flex items-start justify-center px-4 pt-12 pb-8">
         <div className="max-w-md w-full">
           <div className="text-center bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mb-4">
-            <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <div className="w-14 h-14 bg-[#fdf9f4] rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-8 h-8 text-[#8a7060]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
             </div>
@@ -219,17 +219,17 @@ export default function ObserveForm() {
           </div>
 
           {/* Home screen tip */}
-          <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5">
+          <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-2xl p-5">
             <div className="flex items-start gap-3">
               <span className="text-2xl">📲</span>
               <div className="flex-1">
-                <p className="text-sm font-bold text-blue-900 mb-1">Save this form to your home screen</p>
-                <p className="text-sm text-blue-800 mb-3">
+                <p className="text-sm font-bold text-[#5a4a3a] mb-1">Save this form to your home screen</p>
+                <p className="text-sm text-[#5a4a3a] mb-3">
                   Add this page to your home screen so you can open it instantly next time — no need to find the link again.
                 </p>
                 <button
                   onClick={() => setShowHomeScreenTip(v => !v)}
-                  className="text-sm font-semibold text-blue-700 underline"
+                  className="text-sm font-semibold text-[#5a4a3a] underline"
                 >
                   {showHomeScreenTip ? 'Hide instructions ▲' : 'Show me how ▼'}
                 </button>
@@ -237,19 +237,19 @@ export default function ObserveForm() {
                 {showHomeScreenTip && (
                   <div className="mt-4">
                     {isIOS ? (
-                      <ol className="space-y-2 text-sm text-blue-900">
+                      <ol className="space-y-2 text-sm text-[#5a4a3a]">
                         <li><span className="font-bold">1.</span> Make sure you&apos;re in <span className="font-bold">Safari</span> (not Chrome or another browser)</li>
                         <li><span className="font-bold">2.</span> Tap the <span className="font-bold">Share button</span> — the box with an arrow at the bottom of the screen</li>
                         <li><span className="font-bold">3.</span> Scroll down and tap <span className="font-bold">Add to Home Screen</span></li>
                         <li><span className="font-bold">4.</span> Tap <span className="font-bold">Add</span> in the top right</li>
-                        <li className="text-blue-700 text-xs mt-1">A Word Up icon will appear on your home screen and open this exact form.</li>
+                        <li className="text-[#5a4a3a] text-xs mt-1">A Word Up icon will appear on your home screen and open this exact form.</li>
                       </ol>
                     ) : (
-                      <ol className="space-y-2 text-sm text-blue-900">
+                      <ol className="space-y-2 text-sm text-[#5a4a3a]">
                         <li><span className="font-bold">1.</span> Tap the <span className="font-bold">three dots ⋮</span> in the top right corner of Chrome</li>
                         <li><span className="font-bold">2.</span> Tap <span className="font-bold">Add to Home screen</span></li>
                         <li><span className="font-bold">3.</span> Tap <span className="font-bold">Add</span></li>
-                        <li className="text-blue-700 text-xs mt-1">A Word Up icon will appear on your home screen and open this exact form.</li>
+                        <li className="text-[#5a4a3a] text-xs mt-1">A Word Up icon will appear on your home screen and open this exact form.</li>
                       </ol>
                     )}
                   </div>
@@ -270,26 +270,26 @@ export default function ObserveForm() {
     <main className="min-h-screen bg-white">
       {/* Home screen nudge — shown only once, dismissible */}
       {!showHomeScreenTip && (
-        <div className="bg-blue-600 text-white px-4 py-2.5 flex items-center justify-between gap-3">
+        <div className="bg-[#2a1f17] text-white px-4 py-2.5 flex items-center justify-between gap-3">
           <span className="text-xs">📲 <span className="font-semibold">Tip:</span> Save this page to your home screen for quick access next time.</span>
           <button onClick={() => setShowHomeScreenTip(true)} className="text-xs underline font-semibold whitespace-nowrap flex-shrink-0">How?</button>
         </div>
       )}
 
       {showHomeScreenTip && (
-        <div className="bg-blue-50 border-b border-blue-200 px-4 py-4">
+        <div className="bg-[#fbf5e3] border-b border-[#e8d79f] px-4 py-4">
           <div className="flex items-start justify-between gap-2 mb-2">
-            <p className="text-sm font-bold text-blue-900">Save to Home Screen</p>
-            <button onClick={() => setShowHomeScreenTip(false)} className="text-blue-500 text-lg leading-none flex-shrink-0">×</button>
+            <p className="text-sm font-bold text-[#5a4a3a]">Save to Home Screen</p>
+            <button onClick={() => setShowHomeScreenTip(false)} className="text-[#8a7060] text-lg leading-none flex-shrink-0">×</button>
           </div>
           {isIOS ? (
-            <ol className="space-y-1 text-xs text-blue-800">
+            <ol className="space-y-1 text-xs text-[#5a4a3a]">
               <li><span className="font-bold">1.</span> Open this page in <span className="font-bold">Safari</span></li>
               <li><span className="font-bold">2.</span> Tap the <span className="font-bold">Share ↑</span> button at the bottom</li>
               <li><span className="font-bold">3.</span> Tap <span className="font-bold">Add to Home Screen</span> → <span className="font-bold">Add</span></li>
             </ol>
           ) : (
-            <ol className="space-y-1 text-xs text-blue-800">
+            <ol className="space-y-1 text-xs text-[#5a4a3a]">
               <li><span className="font-bold">1.</span> Tap the <span className="font-bold">⋮ three dots</span> in Chrome</li>
               <li><span className="font-bold">2.</span> Tap <span className="font-bold">Add to Home screen</span> → <span className="font-bold">Add</span></li>
             </ol>
@@ -304,7 +304,7 @@ export default function ObserveForm() {
         {/* Progress */}
         <div className="flex gap-1.5 mt-3">
           {Array.from({ length: TOTAL_STEPS }).map((_, i) => (
-            <div key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i + 1 <= step ? 'bg-blue-500' : 'bg-gray-200'}`} />
+            <div key={i} className={`h-1.5 flex-1 rounded-full transition-colors ${i + 1 <= step ? 'bg-[#2a1f17]' : 'bg-gray-200'}`} />
           ))}
         </div>
         <p className="text-xs text-gray-400 mt-1">Step {step} of {TOTAL_STEPS}</p>
@@ -323,7 +323,7 @@ export default function ObserveForm() {
               <div className="flex flex-wrap gap-2">
                 {DAYS.map(d => (
                   <button key={d} type="button" onClick={() => set('dayOfWeek', d)}
-                    className={`px-3 py-1.5 rounded-lg border text-sm transition-colors ${fd.dayOfWeek === d ? 'bg-blue-500 border-blue-500 text-white' : 'border-gray-300 text-gray-600 hover:border-blue-400'}`}>
+                    className={`px-3 py-1.5 rounded-lg border text-sm transition-colors ${fd.dayOfWeek === d ? 'bg-[#2a1f17] border-[#a08060] text-white' : 'border-gray-300 text-gray-600 hover:border-[#C9A435]'}`}>
                     {d.slice(0, 3)}
                   </button>
                 ))}
@@ -427,7 +427,7 @@ export default function ObserveForm() {
               <div className="space-y-2">
                 {['Immediately', 'Less than 1 minute', '1–5 minutes', '5–15 minutes', '15–30 minutes', 'More than 30 minutes'].map(opt => (
                   <button key={opt} type="button" onClick={() => set('recoveryTime', opt)}
-                    className={`w-full text-left text-sm px-3 py-2.5 rounded-lg border transition-colors ${fd.recoveryTime === opt ? 'bg-blue-50 border-blue-400 text-blue-900 font-medium' : 'border-gray-200 text-gray-700 hover:border-gray-400'}`}>
+                    className={`w-full text-left text-sm px-3 py-2.5 rounded-lg border transition-colors ${fd.recoveryTime === opt ? 'bg-[#fbf5e3] border-[#a08060] text-[#5a4a3a] font-medium' : 'border-gray-200 text-gray-700 hover:border-gray-400'}`}>
                     {opt}
                   </button>
                 ))}
@@ -448,7 +448,7 @@ export default function ObserveForm() {
               <div className="flex gap-3">
                 {(['yes', 'no'] as const).map(v => (
                   <button key={v} type="button" onClick={() => set('videoRecorded', v)}
-                    className={`px-5 py-2.5 rounded-lg border text-sm font-medium capitalize transition-colors ${fd.videoRecorded === v ? 'bg-blue-500 border-blue-500 text-white' : 'border-gray-300 text-gray-600 hover:border-blue-400'}`}>
+                    className={`px-5 py-2.5 rounded-lg border text-sm font-medium capitalize transition-colors ${fd.videoRecorded === v ? 'bg-[#2a1f17] border-[#a08060] text-white' : 'border-gray-300 text-gray-600 hover:border-[#C9A435]'}`}>
                     {v}
                   </button>
                 ))}
@@ -499,12 +499,12 @@ export default function ObserveForm() {
           )}
           {step < TOTAL_STEPS ? (
             <button type="button" onClick={() => setStep(s => s + 1)}
-              className="flex-1 px-4 py-3 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors">
+              className="flex-1 px-4 py-3 bg-[#2a1f17] text-white rounded-xl text-sm font-semibold hover:bg-[#5a4a3a] transition-colors">
               Next →
             </button>
           ) : (
             <button type="button" onClick={handleSubmit} disabled={submitting}
-              className="flex-1 px-4 py-3 bg-green-600 text-white rounded-xl text-sm font-semibold hover:bg-green-700 disabled:opacity-50 transition-colors">
+              className="flex-1 px-4 py-3 bg-[#2a1f17] text-white rounded-xl text-sm font-semibold hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
               {submitting ? 'Submitting…' : 'Submit Observation'}
             </button>
           )}

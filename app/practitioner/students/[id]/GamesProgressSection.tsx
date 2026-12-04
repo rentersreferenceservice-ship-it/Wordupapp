@@ -47,26 +47,26 @@ export default function GamesProgressSection({ studentId, studentName, initialTo
       <h2 className="text-lg font-semibold text-gray-900 mb-1">🎮 Games Progress</h2>
       <p className="text-sm text-gray-500 mb-4">Games {first} finishes in sessions are saved here automatically — and games played at home through the family link.</p>
 
-      <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-5">
-        <p className="text-sm font-semibold text-green-900 mb-2">Family games link</p>
+      <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-4 mb-5">
+        <p className="text-sm font-semibold text-[#5a4a3a] mb-2">Family games link</p>
         {token ? (
           <div className="space-y-2">
-            <p className="text-sm text-green-900 break-all bg-white border border-green-200 rounded-lg px-3 py-2">{link}</p>
+            <p className="text-sm text-[#5a4a3a] break-all bg-white border border-[#e8d79f] rounded-lg px-3 py-2">{link}</p>
             <div className="flex gap-2 flex-wrap items-center">
-              <a href={`sms:?&body=${encodeURIComponent(message)}`} className="bg-green-600 text-white px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-green-700">💬 Text to family</a>
+              <a href={`sms:?&body=${encodeURIComponent(message)}`} className="bg-[#2a1f17] text-white px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a]">💬 Text to family</a>
               <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch {} }}
-                className="bg-white border-2 border-green-300 text-green-800 px-3 py-1.5 rounded-lg text-sm font-semibold">{copied ? '✓ Copied' : 'Copy link'}</button>
-              <a href={link} target="_blank" rel="noopener noreferrer" className="text-sm text-green-800 underline">Open it</a>
+                className="bg-white border-2 border-[#e8d79f] text-[#5a4a3a] px-3 py-1.5 rounded-lg text-sm font-semibold">{copied ? '✓ Copied' : 'Copy link'}</button>
+              <a href={link} target="_blank" rel="noopener noreferrer" className="text-sm text-[#5a4a3a] underline">Open it</a>
               <span className="text-gray-300">|</span>
               <button type="button" disabled={busy} onClick={() => act('reset')} className="text-xs text-gray-500 underline">Make a new link</button>
               <button type="button" disabled={busy} onClick={() => act('off')} className="text-xs text-red-600 underline">Turn off</button>
             </div>
-            <p className="text-xs text-green-800">Private to {first}: only people you send it to can open it. No account or login needed.</p>
+            <p className="text-xs text-[#5a4a3a]">Private to {first}: only people you send it to can open it. No account or login needed.</p>
           </div>
         ) : (
           <div className="flex items-center gap-3 flex-wrap">
-            <p className="text-sm text-green-900">No family link yet.</p>
-            <button type="button" disabled={busy} onClick={() => act('create')} className="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-green-700 disabled:opacity-60">
+            <p className="text-sm text-[#5a4a3a]">No family link yet.</p>
+            <button type="button" disabled={busy} onClick={() => act('create')} className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a] disabled:opacity-60">
               {busy ? 'Making…' : 'Make a family link'}
             </button>
           </div>

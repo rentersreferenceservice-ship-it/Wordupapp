@@ -34,7 +34,7 @@ export default function SubscribeButton({ referral, skipTrial, buttonStyle }: { 
         style={buttonStyle}
         onClick={handleSubscribe}
         disabled={loading}
-        className="bg-yellow-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-yellow-300 transition-colors disabled:opacity-60"
+        className="bg-[#fdf9f4] text-gray-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-[#f0ede8] transition-colors disabled:opacity-60"
       >
         {loading ? 'Loading…' : skipTrial ? 'Subscribe Now — $9.99/mo' : 'Start My Free Month'}
       </button>

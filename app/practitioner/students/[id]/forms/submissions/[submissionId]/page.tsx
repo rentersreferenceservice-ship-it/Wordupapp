@@ -18,10 +18,10 @@ function Row({ label, value }: { label: string; value?: string | string[] | null
 function Section({ title, color = 'gray', children }: { title: string; color?: string; children: React.ReactNode }) {
   const colors: Record<string, string> = {
     gray: 'bg-gray-50 border-gray-200',
-    blue: 'bg-blue-50 border-blue-200',
-    amber: 'bg-amber-50 border-amber-200',
-    green: 'bg-green-50 border-green-200',
-    purple: 'bg-purple-50 border-purple-200',
+    blue: 'bg-[#fbf5e3] border-[#e8d79f]',
+    amber: 'bg-[#fbf5e3] border-[#e8d79f]',
+    green: 'bg-[#fbf5e3] border-[#e8d79f]',
+    purple: 'bg-[#fbf5e3] border-[#e8d79f]',
   }
   return (
     <div className={`rounded-xl border p-4 mb-4 ${colors[color] ?? colors.gray}`}>
@@ -76,7 +76,7 @@ export default async function SubmissionDetailPage({
   return (
     <main className="min-h-screen bg-gray-50 px-4 py-8">
       <div className="max-w-2xl mx-auto">
-        <Link href={`/practitioner/students/${studentId}`} className="text-sm text-blue-600 hover:underline mb-4 block">
+        <Link href={`/practitioner/students/${studentId}`} className="text-sm text-[#8a7060] hover:underline mb-4 block">
           ← Back to {student.name}
         </Link>
 
@@ -185,7 +185,7 @@ export default async function SubmissionDetailPage({
                 return (
                   <div className="space-y-3">
                     {rows.map((row, i) => (
-                      <div key={i} className="bg-white rounded-lg p-3 border border-blue-100">
+                      <div key={i} className="bg-white rounded-lg p-3 border border-[#e8d79f]">
                         <p className="text-xs font-bold text-gray-700 mb-1">{row.timePoint || `Interval ${i + 1}`}</p>
                         <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-xs">
                           {Object.entries(row).filter(([k]) => k !== 'timePoint').map(([k, v]) => (

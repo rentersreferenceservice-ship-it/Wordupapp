@@ -54,7 +54,7 @@ export default function PrintTranscriptButton() {
     <div className="flex gap-2">
       <button
         onClick={() => window.print()}
-        className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
+        className="bg-gray-100 text-gray-700 border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
       >
         🖨 Print
       </button>
@@ -68,7 +68,7 @@ export default function PrintTranscriptButton() {
       <button
         onClick={handleSaveDocx}
         disabled={savingDocx}
-        className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-60 transition-colors"
+        className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#5a4a3a] disabled:opacity-60 transition-colors"
       >
         {savingDocx ? 'Preparing…' : '⬇ Save as Word'}
       </button>

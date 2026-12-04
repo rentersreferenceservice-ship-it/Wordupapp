@@ -51,7 +51,7 @@ export default function SuggestEditButton({ lessonId: _lessonId, lessonTitle, va
           <button onClick={close} className="text-gray-400 hover:text-gray-600 text-xl leading-none">✕</button>
         </div>
         {status === 'sent' ? (
-          <p className="text-sm text-green-600 py-4 text-center">Thank you — your suggestion has been sent to the Word Up team.</p>
+          <p className="text-sm text-[#8a7060] py-4 text-center">Thank you — your suggestion has been sent to the Word Up team.</p>
         ) : (
           <>
             <textarea
@@ -96,7 +96,7 @@ export default function SuggestEditButton({ lessonId: _lessonId, lessonTitle, va
   // link variant — shown at bottom of lesson article
   if (status === 'sent') {
     return (
-      <p className="text-center text-sm text-green-600 mt-4 print:hidden">
+      <p className="text-center text-sm text-[#8a7060] mt-4 print:hidden">
         Thank you — your suggestion has been sent to the Word Up team.
       </p>
     )

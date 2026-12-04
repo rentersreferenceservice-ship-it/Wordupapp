@@ -94,7 +94,7 @@ export default function InvoiceLookup({ outstandingInvoices = [] }: { outstandin
       </div>
 
       {showList && outstandingInvoices.length > 0 && (
-        <div className="mb-4 rounded-lg border border-orange-100 overflow-hidden">
+        <div className="mb-4 rounded-lg border border-[#e8d79f] overflow-hidden">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-[#f0ede8] text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">
@@ -104,17 +104,17 @@ export default function InvoiceLookup({ outstandingInvoices = [] }: { outstandin
                 <th className="px-3 py-2 text-right">Balance Due</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-orange-50">
+            <tbody className="divide-y divide-[#e8d79f]">
               {outstandingInvoices.map(inv => (
                 <tr key={inv.id} className="hover:bg-[#fdf9f4]">
                   <td className="px-3 py-2">
-                    <a href={`/practitioner/invoice/${inv.id}`} className="text-blue-600 hover:underline font-mono">
+                    <a href={`/practitioner/invoice/${inv.id}`} className="text-[#8a7060] hover:underline font-mono">
                       #{inv.invoiceNumber}
                     </a>
                   </td>
                   <td className="px-3 py-2 text-gray-700">{inv.studentName}</td>
                   <td className="px-3 py-2 text-right text-gray-500">${inv.total.toFixed(2)}</td>
-                  <td className="px-3 py-2 text-right font-semibold text-orange-700">${inv.balanceDue.toFixed(2)}</td>
+                  <td className="px-3 py-2 text-right font-semibold text-[#5a4a3a]">${inv.balanceDue.toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>
@@ -128,7 +128,7 @@ export default function InvoiceLookup({ outstandingInvoices = [] }: { outstandin
           placeholder="Invoice #"
           value={number}
           onChange={e => setNumber(e.target.value)}
-          className="border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 w-32"
+          className="border border-gray-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#C9A435] w-32"
         />
         <button
           type="submit"
@@ -156,7 +156,7 @@ export default function InvoiceLookup({ outstandingInvoices = [] }: { outstandin
             <div className="text-right shrink-0">
               <p className="text-lg font-bold text-gray-900">${total.toFixed(2)}</p>
               {result.amountPaid > 0 && !result.isPaid && (
-                <p className="text-xs text-orange-500">Balance: ${balanceDue.toFixed(2)}</p>
+                <p className="text-xs text-[#8a7060]">Balance: ${balanceDue.toFixed(2)}</p>
               )}
               <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${result.isPaid ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'}`}>
                 {result.isPaid ? 'Paid' : 'Unpaid'}
@@ -169,7 +169,7 @@ export default function InvoiceLookup({ outstandingInvoices = [] }: { outstandin
               <select
                 value={paymentMethod}
                 onChange={e => setPaymentMethod(e.target.value)}
-                className="border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-500"
+                className="border border-gray-200 rounded-lg px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#C9A435]"
               >
                 {PAYMENT_METHODS.map(m => (
                   <option key={m} value={m}>{m}</option>
@@ -186,7 +186,7 @@ export default function InvoiceLookup({ outstandingInvoices = [] }: { outstandin
           )}
 
           {marked && (
-            <p className="text-sm text-green-600 font-medium mt-2">Payment recorded via {paymentMethod}.</p>
+            <p className="text-sm text-[#8a7060] font-medium mt-2">Payment recorded via {paymentMethod}.</p>
           )}
         </div>
       )}

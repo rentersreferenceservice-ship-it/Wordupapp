@@ -277,13 +277,13 @@ export default function CalendarClient({ students, initialAppointments, initialY
     <main className="min-h-screen px-4 py-6 max-w-6xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
-          <Link href="/practitioner/dashboard" className="text-sm text-blue-600 hover:underline">← Dashboard</Link>
+          <Link href="/practitioner/dashboard" className="text-sm text-[#8a7060] hover:underline">← Dashboard</Link>
           <h1 className="text-2xl font-bold text-gray-900">📅 Calendar</h1>
         </div>
         {/* Skipped total badge */}
         {skippedAll.length > 0 && (
           <button onClick={() => setShowSkipped(v => !v)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-sm font-semibold hover:bg-amber-100 transition-colors">
+            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#fbf5e3] border border-[#e8d79f] text-[#5a4a3a] text-sm font-semibold hover:bg-[#f0ede8] transition-colors">
             ⚠ {skippedAll.length} skipped / missed {showSkipped ? '▲' : '▼'}
           </button>
         )}
@@ -291,8 +291,8 @@ export default function CalendarClient({ students, initialAppointments, initialY
 
       {/* Skipped sessions panel */}
       {showSkipped && (
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-5">
-          <h2 className="text-sm font-bold text-amber-800 mb-3">Skipped / Missed Sessions — All Time</h2>
+        <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-2xl p-5 mb-5">
+          <h2 className="text-sm font-bold text-[#5a4a3a] mb-3">Skipped / Missed Sessions — All Time</h2>
           {/* Per-student totals */}
           <div className="flex flex-wrap gap-2 mb-4">
             {Object.entries(skippedByStudent).sort((a, b) => b[1] - a[1]).map(([name, count]) => {
@@ -308,8 +308,8 @@ export default function CalendarClient({ students, initialAppointments, initialY
           {/* Full list */}
           <div className="space-y-1.5 max-h-64 overflow-y-auto">
             {skippedAll.map(s => (
-              <div key={s.id} className="flex items-start gap-3 bg-white rounded-lg px-3 py-2 border border-amber-100">
-                <span className="text-xs font-bold text-amber-600 w-3 mt-0.5">⚠</span>
+              <div key={s.id} className="flex items-start gap-3 bg-white rounded-lg px-3 py-2 border border-[#e8d79f]">
+                <span className="text-xs font-bold text-[#8a7060] w-3 mt-0.5">⚠</span>
                 <div className="flex-1 min-w-0">
                   <span className="text-sm font-semibold text-gray-800">{s.student_name}</span>
                   <span className="text-xs text-gray-400 ml-2">{fmtDate(s.appointment_date)} · {fmt12(s.appointment_time.slice(0, 5))}</span>
@@ -328,7 +328,7 @@ export default function CalendarClient({ students, initialAppointments, initialY
           <h2 className="text-xl font-bold text-gray-900 w-52 text-center">{MONTHS[month - 1]} {year}</h2>
           <button onClick={nextMonth} className="w-9 h-9 flex items-center justify-center rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold transition-colors text-lg">›</button>
         </div>
-        <button onClick={goToday} className="px-3 py-1.5 rounded-lg text-sm font-medium bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-100 transition-colors">Today</button>
+        <button onClick={goToday} className="px-3 py-1.5 rounded-lg text-sm font-medium bg-[#fbf5e3] text-[#8a7060] border border-[#e8d79f] hover:bg-[#f0ede8] transition-colors">Today</button>
       </div>
 
       {loading && <p className="text-sm text-gray-400 text-center mb-3">Loading…</p>}
@@ -362,9 +362,9 @@ export default function CalendarClient({ students, initialAppointments, initialY
             const isToday = ds === todayStr
             return (
               <div key={ds}
-                className={`min-h-[110px] border-b border-r border-gray-100 last:border-r-0 p-1.5 cursor-pointer hover:bg-blue-50 transition-colors group ${isToday ? 'bg-blue-50' : ''}`}
+                className={`min-h-[110px] border-b border-r border-gray-100 last:border-r-0 p-1.5 cursor-pointer hover:bg-[#f0ede8] transition-colors group ${isToday ? 'bg-[#fbf5e3]' : ''}`}
                 onClick={() => openCreate(day)}>
-                <div className={`text-xs font-bold mb-1 w-6 h-6 flex items-center justify-center rounded-full ${isToday ? 'bg-blue-600 text-white' : 'text-gray-700'}`}>{day}</div>
+                <div className={`text-xs font-bold mb-1 w-6 h-6 flex items-center justify-center rounded-full ${isToday ? 'bg-[#2a1f17] text-white' : 'text-gray-700'}`}>{day}</div>
                 <div className="space-y-0.5">
                   {apts.map(apt => {
                     const color = colorFor(apt.student_name)
@@ -378,7 +378,7 @@ export default function CalendarClient({ students, initialAppointments, initialY
                           style={{ backgroundColor: apt.skipped ? '#f3f4f6' : color.bg, color: apt.skipped ? '#9ca3af' : color.text, borderColor: apt.skipped ? '#e5e7eb' : color.border }}>
                           <div className={`truncate ${apt.skipped ? 'line-through' : ''}`}>{apt.student_name}</div>
                           <div className="font-normal opacity-80">{fmt12(apt.appointment_time.slice(0, 5))}–{fmt12(endTime)}</div>
-                          {apt.skipped && <div className="text-[9px] font-bold text-amber-500">SKIPPED</div>}
+                          {apt.skipped && <div className="text-[9px] font-bold text-[#8a7060]">SKIPPED</div>}
                         </div>
                         {apt.travel_after > 0 && !apt.skipped && (
                           <div className="text-[9px] text-gray-400 bg-gray-100 rounded px-1 py-0.5 mt-0.5 border border-gray-200">↓ {apt.travel_after}min travel</div>
@@ -386,7 +386,7 @@ export default function CalendarClient({ students, initialAppointments, initialY
                       </div>
                     )
                   })}
-                  {apts.length === 0 && <div className="text-[10px] text-gray-300 group-hover:text-blue-400 transition-colors mt-1">+ add</div>}
+                  {apts.length === 0 && <div className="text-[10px] text-gray-300 group-hover:text-[#2a1f17] transition-colors mt-1">+ add</div>}
                 </div>
               </div>
             )
@@ -403,7 +403,7 @@ export default function CalendarClient({ students, initialAppointments, initialY
               <button onClick={() => setModal(null)} className="text-gray-400 hover:text-gray-600 text-xl">×</button>
             </div>
             <div className="p-5 space-y-4">
-              <div className="bg-blue-50 rounded-xl px-4 py-2 text-sm font-semibold text-blue-800">
+              <div className="bg-[#fbf5e3] rounded-xl px-4 py-2 text-sm font-semibold text-[#5a4a3a]">
                 {fmtDate(modal.date)}
               </div>
 
@@ -413,13 +413,13 @@ export default function CalendarClient({ students, initialAppointments, initialY
                 <input type="text" value={studentSearch}
                   onChange={e => { setStudentSearch(e.target.value); setForm(f => ({ ...f, studentName: e.target.value, studentId: '' })) }}
                   placeholder="Search or type a name…"
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
                 {studentSearch.length > 0 && filteredStudents().length > 0 && (
                   <div className="border border-gray-200 rounded-xl mt-1 overflow-hidden shadow-sm">
                     {filteredStudents().slice(0, 5).map(s => (
                       <button key={s.id} type="button"
                         onClick={() => { setForm(f => ({ ...f, studentName: s.name, studentId: s.id })); setStudentSearch(s.name) }}
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-blue-50 border-b border-gray-50 last:border-0">
+                        className="w-full text-left px-3 py-2 text-sm hover:bg-[#f0ede8] border-b border-gray-50 last:border-0">
                         {s.name} <span className="text-gray-400 text-xs">{s.ageGroup}</span>
                       </button>
                     ))}
@@ -431,7 +431,7 @@ export default function CalendarClient({ students, initialAppointments, initialY
               <div>
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Start Time</label>
                 <input type="time" value={form.time} onChange={e => setForm(f => ({ ...f, time: e.target.value }))}
-                  className="border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  className="border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
               </div>
 
               {/* Duration */}
@@ -440,7 +440,7 @@ export default function CalendarClient({ students, initialAppointments, initialY
                 <div className="flex gap-2">
                   {[50, 100].map(d => (
                     <button key={d} type="button" onClick={() => setForm(f => ({ ...f, durationMinutes: d }))}
-                      className={`px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-colors ${form.durationMinutes === d ? 'bg-blue-600 border-blue-600 text-white' : 'border-gray-200 text-gray-600 hover:border-blue-300'}`}>
+                      className={`px-4 py-2 rounded-xl text-sm font-semibold border-2 transition-colors ${form.durationMinutes === d ? 'bg-[#2a1f17] border-[#a08060] text-white' : 'border-gray-200 text-gray-600 hover:border-[#C9A435]'}`}>
                       {d} min
                     </button>
                   ))}
@@ -455,13 +455,13 @@ export default function CalendarClient({ students, initialAppointments, initialY
                     <p className="text-xs text-gray-400 mb-1">Before session</p>
                     <input type="number" min="0" step="5" value={form.travelBefore}
                       onChange={e => setForm(f => ({ ...f, travelBefore: parseInt(e.target.value) || 0 }))}
-                      className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                      className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
                   </div>
                   <div>
                     <p className="text-xs text-gray-400 mb-1">After session</p>
                     <input type="number" min="0" step="5" value={form.travelAfter}
                       onChange={e => setForm(f => ({ ...f, travelAfter: parseInt(e.target.value) || 0 }))}
-                      className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                      className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
                   </div>
                 </div>
               </div>
@@ -471,7 +471,7 @@ export default function CalendarClient({ students, initialAppointments, initialY
                 <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Notes (optional)</label>
                 <textarea value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
                   rows={2} placeholder="Location, reminders…"
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none" />
               </div>
 
               {/* Recurrence — create only */}
@@ -481,7 +481,7 @@ export default function CalendarClient({ students, initialAppointments, initialY
                   <div className="flex gap-2">
                     {(['none', 'weekly', 'biweekly'] as const).map(r => (
                       <button key={r} type="button" onClick={() => setForm(f => ({ ...f, recurrence: r }))}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold border-2 transition-colors ${form.recurrence === r ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-gray-200 text-gray-600 hover:border-indigo-300'}`}>
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold border-2 transition-colors ${form.recurrence === r ? 'bg-[#2a1f17] border-[#a08060] text-white' : 'border-gray-200 text-gray-600 hover:border-[#C9A435]'}`}>
                         {r === 'none' ? 'No repeat' : r === 'weekly' ? 'Weekly' : 'Biweekly'}
                       </button>
                     ))}
@@ -494,21 +494,21 @@ export default function CalendarClient({ students, initialAppointments, initialY
 
               {/* Skip toggle — edit only */}
               {modal.mode === 'edit' && (
-                <div className={`rounded-xl border-2 p-4 transition-colors ${form.skipped ? 'border-amber-400 bg-amber-50' : 'border-gray-200'}`}>
+                <div className={`rounded-xl border-2 p-4 transition-colors ${form.skipped ? 'border-[#a08060] bg-[#fbf5e3]' : 'border-gray-200'}`}>
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-sm font-semibold text-gray-800">Mark as skipped / missed</p>
                       <p className="text-xs text-gray-500 mt-0.5">Family requested to skip, or session was missed</p>
                     </div>
                     <button type="button" onClick={() => setForm(f => ({ ...f, skipped: !f.skipped }))}
-                      className={`w-12 h-6 rounded-full transition-colors relative ${form.skipped ? 'bg-amber-400' : 'bg-gray-200'}`}>
+                      className={`w-12 h-6 rounded-full transition-colors relative ${form.skipped ? 'bg-[#C9A435]' : 'bg-gray-200'}`}>
                       <span className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-all ${form.skipped ? 'left-6' : 'left-0.5'}`} />
                     </button>
                   </div>
                   {form.skipped && (
                     <textarea value={form.skipNotes} onChange={e => setForm(f => ({ ...f, skipNotes: e.target.value }))}
                       rows={2} placeholder="Reason (optional)…"
-                      className="w-full mt-3 border border-amber-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none bg-white" />
+                      className="w-full mt-3 border border-[#e8d79f] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-none bg-white" />
                   )}
                 </div>
               )}
@@ -528,7 +528,7 @@ export default function CalendarClient({ students, initialAppointments, initialY
                 Cancel
               </button>
               <button type="button" onClick={handleSave} disabled={saving}
-                className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 transition-colors">
+                className="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#2a1f17] text-white hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
                 {saving ? 'Saving…' : modal.mode === 'create' ? 'Add Appointment' : 'Save Changes'}
               </button>
             </div>
@@ -546,15 +546,15 @@ export default function CalendarClient({ students, initialAppointments, initialY
             </p>
             <div className="flex flex-col gap-2">
               <button onClick={() => applyEdit(scopeModal.apt, scopeModal.pendingForm, 'single')} disabled={saving}
-                className="w-full py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 transition-colors">
+                className="w-full py-2.5 rounded-xl text-sm font-semibold bg-[#2a1f17] text-white hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
                 {saving ? 'Saving…' : 'Just this occurrence'}
               </button>
               <button onClick={() => applyEdit(scopeModal.apt, scopeModal.pendingForm, 'future')} disabled={saving}
-                className="w-full py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50 transition-colors">
+                className="w-full py-2.5 rounded-xl text-sm font-semibold bg-[#2a1f17] text-white hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
                 {saving ? 'Saving…' : 'This and all future occurrences'}
               </button>
               <button onClick={() => applyEdit(scopeModal.apt, scopeModal.pendingForm, 'series')} disabled={saving}
-                className="w-full py-2.5 rounded-xl text-sm font-semibold bg-purple-600 text-white hover:bg-purple-700 disabled:opacity-50 transition-colors">
+                className="w-full py-2.5 rounded-xl text-sm font-semibold bg-[#2a1f17] text-white hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
                 {saving ? 'Saving…' : 'All occurrences in series'}
               </button>
               <button onClick={() => setScopeModal(null)} disabled={saving}
@@ -581,7 +581,7 @@ export default function CalendarClient({ students, initialAppointments, initialY
               </button>
               {deleteModal.series_id && <>
                 <button onClick={() => handleDelete(deleteModal, 'future')} disabled={deleting}
-                  className="w-full py-2.5 rounded-xl text-sm font-semibold bg-orange-500 text-white hover:bg-orange-600 disabled:opacity-50 transition-colors">
+                  className="w-full py-2.5 rounded-xl text-sm font-semibold bg-[#2a1f17] text-white hover:bg-[#5a4a3a] disabled:opacity-50 transition-colors">
                   End series from here (delete this + all future)
                 </button>
                 <button onClick={() => handleDelete(deleteModal, 'series')} disabled={deleting}

@@ -36,16 +36,16 @@ export default async function AdminSignupsPage() {
         <h1 className="text-2xl font-bold text-gray-900 mb-6">Practitioner Signups</h1>
 
         <div className="flex gap-4 mb-8">
-          <div className="bg-green-50 rounded-xl px-5 py-3 text-center">
-            <p className="text-2xl font-bold text-green-700">{active.length}</p>
+          <div className="bg-[#fbf5e3] rounded-xl px-5 py-3 text-center">
+            <p className="text-2xl font-bold text-[#5a4a3a]">{active.length}</p>
             <p className="text-xs text-gray-500">Active subscribers</p>
           </div>
           <div className="bg-red-50 rounded-xl px-5 py-3 text-center">
             <p className="text-2xl font-bold text-red-700">{inactive.length}</p>
             <p className="text-xs text-gray-500">Inactive / cancelled</p>
           </div>
-          <div className="bg-blue-50 rounded-xl px-5 py-3 text-center">
-            <p className="text-2xl font-bold text-blue-700">{(leadRows ?? []).length}</p>
+          <div className="bg-[#fbf5e3] rounded-xl px-5 py-3 text-center">
+            <p className="text-2xl font-bold text-[#5a4a3a]">{(leadRows ?? []).length}</p>
             <p className="text-xs text-gray-500">Access requests</p>
           </div>
         </div>
