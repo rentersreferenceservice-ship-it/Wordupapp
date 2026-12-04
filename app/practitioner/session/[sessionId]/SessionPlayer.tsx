@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { ReadinessPanel, AfterChips, useSessionContext } from '@/app/practitioner/components/SessionContextPanel'
+import { STATE_OPTIONS, type SessionContext } from '@/lib/sessionContext'
 import { useRouter } from 'next/navigation'
 import type { Lesson, QuestionType } from '@/lib/types'
 import type { SessionResponse, CRP } from '@/lib/practitionerStore'
@@ -121,7 +123,7 @@ function formatTime(seconds: number) {
   return `${m}:${s.toString().padStart(2, '0')}`
 }
 
-export default function SessionPlayer({ sessionId, studentName, sessionDate, lesson, lessonId, studentId, initialResponses = [], initialRegulationArrival = null, initialRegulationDeparture = null, crps = [], initialCrpId = null }: {
+export default function SessionPlayer({ sessionId, studentName, sessionDate, lesson, lessonId, studentId, initialResponses = [], initialRegulationArrival = null, initialRegulationDeparture = null, crps = [], initialCrpId = null, initialContext = null }: {
   sessionId: string
   studentName: string
   sessionDate: string
@@ -131,6 +133,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
   initialResponses?: SessionResponse[]
   initialRegulationArrival?: string | null
   initialRegulationDeparture?: string | null
+  initialContext?: SessionContext | null
   crps?: CRP[]
   initialCrpId?: string | null
 }) {
@@ -203,6 +206,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
   const [sessionInvoice, setSessionInvoice] = useState(savedInvoice?.capturedAnswer ?? '')
   const [regArrival, setRegArrival] = useState<string | null>(initialRegulationArrival)
   const [regDeparture, setRegDeparture] = useState<string | null>(initialRegulationDeparture)
+  const [ctx, setCtx] = useSessionContext(sessionId, initialContext)
   const [crpId, setCrpId] = useState<string | null>(initialCrpId)
   const [addingCrp, setAddingCrp] = useState(false)
   const [newCrpName, setNewCrpName] = useState('')
@@ -515,14 +519,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
   const capture = captures[currentHunk]
   const isLast = currentHunk === lesson.hunks.length - 1
 
-  const STATE_OPTIONS = [
-    'Happy', 'Excited', 'High energy',
-    'Anxious', 'Frustrated', 'Sad', 'Overwhelmed',
-    'Overstimulated', 'Understimulated', 'Sensory seeking',
-    'Low energy', 'Shutdown', 'Stuck in loops',
-    'Distracted', 'Transition difficulty',
-    'Hungry', 'Tired', 'Sick', 'Pain',
-  ]
+  // Shared with the transcript edit page (lib/sessionContext.ts).
 
   function toggleState(s: string) {
     setStudentStates(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s])
@@ -1113,7 +1110,13 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
             </div>
           </div>
 
+          {/* Session readiness & context */}
+          <div className="mb-3 rounded-xl border border-amber-100 bg-amber-50/40 p-3">
+            <ReadinessPanel ctx={ctx} setCtx={setCtx} onCopyToNotes={line => setSessionNotes(n => (n.trim() ? `${n.trim()}\n${line}` : line))} />
+          </div>
+
           {/* Student state chips */}
+          <p className="text-xs text-gray-400 mb-1.5">During the session</p>
           <div className="flex flex-wrap gap-2 mb-3">
             {STATE_OPTIONS.map(s => (
               <button
@@ -1214,6 +1217,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
                 Dysregulated
               </button>
             </div>
+            <AfterChips ctx={ctx} setCtx={setCtx} />
           </div>
         </div>
 

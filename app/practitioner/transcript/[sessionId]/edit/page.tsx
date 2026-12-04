@@ -40,6 +40,7 @@ export default async function EditTranscriptPage({ params }: { params: Promise<{
         isOpenSession={!session.lesson_id}
         initialRegulationArrival={session.regulation_arrival ?? null}
         initialRegulationDeparture={session.regulation_departure ?? null}
+        initialContext={session.session_context ?? null}
         initialNotesImages={session.notes_images ?? []}
       />
     </div>

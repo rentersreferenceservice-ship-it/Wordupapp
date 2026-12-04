@@ -33,12 +33,14 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ se
   if ('regulation_departure' in body) update.regulation_departure = body.regulation_departure
   if ('crp_id' in body) update.crp_id = body.crp_id
   if ('custom_hunks' in body) update.custom_hunks = body.custom_hunks
+  if ('session_context' in body) update.session_context = body.session_context
   if (!Object.keys(update).length) return Response.json({ error: 'Nothing to update' }, { status: 400 })
 
   const { data: session } = await getSupabase().from('sessions').select('practitioner_id').eq('id', sessionId).single()
   if (!session || session.practitioner_id !== userId) return Response.json({ error: 'Not found' }, { status: 404 })
 
-  await getSupabase().from('sessions').update(update).eq('id', sessionId)
+  const { error } = await getSupabase().from('sessions').update(update).eq('id', sessionId)
+  if (error) return Response.json({ error: error.message }, { status: 500 })
   return Response.json({ ok: true })
 }
 

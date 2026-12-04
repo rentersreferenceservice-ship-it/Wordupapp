@@ -1,6 +1,8 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import { ReadinessPanel, AfterChips, useSessionContext } from '@/app/practitioner/components/SessionContextPanel'
+import { STATE_OPTIONS, type SessionContext } from '@/lib/sessionContext'
 import { useRouter } from 'next/navigation'
 import type { SessionResponse } from '@/lib/practitionerStore'
 import type { Hunk } from '@/lib/types'
@@ -49,7 +51,6 @@ function synthResponsesFromHunks(hunks: Hunk[]): SessionResponse[] {
   return out
 }
 
-const STATE_OPTIONS = ['Regulated', 'Dysregulated', 'Overstimulated', 'Understimulated', 'Sick', 'Tired', 'Hungry', 'Stuck in loops']
 
 const QUESTION_COLORS: Record<string, string> = {
   KNOWN: '#15803d',
@@ -102,6 +103,7 @@ export default function EditTranscriptClient({
   initialRegulationArrival = null,
   initialRegulationDeparture = null,
   initialNotesImages = [],
+  initialContext = null,
 }: {
   sessionId: string
   studentId: string
@@ -111,6 +113,7 @@ export default function EditTranscriptClient({
   initialRegulationArrival?: string | null
   initialRegulationDeparture?: string | null
   initialNotesImages?: string[]
+  initialContext?: SessionContext | null
 }) {
   const hasHunkData = responses.some(r => r.hunkNumber != null && r.hunkNumber > 0)
   const allResponses = hasHunkData || !lessonHunks
@@ -124,6 +127,7 @@ export default function EditTranscriptClient({
   const [invoiceAmount, setInvoiceAmount] = useState('')
   const [regArrival, setRegArrival] = useState<string | null>(initialRegulationArrival)
   const [regDeparture, setRegDeparture] = useState<string | null>(initialRegulationDeparture)
+  const [ctx, setCtx] = useSessionContext(sessionId, initialContext)
 
   const sessionStateRecord = responses.find(r => r.questionType === 'SESSION_STATE')
   const sessionNotesRecord = responses.find(r => r.questionType === 'SESSION_NOTES')
@@ -496,8 +500,12 @@ export default function EditTranscriptClient({
           </div>
         </div>
 
+        <div className="rounded-xl border border-amber-100 bg-amber-50/40 p-3">
+          <ReadinessPanel ctx={ctx} setCtx={setCtx} onCopyToNotes={line => setSessionNotes(n => (n.trim() ? `${n.trim()}\n${line}` : line))} />
+        </div>
+
         <div>
-          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Student State</p>
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">During the session</p>
           <div className="flex flex-wrap gap-2">
             {STATE_OPTIONS.map(s => (
               <button
@@ -528,6 +536,7 @@ export default function EditTranscriptClient({
               </button>
             ))}
           </div>
+          <AfterChips ctx={ctx} setCtx={setCtx} />
         </div>
       </div>
 

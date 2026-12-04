@@ -51,6 +51,7 @@ export default async function SessionPage({ params }: { params: Promise<{ sessio
       initialResponses={initialResponses}
       initialRegulationArrival={session.regulation_arrival ?? null}
       initialRegulationDeparture={session.regulation_departure ?? null}
+      initialContext={session.session_context ?? null}
       crps={crps}
       initialCrpId={session.crp_id ?? null}
     />

@@ -1,4 +1,5 @@
 ﻿import { auth } from '@clerk/nextjs/server'
+import { contextSummary } from '@/lib/sessionContext'
 import { redirect } from 'next/navigation'
 import { getSessionResponses, getStudentAccuracyHistory } from '@/lib/practitionerStore'
 import { getSupabase } from '@/lib/supabase'
@@ -188,6 +189,12 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
                     </span>
                   </div>
                 )}
+              </div>
+            )}
+            {contextSummary(session.session_context) && (
+              <div>
+                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">Readiness &amp; Context</p>
+                <p className="text-sm text-gray-700">{contextSummary(session.session_context)}</p>
               </div>
             )}
             <div>
