@@ -1,5 +1,6 @@
 ﻿import { notFound, redirect } from 'next/navigation'
 import LessonFlipBooks from '@/app/components/LessonFlipBooks'
+import MakeBookButton from './MakeBookButton'
 import { getLesson } from '@/lib/lessonStore'
 import { auth } from '@clerk/nextjs/server'
 import Link from 'next/link'
@@ -55,6 +56,7 @@ export default async function PractitionerLessonPage({ params }: { params: Promi
           <Link href="/type-to-talk" className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors">
             Type to Talk
           </Link>
+          <MakeBookButton lessonId={id} />
           <PrintButton />
           <TranslateButton lessonId={id} />
           {(isAdmin || lesson.practitionerId === userId) && !lesson.hunks.some(h => h.brainBreak) && <AddBrainBreaksButton lessonId={id} />}

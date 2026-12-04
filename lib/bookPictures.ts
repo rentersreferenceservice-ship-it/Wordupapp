@@ -1,0 +1,133 @@
+import Anthropic from '@anthropic-ai/sdk'
+import { getSupabase } from './supabase'
+
+// Flip books made from a lesson, with pictures drawn by OpenAI's image model
+// (needs OPENAI_API_KEY). Cohesion: one house style for every book, a
+// shared "look" note per book (characters, setting, colors), and every page
+// after the first is drawn with page 1 as a reference picture.
+
+const IMAGE_MODEL = 'gpt-image-1'
+
+function houseStyle(ageGroup: string): string {
+  const young = /young children|children|6.8|9.11/i.test(ageGroup)
+  return [
+    young
+      ? 'Soft, simple flat children\'s-book illustration: clean shapes, gentle rounded lines, warm calm colors.'
+      : 'Clean, simple flat illustration with a calm, respectful, grown-up feel: clear shapes, muted natural colors — not cartoonish or babyish.',
+    'One clear main subject, centered, easy to recognize at a glance. Plain, uncluttered background.',
+    'Absolutely no words, letters, numbers, labels or captions anywhere in the picture.',
+    'Accurate and literal: show exactly what the sentence says, nothing scary or confusing.',
+  ].join(' ')
+}
+
+export interface DraftPage { caption: string; scene: string }
+
+function firstJson(text: string): string | null {
+  const start = text.indexOf('{')
+  if (start < 0) return null
+  let depth = 0, inStr = false, esc = false
+  for (let i = start; i < text.length; i++) {
+    const ch = text[i]
+    if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false }
+    else if (ch === '"') inStr = true
+    else if (ch === '{') depth++
+    else if (ch === '}' && --depth === 0) return text.slice(start, i + 1)
+  }
+  return null
+}
+
+/** Writes the book's words from the lesson: one plain sentence per page, plus what to draw. */
+export async function writeBookFromLesson(lesson: { title: string; ageGroup: string; hunks: { text: string }[] }): Promise<{ title: string; look: string; pages: DraftPage[] }> {
+  const client = new Anthropic()
+  const lessonText = lesson.hunks.map((h, i) => `Part ${i + 1}: ${h.text.replace(/\([^)]*\)/g, '')}`).join('\n\n')
+  const message = await client.messages.create({
+    model: 'claude-sonnet-5-5',
+    max_tokens: 16000,
+    messages: [{
+      role: 'user',
+      content: `Turn this letterboard lesson into a short picture flip book for nonspeaking and autistic readers (${lesson.ageGroup}).
+
+Lesson: "${lesson.title}"
+${lessonText}
+
+Rules for the book's words:
+- 8 to 10 pages. One short, plain, concrete sentence per page, present tense, in the style of "This is Joey. This is Joey's house."
+- Only facts that are in the lesson above. No metaphors, jokes, sarcasm or anything ambiguous. Sentence length and vocabulary fit ${lesson.ageGroup}.
+- The pages follow the lesson's order and together tell its main idea, clearly.
+- No invented, named characters unless the lesson has them.
+
+For each page also write "scene": one or two sentences describing exactly what to draw for that page — concrete objects, setting and action, no text in the picture.
+Also write "look": 2–3 sentences describing what stays the same on every page (any recurring people or animals with their exact appearance, the setting, and a color palette), so every picture matches.
+
+Reply with ONLY JSON:
+{"title":"...","look":"...","pages":[{"caption":"...","scene":"..."}]}`,
+    }],
+  })
+  const text = message.content.filter((b): b is Anthropic.TextBlock => b.type === 'text').map(b => b.text).join('')
+  const json = firstJson(text)
+  if (!json) throw new Error('Could not write the book — please try again.')
+  const parsed = JSON.parse(json)
+  const pages: DraftPage[] = (Array.isArray(parsed.pages) ? parsed.pages : [])
+    .filter((p: unknown): p is DraftPage => !!p && typeof (p as DraftPage).caption === 'string')
+    .slice(0, 12)
+    .map((p: DraftPage) => ({ caption: p.caption.trim(), scene: String(p.scene ?? p.caption).trim() }))
+  if (pages.length < 3) throw new Error('The book came out too short — please try again.')
+  return { title: String(parsed.title || lesson.title).trim(), look: String(parsed.look ?? '').trim(), pages }
+}
+
+export class PictureError extends Error {}
+
+/** Draws one page and stores it; returns the picture's public URL. */
+export async function drawBookPage(opts: {
+  practitionerId: string; bookId: string; index: number
+  caption: string; scene: string; look: string; ageGroup: string; referenceUrl?: string | null
+}): Promise<string> {
+  const key = process.env.OPENAI_API_KEY
+  if (!key) throw new PictureError('The picture service isn’t set up yet (no OpenAI key on the server).')
+
+  const prompt = [
+    houseStyle(opts.ageGroup),
+    opts.look && `Keep these the same on every page: ${opts.look}`,
+    opts.referenceUrl && 'Match the attached picture exactly in drawing style, colors and any recurring characters — this is another page of the same book.',
+    `This page: ${opts.scene}`,
+    `(The page's sentence, for context only — do not write it in the picture: "${opts.caption}")`,
+  ].filter(Boolean).join('\n')
+
+  let res: Response
+  if (opts.referenceUrl) {
+    const ref = await fetch(opts.referenceUrl)
+    if (!ref.ok) throw new PictureError('Could not load page 1 to match its style.')
+    const form = new FormData()
+    form.append('model', IMAGE_MODEL)
+    form.append('prompt', prompt)
+    form.append('size', '1024x1024')
+    form.append('quality', 'medium')
+    form.append('image[]', new Blob([await ref.arrayBuffer()], { type: ref.headers.get('content-type') ?? 'image/png' }), 'page1.png')
+    res = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: `Bearer ${key}` }, body: form })
+  } else {
+    res = await fetch('https://api.openai.com/v1/images/generations', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: IMAGE_MODEL, prompt, size: '1024x1024', quality: 'medium', n: 1 }),
+    })
+  }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    const msg: string = data?.error?.message ?? `error ${res.status}`
+    console.error('OpenAI image error:', res.status, msg)
+    if (res.status === 401) throw new PictureError('The picture service didn’t accept the OpenAI key.')
+    if (/verif/i.test(msg)) throw new PictureError('OpenAI needs your organization verified before it will draw pictures (Settings → Organization → Verify).')
+    if (/billing|quota|credit|insufficient/i.test(msg)) throw new PictureError('The OpenAI account is out of credit — add credit under Settings → Billing.')
+    if (/safety|moderation|rejected/i.test(msg)) throw new PictureError('The picture service declined this page — try editing the sentence, then Redraw.')
+    throw new PictureError('The picture service had a problem — tap Redraw to try again.')
+  }
+  const b64: string | undefined = data?.data?.[0]?.b64_json
+  if (!b64) throw new PictureError('The picture service sent back no picture — tap Redraw.')
+
+  const supabase = getSupabase()
+  await supabase.storage.createBucket('book-images', { public: true }).catch(() => {})
+  const path = `${opts.practitionerId}/auto-${opts.bookId}-p${opts.index + 1}-${Date.now()}.png`
+  const { error } = await supabase.storage.from('book-images').upload(path, Buffer.from(b64, 'base64'), { contentType: 'image/png' })
+  if (error) throw new PictureError(`Could not save the picture: ${error.message}`)
+  return supabase.storage.from('book-images').getPublicUrl(path).data.publicUrl
+}

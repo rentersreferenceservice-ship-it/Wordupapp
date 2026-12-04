@@ -5,6 +5,9 @@ export type BookVisibility = 'private' | 'link' | 'public'
 export interface BookPage {
   imageUrl: string
   caption: string
+  /** For books made from a lesson: what to draw on this page, and what stays the same on every page. */
+  scene?: string
+  look?: string
 }
 
 export interface Book {

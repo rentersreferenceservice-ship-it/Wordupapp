@@ -73,6 +73,7 @@ export default function PractitionerGeneratePage() {
       prev.includes(value) ? prev.filter(g => g !== value) : [...prev, value].slice(-2)
     )
   }
+  const [makeBook, setMakeBook] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -92,6 +93,7 @@ export default function PractitionerGeneratePage() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Generation failed')
       sessionStorage.setItem(`autocheck_${data.id}`, '1')
+      if (makeBook) sessionStorage.setItem(`makebook_${data.id}`, '1')
       router.push(`/practitioner/lessons/${data.id}`)
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Something went wrong.')
@@ -168,6 +170,14 @@ export default function PractitionerGeneratePage() {
               ))}
             </div>
           </div>
+
+          <label className="flex items-start gap-3 cursor-pointer select-none">
+            <input type="checkbox" checked={makeBook} onChange={e => setMakeBook(e.target.checked)} disabled={loading} className="mt-1 w-5 h-5 accent-purple-600" />
+            <span>
+              <span className="block text-sm font-medium text-gray-700">📖 Also make a flip book</span>
+              <span className="block text-xs text-gray-400">After you check the lesson, one tap writes a picture book from it and draws every page in one matching style (about 40¢).</span>
+            </span>
+          </label>
 
           {error && <p className="text-red-600 text-sm">{error}</p>}
 
