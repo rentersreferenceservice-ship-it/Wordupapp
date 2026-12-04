@@ -11,6 +11,7 @@ import SuggestEditButton from '@/app/lessons/[id]/SuggestEditButton'
 import InvoiceLookup from './InvoiceLookup'
 import GettingStarted from './GettingStarted'
 import CopyLinkButton from '@/app/components/CopyLinkButton'
+import { getBooks } from '@/lib/bookStore'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,6 +30,10 @@ export default async function PractitionerDashboard() {
     .eq('practitioner_id', userId)
     .eq('status', 'submitted')
   const toReview = toReviewCount ?? 0
+
+  // Flip books made from lessons that are drawn and waiting to be shared.
+  const myBooks = await getBooks(userId)
+  const booksToReview = myBooks.filter(b => b.lessonId && b.visibility === 'private' && b.pages.length > 0 && b.pages.every(p => p.imageUrl) && b.pages.some(p => p.scene)).length
 
   const [students, sessions, { data: rawUnpaid }] = await Promise.all([
     getStudents(userId),
@@ -101,6 +106,10 @@ export default async function PractitionerDashboard() {
           </Link>
           <Link href="/type-to-talk/conversation" className="bg-purple-600 text-white border-2 border-purple-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors">
             Tablet to Tablet
+          </Link>
+          <Link href="/practitioner/books" className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 border-2 border-amber-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-amber-200 transition-colors">
+            📖 My Flip Books
+            {booksToReview > 0 && <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none">{booksToReview} to review</span>}
           </Link>
           <Link href="/ocular-motor-games" className="bg-purple-100 text-purple-800 border-2 border-purple-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-200 transition-colors">
             👀 Ocular Motor Games
