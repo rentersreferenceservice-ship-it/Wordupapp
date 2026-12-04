@@ -1,4 +1,5 @@
 ﻿import { auth } from '@clerk/nextjs/server'
+import { ombre } from '@/lib/brandOmbre'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { getStudents, getSessions, getPractitionerSubscription } from '@/lib/practitionerStore'
@@ -79,61 +80,40 @@ export default async function PractitionerDashboard() {
           <img src="/word_up_clean.jpeg" alt="Word Up" style={{ width: 100 }} />
           <h1 className="text-2xl font-bold text-gray-900">Practitioner Dashboard</h1>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Link href="/practitioner/generate" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
-            Lesson Generator
-          </Link>
-          <Link href="/practitioner/library" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
-            Lesson Library
-          </Link>
-          <Link href="/lessons" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
-            Public Library
-          </Link>
-          <Link href="/practitioner/submit" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors border-2 border-blue-600">
-            Upload Lesson
-          </Link>
-          <Link href="/practitioner/calendar" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors flex items-center gap-1.5">
-            📅 Calendar
-          </Link>
-          <Link href="/practitioner/open-session" className="bg-green-600 text-white border-2 border-green-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">
-            + Open Session
-          </Link>
-          <Link href="/practitioner/no-lesson-session" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
-            No Lesson Session
-          </Link>
-          <Link href="/type-to-talk/conversation" className="bg-purple-600 text-white border-2 border-purple-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-700 transition-colors">
-            Tablet to Tablet
-          </Link>
-          <Link href="/practitioner/books" className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 border-2 border-amber-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-amber-200 transition-colors">
-            📖 My Flip Books
-            {booksToReview > 0 && <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none">{booksToReview} to review</span>}
-          </Link>
-          <Link href="/ocular-motor-games" className="bg-purple-100 text-purple-800 border-2 border-purple-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-purple-200 transition-colors">
-            👀 Ocular Motor Games
-          </Link>
-          <Link href="/motor-planning" className="bg-orange-100 text-orange-800 border-2 border-orange-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-200 transition-colors">
-            🖐️ Motor Planning Exercises
-          </Link>
-          <Link href="/at-home" className="bg-green-100 text-green-800 border-2 border-green-400 px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-200 transition-colors">
-            🏠 At-Home Activities
-          </Link>
-          <Link href="/practitioner/tools-assessments" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
-            Tools &amp; Assessments
-          </Link>
-          <Link href="/practitioner/finances" className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors">
-            Finances
-          </Link>
-          <Link href="/practitioner/settings" className="bg-yellow-200 border-2 border-blue-600 text-gray-800 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-yellow-300 transition-colors">
-            Business Settings
-          </Link>
-          <SuggestEditButton lessonId="" lessonTitle="(General Feedback)" variant="button" />
-          <AddToHomeScreen variant="button" />
-          {isAdmin && (
-            <Link href="/practitioner/testimonials" className="bg-amber-100 border-2 border-amber-400 text-amber-800 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-amber-200 transition-colors">
-              ✦ Testimonials
-            </Link>
-          )}
-        </div>
+        {/* Buttons flow in the website's colors, espresso → gold (lib/brandOmbre.ts). */}
+        {(() => {
+          const links: { href: string; label: React.ReactNode }[] = [
+            { href: '/practitioner/generate', label: 'Lesson Generator' },
+            { href: '/practitioner/library', label: 'Lesson Library' },
+            { href: '/lessons', label: 'Public Library' },
+            { href: '/practitioner/submit', label: 'Upload Lesson' },
+            { href: '/practitioner/calendar', label: '📅 Calendar' },
+            { href: '/practitioner/open-session', label: '+ Open Session' },
+            { href: '/practitioner/no-lesson-session', label: 'No Lesson Session' },
+            { href: '/type-to-talk/conversation', label: 'Tablet to Tablet' },
+            { href: '/practitioner/books', label: <>📖 My Flip Books{booksToReview > 0 && <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none">{booksToReview} to review</span>}</> },
+            { href: '/ocular-motor-games', label: '👀 Ocular Motor Games' },
+            { href: '/motor-planning', label: '🖐️ Motor Planning Exercises' },
+            { href: '/at-home', label: '🏠 At-Home Activities' },
+            { href: '/practitioner/tools-assessments', label: 'Tools & Assessments' },
+            { href: '/practitioner/finances', label: 'Finances' },
+            { href: '/practitioner/settings', label: 'Business Settings' },
+            ...(isAdmin ? [{ href: '/practitioner/testimonials', label: '✦ Testimonials' }] : []),
+          ]
+          const n = links.length + 2 // + Suggest an Edit and Add to Home Screen
+          return (
+            <div className="flex flex-wrap gap-2">
+              {links.map((l, i) => (
+                <Link key={l.href} href={l.href} style={ombre(i, n)}
+                  className="inline-flex items-center gap-1.5 border-2 px-4 py-2 rounded-lg text-sm font-semibold hover:brightness-110 transition">
+                  {l.label}
+                </Link>
+              ))}
+              <SuggestEditButton lessonId="" lessonTitle="(General Feedback)" variant="button" buttonStyle={ombre(links.length, n)} />
+              <AddToHomeScreen variant="button" buttonStyle={ombre(links.length + 1, n)} />
+            </div>
+          )
+        })()}
       </div>
 
       {/* Share Type to Talk */}

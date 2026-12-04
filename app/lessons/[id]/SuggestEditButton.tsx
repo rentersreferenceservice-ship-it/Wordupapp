@@ -7,9 +7,11 @@ interface Props {
   lessonId: string
   lessonTitle: string
   variant?: 'link' | 'button'
+  /** Overrides the button's colors (e.g. the dashboard's color flow). */
+  buttonStyle?: React.CSSProperties
 }
 
-export default function SuggestEditButton({ lessonId: _lessonId, lessonTitle, variant = 'link' }: Props) {
+export default function SuggestEditButton({ lessonId: _lessonId, lessonTitle, variant = 'link', buttonStyle }: Props) {
   const [open, setOpen] = useState(false)
   const [suggestion, setSuggestion] = useState('')
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -81,7 +83,8 @@ export default function SuggestEditButton({ lessonId: _lessonId, lessonTitle, va
       <>
         <button
           onClick={() => setOpen(true)}
-          className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition-colors"
+          style={buttonStyle}
+          className="bg-gray-100 text-gray-700 border-2 border-blue-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 hover:brightness-110 transition"
         >
           Suggest Edit
         </button>

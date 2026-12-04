@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 
-export default function AddToHomeScreen({ variant = 'link' }: { variant?: 'link' | 'button' }) {
+export default function AddToHomeScreen({ variant = 'link', buttonStyle }: { variant?: 'link' | 'button'; buttonStyle?: React.CSSProperties }) {
   const [show, setShow] = useState(false)
   const [isIOS, setIsIOS] = useState(false)
 
@@ -14,6 +14,7 @@ export default function AddToHomeScreen({ variant = 'link' }: { variant?: 'link'
     <>
       <button
         onClick={() => setShow(true)}
+        style={variant === 'button' ? buttonStyle : undefined}
         className={variant === 'button'
           ? 'bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors'
           : 'text-xs text-blue-600 font-medium hover:underline'}
