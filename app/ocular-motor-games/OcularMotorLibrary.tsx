@@ -9,11 +9,18 @@ import { MATCH_SETS, levelsFor } from '@/app/components/gameLevels'
 import { DRESSUP_SCENARIOS } from '@/app/components/DressUp'
 import { savedLevel } from '@/app/components/LevelRunner'
 
-type GameKey = 'cardmatch' | 'bubbles' | 'maze' | 'leftright' | 'dots' | 'findletter' | 'numbergrid' | 'oddone' | 'cups' | 'findall' | 'pattern' | 'spotdiff' | 'puzzle' | 'match' | 'dressup'
+type GameKey = 'cardmatch' | 'bubbles' | 'maze' | 'leftright' | 'dots' | 'findletter' | 'numbergrid' | 'oddone' | 'cups' | 'findall' | 'pattern' | 'spotdiff' | 'puzzle' | 'match' | 'dressup' | 'findit' | 'balloons' | 'fireflies' | 'trackball' | 'lettertrail'
 
-const GROWNUP_ICON: Partial<Record<GameKey, string>> = { cardmatch: '♠️', bubbles: '🔵', maze: '🔵', leftright: '🟠', cups: '⚪', findall: '🔠', spotdiff: '♦️' }
+const LEVELS_ONLY: GameKey[] = ['findit', 'balloons', 'fireflies', 'trackball', 'lettertrail']
+
+const GROWNUP_ICON: Partial<Record<GameKey, string>> = { cardmatch: '♠️', bubbles: '🔵', maze: '🔵', leftright: '🟠', cups: '⚪', balloons: '🔵', trackball: '🔴', findall: '🔠', spotdiff: '♦️' }
 
 const GAMES: { key: GameKey; emoji: string; name: string; skill: string; ages: string; how: string }[] = [
+  { key: 'findit', emoji: '🔎', name: 'Find It', skill: 'Reading & visual scanning', ages: 'All ages', how: 'A busy picture: garden, kitchen, beach and more. Read each word, find that thing in the picture and tap it. Found words get crossed out.' },
+  { key: 'balloons', emoji: '🎈', name: 'Balloon Float', skill: 'Smooth tracking', ages: 'All ages', how: 'Balloons drift slowly up the screen. Tap each one before it floats away.' },
+  { key: 'fireflies', emoji: '✨', name: 'Fireflies', skill: 'Visual memory', ages: 'All ages', how: 'Fireflies light up one at a time in the dark. Then tap where they lit up, in the same order.' },
+  { key: 'trackball', emoji: '⚽', name: 'Track the Ball', skill: 'Tracking & timing', ages: 'All ages', how: 'A ball bounces around. Tap it before it stops to win a point.' },
+  { key: 'lettertrail', emoji: '🔡', name: 'Letter Trail', skill: 'Scanning & spelling', ages: 'Teens & adults', how: 'The letters of a word are scattered around. Tap them in order to spell the word. Later levels add extra letters that are not in the word.' },
   { key: 'cardmatch', emoji: '🃏', name: 'Card Match', skill: 'Visual scanning', ages: 'All ages', how: 'All cards face up — find the two that are the same and tap them both.' },
   { key: 'puzzle', emoji: '🧩', name: 'Picture Puzzle', skill: 'Planning & placing', ages: 'All ages', how: 'Three bright pictures, one after another. Drag each piece to its spot (a faint outline shows where) — or tap a piece, then where it goes.' },
   { key: 'dressup', emoji: '👕', name: 'Dress for the Day', skill: 'Motor planning & placing', ages: 'All ages', how: 'Poke a piece of clothing to pick it up, then poke where it goes on the person — snow day, beach, party and more. Later levels mix in clothes that don’t fit the scene.' },
@@ -105,6 +112,7 @@ function GameRow({ meta, style }: { meta: typeof GAMES[number]; style: GameStyle
       case 'pattern': return { type: 'pattern', grid: patGrid, squares: patSquares, rounds }
       case 'spotdiff': return { type: 'spotdiff', grid: spotGrid, rounds, style }
       // Three levels, a new picture each: 4, 4, 9 pieces — or 9, 9, 9.
+      case 'findit': case 'balloons': case 'fireflies': case 'trackball': case 'lettertrail': return levelsGame
       case 'puzzle': return {
         type: 'puzzle', ghost: true,
         levels: PUZZLE_SETS[puzzleSet].emoji.map((e, i) => ({ grid: startPieces === 2 ? [2, 2, 3][i] : 3, scene: simpleScene(e, i) })),
@@ -147,9 +155,9 @@ function GameRow({ meta, style }: { meta: typeof GAMES[number]; style: GameStyle
           ))}
         </div>
       )}
-      <button type="button" onClick={() => setShowCustom(v => !v)} className="text-xs text-gray-500 underline">
+      {!LEVELS_ONLY.includes(meta.key) && <button type="button" onClick={() => setShowCustom(v => !v)} className="text-xs text-gray-500 underline">
         {showCustom ? 'Hide custom settings' : 'Custom settings'}
-      </button>
+      </button>}
       {showCustom && (
       <div className="space-y-2 border-t border-gray-100 pt-3">
         <div className="flex gap-2">

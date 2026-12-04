@@ -63,6 +63,11 @@ export function playWrong() {
   tone(247, 0.15, 0.24, { type: 'triangle', volume: 0.25 })
 }
 
+/** One musical note (Copy My Taps pads). */
+export function playNote(freq: number) {
+  tone(freq, 0, 0.35, { type: 'triangle', volume: 0.3 })
+}
+
 /** Finished the game or level: a short happy run of notes. */
 export function playWin() {
   ;[523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.22, { type: 'triangle', volume: 0.28 }))

@@ -62,6 +62,14 @@ export type EyeHandGame =
   | { type: 'spotdiff'; grid: number; rounds: number; style?: GameStyle }
   | { type: 'reachpoke'; layout: 'three' | 'alphabet' | 'keyboard'; count: number }
   // Chase It (motor planning): keep a finger on a crawling bug along a path
+  | { type: 'balloons'; count: number; speed: GameSpeed; size: TargetSize; style?: GameStyle }
+  | { type: 'fireflies'; spots: number; length: number; glowMs: number; rounds: number }
+  | { type: 'lettertrail'; length: number; decoys: number; rounds: number }
+  | { type: 'trackball'; rounds: number; speed: GameSpeed; size: TargetSize; style?: GameStyle }
+  | { type: 'shrink'; count: number; minPx: number; style?: GameStyle }
+  | { type: 'copytaps'; pads: number; length: number; rounds: number }
+  | { type: 'coloring'; page: string }
+  | { type: 'findit'; scene: string; targets: number; clutter: number; size: number }
   | { type: 'chase'; path: 'straight' | 'wave' | 'zigzag' | 'loop'; speed: GameSpeed; size: TargetSize; trips: number; style?: GameStyle }
   | { type: 'dressup'; scenario: string; distractors: number }
   // Picture Puzzle: a series of levels (more pieces each time). Each level is

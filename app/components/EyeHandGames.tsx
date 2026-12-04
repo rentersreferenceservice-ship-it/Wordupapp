@@ -4,6 +4,7 @@ import { useSignalComplete } from './gameComplete'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { playCorrect, playPop, playWin, playWrong } from './sounds'
 import ChaseIt from './ChaseIt'
+import { BalloonFloat, BigToSmall, ColoringPage, CopyTaps, FindIt, Fireflies, LetterTrail, TrackBall } from './MoreGames'
 import type { EyeHandGame, GameSpeed, GameStyle, PuzzleLevel, PuzzleScene, TargetSize } from '@/lib/types'
 
 // Eye-hand (oculomotor) practice for spellers. Tap-only, no timers, no
@@ -925,6 +926,14 @@ export default function EyeHandGameView({ game }: { game: EyeHandGame }) {
     case 'pattern': return <CopyPattern grid={game.grid} squares={game.squares} rounds={game.rounds} />
     case 'spotdiff': return <SpotDiff grid={game.grid} rounds={game.rounds} style={game.style} />
     case 'reachpoke': return <ReachPoke layout={game.layout} count={game.count} />
+    case 'balloons': return <BalloonFloat count={game.count} speed={game.speed} size={game.size} style={game.style} />
+    case 'fireflies': return <Fireflies spots={game.spots} length={game.length} glowMs={game.glowMs} rounds={game.rounds} />
+    case 'lettertrail': return <LetterTrail length={game.length} decoys={game.decoys} rounds={game.rounds} />
+    case 'trackball': return <TrackBall rounds={game.rounds} speed={game.speed} size={game.size} style={game.style} />
+    case 'shrink': return <BigToSmall count={game.count} minPx={game.minPx} style={game.style} />
+    case 'copytaps': return <CopyTaps pads={game.pads} length={game.length} rounds={game.rounds} />
+    case 'coloring': return <ColoringPage page={game.page} />
+    case 'findit': return <FindIt scene={game.scene} targets={game.targets} clutter={game.clutter} size={game.size} />
     case 'chase': return <ChaseIt path={game.path} speed={game.speed} size={game.size} trips={game.trips} style={game.style} />
     case 'puzzle': return <PicturePuzzle levels={game.levels?.length ? game.levels : [{ grid: game.grid ?? 3, imageUrl: game.imageUrl }]} ghost={game.ghost} />
   }

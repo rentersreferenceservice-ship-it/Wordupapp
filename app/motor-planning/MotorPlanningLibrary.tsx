@@ -154,21 +154,21 @@ function ReachPokeCard() {
   )
 }
 
-function ChaseItCard() {
+function LevelGameCard({ gameKey, title, desc, color }: { gameKey: string; title: string; desc: string; color: string }) {
   const tablet = useTabletConnection()
   const [style, setStyle] = useState<GameStyle>('playful')
   const [start, setStart] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [sent, setSent] = useState(false)
-  useEffect(() => { setStart(savedLevel('chase', style)) }, [style, playing])
-  const game = { type: 'levels' as const, game: 'chase', style, start }
+  useEffect(() => { setStart(savedLevel(gameKey, style)) }, [gameKey, style, playing])
+  const game = { type: 'levels' as const, game: gameKey, style, start }
   const chip = (on: boolean) => `px-2.5 py-1 rounded-lg text-xs border-2 ${on ? 'bg-blue-600 text-white border-blue-600' : 'bg-white border-gray-200 text-gray-700'}`
   return (
-    <div className="border-2 border-green-300 bg-green-50 rounded-2xl p-4 space-y-3">
+    <div className={`border-2 rounded-2xl p-4 space-y-3 ${color}`}>
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
-          <p className="font-bold text-gray-900">🐞 Chase It</p>
-          <p className="text-sm text-gray-600">A ladybug crawls along a path — keep a finger on it to chase it to the leaf. Lift off and it waits. 10 levels: straight, wavy, zigzag and loops, getting smaller and faster.</p>
+          <p className="font-bold text-gray-900">{title}</p>
+          <p className="text-sm text-gray-600">{desc}</p>
         </div>
         <div className="flex gap-2">
           <button type="button" onClick={() => setPlaying(true)} className="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-purple-700">▶ Play here</button>
@@ -180,8 +180,8 @@ function ChaseItCard() {
       </div>
       <div className="flex items-center gap-2 flex-wrap">
         <span className="text-xs font-semibold text-gray-500 w-14">For</span>
-        <button type="button" className={chip(style === 'playful')} onClick={() => setStyle('playful')}>Kids (bugs)</button>
-        <button type="button" className={chip(style === 'grownup')} onClick={() => setStyle('grownup')}>Teens &amp; adults (dot)</button>
+        <button type="button" className={chip(style === 'playful')} onClick={() => setStyle('playful')}>Kids</button>
+        <button type="button" className={chip(style === 'grownup')} onClick={() => setStyle('grownup')}>Teens &amp; adults</button>
         {start > 0 && <span className="text-xs text-gray-500">Starts at level {start + 1}</span>}
       </div>
       {playing && <BrainBreakOverlay game={game} onClose={() => setPlaying(false)} />}
@@ -207,7 +207,14 @@ export default function MotorPlanningLibrary() {
       </div>
 
       <ReachPokeCard />
-      <ChaseItCard />
+      <LevelGameCard gameKey="chase" color="border-green-300 bg-green-50" title="🐞 Chase It"
+        desc="A ladybug crawls along a path. Keep a finger on it to chase it to the leaf. Lift off and it waits. 10 levels: straight, wavy, zigzag and loops, getting smaller and faster." />
+      <LevelGameCard gameKey="copytaps" color="border-pink-300 bg-pink-50" title="🎹 Copy My Taps"
+        desc="Colored pads light up and play a note, one after another. Tap the same pads in the same order. Starts with 2 taps on 4 big pads, up to 6 taps on 9." />
+      <LevelGameCard gameKey="shrink" color="border-sky-300 bg-sky-50" title="🎯 Big to Small"
+        desc="Tap the target. Each one is a little smaller and farther from the middle, building reach and pointing accuracy." />
+      <LevelGameCard gameKey="coloring" color="border-amber-300 bg-amber-50" title="🎨 Coloring Pages"
+        desc="Pick a color, then tap a part of the picture to fill it in. 8 pictures, from 3 parts (balloons) up to 10 (flower)." />
 
       {MOTOR_GROUPS.map(group => (
         <section key={group.key}>

@@ -1,5 +1,6 @@
 import type { BrainBreak, GameStyle } from '@/lib/types'
 import { PUZZLE_SETS, simpleScene } from './EyeHandGames'
+import { COLORING_PAGES, FIND_SCENES } from './MoreGames'
 
 // Progressive level ladders for the Ocular Motor Games. Each level is a
 // little harder than the last (more pieces, smaller targets, more steps),
@@ -29,6 +30,28 @@ export const MATCH_SETS: { label: string; pairs: { a: string; aLabel: string; b:
 export function levelsFor(game: string, style: GameStyle = 'playful'): BrainBreak[] {
   const grown = style === 'grownup'
   switch (game) {
+    case 'balloons':
+      return ([[5, 'slow', 'large'], [8, 'slow', 'large'], [8, 'medium', 'large'], [10, 'medium', 'medium'], [12, 'medium', 'medium'], [12, 'fast', 'medium'], [12, 'fast', 'small'], [15, 'fast', 'small']] as const)
+        .map(([count, speed, size]) => ({ type: 'balloons', count, speed, size, style }))
+    case 'fireflies':
+      return [[4, 1, 1200], [5, 1, 1000], [6, 2, 1000], [6, 2, 800], [7, 3, 900], [8, 3, 700], [9, 4, 700], [10, 4, 600]]
+        .map(([spots, length, glowMs]) => ({ type: 'fireflies', spots, length, glowMs, rounds: 3 }))
+    case 'lettertrail':
+      return [[3, 0], [3, 2], [4, 0], [4, 3], [5, 2], [5, 4], [6, 3], [6, 5], [7, 4], [7, 6]]
+        .map(([length, decoys]) => ({ type: 'lettertrail', length, decoys, rounds: 3 }))
+    case 'trackball':
+      return ([['slow', 'large'], ['slow', 'medium'], ['medium', 'large'], ['medium', 'medium'], ['medium', 'small'], ['fast', 'medium'], ['fast', 'small']] as const)
+        .map(([speed, size]) => ({ type: 'trackball', rounds: 5, speed, size, style }))
+    case 'shrink':
+      return [[6, 100], [8, 80], [10, 64], [10, 52], [12, 44], [15, 36]].map(([count, minPx]) => ({ type: 'shrink', count, minPx, style }))
+    case 'copytaps':
+      return [[4, 2], [4, 3], [4, 4], [6, 3], [6, 4], [6, 5], [9, 4], [9, 5], [9, 6]].map(([pads, length]) => ({ type: 'copytaps', pads, length, rounds: 3 }))
+    case 'coloring':
+      // Fewest parts first.
+      return COLORING_PAGES.map(p => ({ type: 'coloring', page: p.key }))
+    case 'findit':
+      // A new scene each level: more words to find, smaller things, more clutter.
+      return FIND_SCENES.map((s, i) => ({ type: 'findit', scene: s.key, targets: [3, 3, 4, 4, 5, 5, 6, 6][i], clutter: [4, 5, 6, 8, 9, 10, 12, 14][i], size: [70, 66, 60, 56, 52, 48, 46, 44][i] }))
     case 'chase':
       // Big, slow and straight first; then wavy, zigzag and loop paths with
       // smaller, faster bugs.
