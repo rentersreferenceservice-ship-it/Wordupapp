@@ -2,16 +2,25 @@ import { auth } from '@clerk/nextjs/server'
 import type { Metadata } from 'next'
 import { getBook } from '@/lib/bookStore'
 import BookViewer from './BookViewer'
+import AddToTablet from './AddToTablet'
 
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
   const book = await getBook(id)
-  if (!book?.coverImageUrl) return {}
+  if (!book) return {}
+  // Lets the book be added to a tablet's home screen as its own icon.
+  const homeScreen: Metadata = book.visibility === 'private' ? {} : {
+    manifest: `/books/${id}/manifest.webmanifest`,
+    appleWebApp: { capable: true, title: book.title, statusBarStyle: 'default' },
+    icons: { icon: `/books/${id}/icon?size=192`, apple: `/books/${id}/icon?size=192` },
+  }
+  if (!book.coverImageUrl) return { title: book.title, ...homeScreen }
   return {
     title: book.title,
     icons: { icon: book.coverImageUrl, apple: book.coverImageUrl },
+    ...homeScreen,
     openGraph: {
       title: book.title,
       images: [{ url: book.coverImageUrl }],
@@ -24,8 +33,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   }
 }
 
-export default async function PublicBookPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function PublicBookPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ add?: string }> }) {
   const { id } = await params
+  const { add } = await searchParams
   const book = await getBook(id)
 
   if (!book) {
@@ -48,5 +58,10 @@ export default async function PublicBookPage({ params }: { params: Promise<{ id:
     }
   }
 
-  return <BookViewer book={book} />
+  return (
+    <>
+      <BookViewer book={book} />
+      {add && book.visibility !== 'private' && <AddToTablet title={book.title} coverUrl={book.coverImageUrl} />}
+    </>
+  )
 }

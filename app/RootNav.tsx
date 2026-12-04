@@ -12,6 +12,7 @@ export default function RootNav() {
   if (pathname.startsWith('/invoice')) return null
   if (pathname.startsWith('/lessons')) return null
   if (pathname.startsWith('/books')) return null
+  if (pathname.startsWith('/games')) return null
   if (pathname.startsWith('/intake')) return null
   if (pathname.startsWith('/observe')) return null
   if (pathname.startsWith('/type-to-talk')) return null

@@ -1,4 +1,6 @@
 import { NextRequest } from 'next/server'
+import { getBooksForLesson } from '@/lib/bookStore'
+import { bookAddUrl } from '@/app/components/LessonFlipBooks'
 import { auth, clerkClient } from '@clerk/nextjs/server'
 import { getSessionResponses, getStudentAccuracyHistory } from '@/lib/practitionerStore'
 import { getSupabase } from '@/lib/supabase'
@@ -103,6 +105,17 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ses
         ? `https://worduplessongenerator.com/invoice/${rawInvoice.split('/').pop()}`
         : rawInvoice
       : null
+
+    // Flip books that go with this lesson: one tap on the speller's tablet
+    // opens steps to add the book to its home screen.
+    const lessonBooks = session.lesson_id ? await getBooksForLesson(session.lesson_id) : []
+    const booksHtml = lessonBooks.map(b => `
+  <div style="margin-bottom:18px;padding:14px 16px;border-radius:10px;background:#f5f3ff;border:1px solid #ddd6fe">
+    <p style="margin:0 0 6px 0;font-size:11px;font-weight:700;color:#6d28d9;text-transform:uppercase;letter-spacing:0.05em">Flip book for this lesson</p>
+    <p style="margin:0 0 10px 0;font-size:15px;font-weight:600;color:#111827">${b.title.replace(/</g, '&lt;')}</p>
+    <a href="${bookAddUrl(b.id)}" target="_blank" style="display:inline-block;background:#7c3aed;color:white;text-decoration:none;font-weight:600;font-size:14px;padding:10px 20px;border-radius:8px">📲 Add this book to ${(student?.name ?? 'your speller').split(' ')[0].replace(/</g, '&lt;')}'s tablet</a>
+    <p style="margin:8px 0 0 0;font-size:12px;color:#6b7280">Open this email on the tablet and tap the button. It shows the steps for iPad or Android, and the book gets its own icon on the home screen.</p>
+  </div>`).join('')
 
     const sessionDate = new Date(session.session_date + 'T00:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 
@@ -395,6 +408,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ses
       : `<a href="${videoUrl}" style="color:#2563eb;font-size:13px">${videoUrl}</a>`
     }
   </div>` : ''}
+  ${booksHtml}
   ${invoiceUrl ? `
   <div style="margin-bottom:18px">
     <p style="margin:0 0 6px 0;font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em">Invoice</p>
@@ -444,6 +458,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ses
       : `<a href="${videoUrl}" style="color:#2563eb;font-size:13px">${videoUrl}</a>`
     }
   </div>` : ''}
+  ${booksHtml}
   ${invoiceUrl ? `
   <div style="margin-bottom:18px">
     <p style="margin:0 0 6px 0;font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em">Invoice</p>

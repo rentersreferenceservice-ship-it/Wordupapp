@@ -1,4 +1,5 @@
 ﻿import { auth } from '@clerk/nextjs/server'
+import LessonFlipBooks from '@/app/components/LessonFlipBooks'
 import { contextSummary } from '@/lib/sessionContext'
 import { redirect } from 'next/navigation'
 import { getSessionResponses, getStudentAccuracyHistory } from '@/lib/practitionerStore'
@@ -167,6 +168,8 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
               </div>
             </div>
           )}
+
+          {session.lesson_id && <LessonFlipBooks lessonId={session.lesson_id} />}
 
           {/* Student state & notes — always shown at top */}
           <div className="mt-4 pt-4 border-t border-gray-100 space-y-3">

@@ -17,6 +17,8 @@ export interface Book {
   ageGroup: string
   pages: BookPage[]
   visibility: BookVisibility
+  /** The lesson this book goes with (shown on that lesson and its transcripts). */
+  lessonId: string | null
   createdAt: string
   updatedAt: string
 }
@@ -32,6 +34,7 @@ function mapRow(d: Record<string, unknown>): Book {
     ageGroup: (d.age_group as string | null) ?? '',
     pages: (d.pages as BookPage[] | null) ?? [],
     visibility: d.visibility as BookVisibility,
+    lessonId: (d.lesson_id as string | null) ?? null,
     createdAt: d.created_at as string,
     updatedAt: d.updated_at as string,
   }
@@ -84,7 +87,7 @@ export async function createBook(
 export async function updateBook(
   id: string,
   practitionerId: string,
-  fields: Partial<{ title: string; subtitle: string; author: string; coverImageUrl: string | null; ageGroup: string; visibility: BookVisibility }>
+  fields: Partial<{ title: string; subtitle: string; author: string; coverImageUrl: string | null; ageGroup: string; visibility: BookVisibility; lessonId: string | null }>
 ): Promise<{ ok: true } | { error: string }> {
   const update: Record<string, unknown> = { updated_at: new Date().toISOString() }
   if (fields.title !== undefined) update.title = fields.title
@@ -93,6 +96,7 @@ export async function updateBook(
   if (fields.coverImageUrl !== undefined) update.cover_image_url = fields.coverImageUrl
   if (fields.ageGroup !== undefined) update.age_group = fields.ageGroup
   if (fields.visibility !== undefined) update.visibility = fields.visibility
+  if (fields.lessonId !== undefined) update.lesson_id = fields.lessonId || null
 
   const { error } = await getSupabase()
     .from('books')
@@ -125,4 +129,16 @@ export async function deleteBook(id: string, practitionerId: string): Promise<{ 
     .eq('practitioner_id', practitionerId)
   if (error) return { error: error.message }
   return { ok: true }
+}
+
+/** Books families can open (shared by link or public) that go with a lesson. */
+export async function getBooksForLesson(lessonId: string): Promise<Book[]> {
+  const { data, error } = await getSupabase()
+    .from('books')
+    .select('*')
+    .eq('lesson_id', lessonId)
+    .neq('visibility', 'private')
+    .order('created_at', { ascending: true })
+  if (error || !data) return []
+  return data.map(mapRow)
 }

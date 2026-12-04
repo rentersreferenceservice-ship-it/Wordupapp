@@ -1,4 +1,5 @@
 ﻿import { notFound, redirect } from 'next/navigation'
+import LessonFlipBooks from '@/app/components/LessonFlipBooks'
 import { getLesson } from '@/lib/lessonStore'
 import { auth } from '@clerk/nextjs/server'
 import Link from 'next/link'
@@ -79,6 +80,7 @@ export default async function PractitionerLessonPage({ params }: { params: Promi
         <p className="text-center text-[10pt] text-gray-500 mb-3">{lesson.isAiGenerated === false ? 'Letterboard Lesson' : 'AI Generated Letterboard Lesson'}</p>
         <h1 className="text-2xl font-bold text-center mb-1">{lesson.title}</h1>
         {lesson.author && <p className="text-center text-[9pt] text-gray-500 mb-1">By {lesson.author}</p>}
+        <LessonFlipBooks lessonId={id} />
 
         {lesson.hashtags?.length > 0 && (
           <p className="text-center text-sm text-blue-500 mb-8">

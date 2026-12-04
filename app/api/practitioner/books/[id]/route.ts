@@ -27,6 +27,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     coverImageUrl: body.coverImageUrl,
     ageGroup: body.ageGroup,
     visibility: body.visibility,
+    lessonId: body.lessonId,
   })
   if ('error' in result) return Response.json({ error: result.error }, { status: 500 })
   return Response.json(result)

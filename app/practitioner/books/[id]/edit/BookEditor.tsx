@@ -13,7 +13,7 @@ const AGE_GROUPS = [
   'Adults (18+)',
 ]
 
-export default function BookEditor({ book }: { book: Book }) {
+export default function BookEditor({ book, lessons }: { book: Book; lessons: { id: string; title: string }[] }) {
   const router = useRouter()
   const [deleting, setDeleting] = useState(false)
   const [title, setTitle] = useState(book.title)
@@ -22,6 +22,8 @@ export default function BookEditor({ book }: { book: Book }) {
   const [ageGroup, setAgeGroup] = useState(book.ageGroup)
   const [coverImageUrl, setCoverImageUrl] = useState(book.coverImageUrl)
   const [visibility, setVisibility] = useState<BookVisibility>(book.visibility)
+  const [lessonId, setLessonId] = useState<string | null>(book.lessonId)
+  const [lessonSearch, setLessonSearch] = useState(lessons.find(l => l.id === book.lessonId)?.title ?? '')
   const [pages, setPages] = useState<BookPage[]>(book.pages)
   const [savingDetails, setSavingDetails] = useState(false)
   const [detailsSaved, setDetailsSaved] = useState(false)
@@ -61,7 +63,7 @@ export default function BookEditor({ book }: { book: Book }) {
       const res = await fetch(`/api/practitioner/books/${book.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, subtitle, author, coverImageUrl, ageGroup, visibility }),
+        body: JSON.stringify({ title, subtitle, author, coverImageUrl, ageGroup, visibility, lessonId }),
       })
       const data = await res.json()
       if (!res.ok) { setError(data.error ?? 'Failed to save'); return }
@@ -214,6 +216,31 @@ export default function BookEditor({ book }: { book: Book }) {
             )}
             <input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploadingCover}
               onChange={e => { const f = e.target.files?.[0]; if (f) handleCoverUpload(f) }} className="text-sm" />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Goes with lesson</label>
+            <input
+              list="book-lesson-options"
+              value={lessonSearch}
+              onChange={e => {
+                const v = e.target.value
+                setLessonSearch(v)
+                const match = lessons.find(l => l.title === v)
+                setLessonId(match ? match.id : v.trim() ? lessonId : null)
+              }}
+              placeholder="Start typing a lesson title…"
+              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm"
+            />
+            <datalist id="book-lesson-options">
+              {lessons.map(l => <option key={l.id} value={l.title} />)}
+            </datalist>
+            <p className="text-xs text-gray-500 mt-1">
+              {lessonId
+                ? `✓ Linked. Families see an "Add to tablet" button for this book on that lesson and in its session transcripts${visibility === 'private' ? ' — once the book is Shared by Link or Public' : ''}.`
+                : 'Pick a lesson so families can add this book to their speller’s tablet from the lesson and its transcripts.'}
+              {lessonId && <button type="button" onClick={() => { setLessonId(null); setLessonSearch('') }} className="ml-2 text-red-600 underline">Remove</button>}
+            </p>
           </div>
 
           <div className="pt-2">
