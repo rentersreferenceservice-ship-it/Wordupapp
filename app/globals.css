@@ -101,6 +101,13 @@ body {
   }
 }
 
-/* Buttons colored by <OmbreRow> (website espresso → gold flow). */
-.ombre-item { transition: filter 0.15s; }
-.ombre-item:hover:not(:disabled) { filter: brightness(1.12); }
+/* Buttons colored by <OmbreRow> (website espresso → gold flow). Hover only
+   on devices with a real mouse: on tablets a hover effect can swallow the
+   first tap, so buttons needed two taps. */
+@media (hover: hover) {
+  .ombre-item:hover:not(:disabled) { filter: brightness(1.12); }
+}
+
+/* Every button and link reacts to a single tap on tablets (no waiting to
+   see if it's a double-tap zoom). */
+a, button, [role="button"], select, label { touch-action: manipulation; }
