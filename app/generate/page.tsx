@@ -48,17 +48,16 @@ const GENRES = [
   { value: 'sel', label: 'Social-Emotional' },
 ]
 
-function Chip({ label, selected, onClick, disabled }: { label: string; selected: boolean; onClick: () => void; disabled: boolean }) {
+function Chip({ label, selected, onClick, disabled, i = 0, n = 1 }: { label: string; selected: boolean; onClick: () => void; disabled: boolean; i?: number; n?: number }) {
+  // Part of the espresso → gold flow: filled when picked, outlined when not.
+  const shade = ombre(i, n)
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-        selected
-          ? 'bg-blue-600 text-white border-blue-600'
-          : 'bg-white text-gray-600 border-gray-300 hover:border-blue-400 hover:text-blue-600'
-      } disabled:opacity-50 disabled:cursor-not-allowed`}
+      style={selected ? shade : { backgroundColor: '#fdf9f4', color: '#2a1f17', borderColor: shade.backgroundColor }}
+      className="px-3 py-1.5 rounded-full text-xs font-semibold border-2 hover:brightness-105 transition disabled:opacity-50 disabled:cursor-not-allowed"
     >
       {label}
     </button>
@@ -154,7 +153,7 @@ export default function GeneratePage() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-4 py-8">
       {isSignedIn && (
-        <div className="w-full max-w-lg mb-3 bg-blue-600 text-white text-sm rounded-xl px-4 py-2.5 flex items-center justify-between">
+        <div style={ombre(0, 2)} className="w-full max-w-lg mb-3 text-sm rounded-xl px-4 py-2.5 flex items-center justify-between">
           <ManageSubscriptionButton className="text-white/80 hover:text-white text-xs underline underline-offset-2" />
           <a href="/practitioner/dashboard" className="font-semibold underline hover:no-underline">Go to Dashboard →</a>
         </div>
@@ -210,10 +209,10 @@ export default function GeneratePage() {
             </div>
             <div className="text-center">
               {isSignedIn ? (
-                <SubscribeButton referral={referral} />
+                <SubscribeButton referral={referral} buttonStyle={ombre(1, 2)} />
               ) : (
                 <SignUpButton>
-                  <button className="bg-yellow-200 text-gray-800 px-5 py-2 rounded-lg text-sm font-bold hover:bg-yellow-300 transition-colors">
+                  <button style={ombre(1, 2)} className="border-2 px-5 py-2 rounded-lg text-sm font-bold hover:brightness-110 transition">
                     Create Account to Subscribe
                   </button>
                 </SignUpButton>
@@ -258,8 +257,9 @@ export default function GeneratePage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Genre <span className="text-gray-400 font-normal text-xs">(pick up to 2 — two makes a cross-subject lesson)</span></label>
             <div className="flex flex-wrap gap-2">
-              {GENRES.map(g => (
+              {GENRES.map((g, gi) => (
                 <Chip
+                  i={gi} n={GENRES.length}
                   key={g.value}
                   label={g.label}
                   selected={g.value === '' ? genres.length === 0 : genres.includes(g.value)}
@@ -273,8 +273,9 @@ export default function GeneratePage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Tone <span className="text-gray-400 font-normal text-xs">(pick 1 or 2)</span></label>
             <div className="flex flex-wrap gap-2">
-              {TONES.map(t => (
+              {TONES.map((t, ti) => (
                 <Chip
+                  i={ti} n={TONES.length}
                   key={t.value}
                   label={t.label}
                   selected={styles.includes(t.value)}

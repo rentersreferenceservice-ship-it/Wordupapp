@@ -228,7 +228,7 @@ function SuggestEditModal({ lessons, onClose }: { lessons: Lesson[]; onClose: ()
             </div>
             {error && <p className="text-red-600 text-sm">{error}</p>}
             <button type="submit" disabled={sending}
-              className="w-full bg-blue-600 text-white py-2.5 rounded-lg text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors">
+              style={ombre(0, 2)} className="w-full border-2 py-2.5 rounded-lg text-sm font-semibold hover:brightness-110 transition disabled:opacity-60">
               {sending ? 'Sending…' : 'Submit Suggestion'}
             </button>
           </form>
@@ -285,21 +285,21 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
         {isSignedIn ? (
           <>
             {!isSubscribed && (
-              <a href="/subscribe" className="bg-yellow-300 text-gray-900 px-4 py-2 rounded-lg text-sm font-bold border-2 border-yellow-400 hover:bg-yellow-400 transition-colors">
+              <a href="/subscribe" style={ombre(1, 2)} className="px-4 py-2 rounded-lg text-sm font-bold border-2 hover:brightness-110 transition">
                 Subscribe
               </a>
             )}
-            <div className="flex items-center gap-2 bg-white text-gray-900 px-4 py-2 rounded-lg border-2 border-gray-900">
+            <div style={ombre(0, 2)} className="flex items-center gap-2 px-4 py-2 rounded-lg border-2">
               <span className="text-sm font-medium">My Account</span>
               <UserButton />
             </div>
           </>
         ) : (
           <>
-            <button onClick={() => openSignIn()} className="bg-white text-gray-900 px-4 py-2 rounded-lg text-sm font-medium border-2 border-gray-900 hover:bg-gray-100 transition-colors">
+            <button onClick={() => openSignIn()} style={ombre(0, 2)} className="px-4 py-2 rounded-lg text-sm font-semibold border-2 hover:brightness-110 transition">
               Log In
             </button>
-            <button onClick={() => openSignUp()} className="bg-white text-gray-900 px-4 py-2 rounded-lg text-sm font-medium border-2 border-gray-900 hover:bg-gray-100 transition-colors">
+            <button onClick={() => openSignUp()} style={ombre(1, 2)} className="px-4 py-2 rounded-lg text-sm font-semibold border-2 hover:brightness-110 transition">
               Create Account
             </button>
           </>
@@ -318,7 +318,7 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
             <p className="text-sm font-semibold text-yellow-800">You&apos;re browsing in preview mode</p>
             <p className="text-xs text-yellow-700 mt-0.5">Open any lesson to see the first section. Subscribe to access all hunks, copy, print, and use lessons in sessions.</p>
           </div>
-          <a href="/subscribe" className="shrink-0 bg-yellow-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-yellow-300 transition-colors whitespace-nowrap">
+          <a href="/subscribe" style={ombre(1, 2)} className="shrink-0 border-2 px-4 py-2 rounded-lg text-sm font-bold hover:brightness-110 transition whitespace-nowrap">
             Subscribe $9.99/mo
           </a>
         </div>
@@ -370,10 +370,10 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
 
       {/* Filters */}
       <div className="flex gap-3 mb-6 flex-wrap">
-        <select value={ageFilter} onChange={e => setAgeFilter(e.target.value)} className="border-2 border-yellow-300 rounded-lg px-3 py-2 text-sm bg-yellow-200 font-semibold text-gray-800 focus:outline-none cursor-pointer">
+        <select value={ageFilter} onChange={e => setAgeFilter(e.target.value)} style={ombre(2, 4)} className="border-2 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none cursor-pointer">
           {AGE_GROUPS.map(a => <option key={a}>{a}</option>)}
         </select>
-        <select value={subjectFilter} onChange={e => setSubjectFilter(e.target.value)} className="border-2 border-yellow-300 rounded-lg px-3 py-2 text-sm bg-yellow-200 font-semibold text-gray-800 focus:outline-none cursor-pointer">
+        <select value={subjectFilter} onChange={e => setSubjectFilter(e.target.value)} style={ombre(3, 4)} className="border-2 rounded-lg px-3 py-2 text-sm font-semibold focus:outline-none cursor-pointer">
           {SUBJECTS.map(s => <option key={s}>{s}</option>)}
         </select>
         {(ageFilter !== 'All Ages' || subjectFilter !== 'All Subjects' || search) && (

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-export default function SubscribeButton({ referral, skipTrial }: { referral?: string; skipTrial?: boolean }) {
+export default function SubscribeButton({ referral, skipTrial, buttonStyle }: { referral?: string; skipTrial?: boolean; buttonStyle?: React.CSSProperties }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -31,6 +31,7 @@ export default function SubscribeButton({ referral, skipTrial }: { referral?: st
   return (
     <div>
       <button
+        style={buttonStyle}
         onClick={handleSubscribe}
         disabled={loading}
         className="bg-yellow-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-yellow-300 transition-colors disabled:opacity-60"
