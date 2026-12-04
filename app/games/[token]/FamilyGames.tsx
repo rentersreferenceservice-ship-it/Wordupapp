@@ -46,7 +46,8 @@ export default function FamilyGames({ token, name, grownup, results }: { token: 
 
   return (
     <GameResultContext.Provider value={report}>
-      <main className="max-w-3xl mx-auto px-4 py-6">
+      {/* Solid white so the site's faint background words don't show through the text. */}
+      <main className="max-w-3xl mx-auto px-4 py-6 bg-white min-h-screen sm:rounded-2xl sm:shadow-sm">
         <h1 className="text-2xl font-bold text-gray-900">🎮 {name}&apos;s Games</h1>
         <p className="text-sm text-gray-500 mt-1">From Word Up. Every game {name} finishes is saved, so you and the practitioner can see progress.</p>
 

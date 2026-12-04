@@ -12,7 +12,7 @@ export default async function FamilyGamesPage({ params }: { params: Promise<{ to
   const student = await getStudentByGamesToken(token)
   if (!student) {
     return (
-      <main className="max-w-md mx-auto px-4 py-20 text-center">
+      <main className="max-w-md mx-auto px-4 py-20 text-center bg-white rounded-2xl">
         <p className="text-4xl mb-3">🔒</p>
         <h1 className="text-xl font-bold text-gray-900">This games link is turned off</h1>
         <p className="text-gray-500 mt-2">Please ask your Word Up practitioner for a new link.</p>
