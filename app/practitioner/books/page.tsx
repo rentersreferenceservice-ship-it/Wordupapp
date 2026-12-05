@@ -2,6 +2,7 @@ import { auth } from '@clerk/nextjs/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { getBooks } from '@/lib/bookStore'
+import MakeNextBookButton from './MakeNextBookButton'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,6 +28,8 @@ export default async function BooksLibraryPage() {
           </Link>
         </div>
       </div>
+
+      {userId === 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p' && <MakeNextBookButton />}
 
       {/* Books made from lessons (overnight or with "Make a flip book") wait here until shared. */}
       {(() => {
