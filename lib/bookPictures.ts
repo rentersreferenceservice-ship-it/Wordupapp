@@ -27,14 +27,16 @@ function pickImageModel(key: string): Promise<string | null> {
 }
 
 function houseStyle(ageGroup: string): string {
-  const young = /young children|children|6.8|9.11/i.test(ageGroup)
+  // Realistic, like a real documentary photograph: these books teach real
+  // facts, so the pictures should look like the real thing.
+  const young = /young children|6.8/i.test(ageGroup)
   return [
-    young
-      ? 'Soft, simple flat children\'s-book illustration: clean shapes, gentle rounded lines, warm calm colors.'
-      : 'Clean, simple flat illustration with a calm, respectful, grown-up feel: clear shapes, muted natural colors — not cartoonish or babyish.',
-    'One clear main subject, centered, easy to recognize at a glance. Plain, uncluttered background.',
-    'Absolutely no words, letters, numbers, labels or captions anywhere in the picture.',
-    'Accurate and literal: show exactly what the sentence says, nothing scary or confusing.',
+    'Photorealistic image, like a real documentary or nature photograph: natural light, true-to-life colors, real textures and real places.',
+    'Realistic, respectful people and animals with natural expressions — never cartoon, drawing, painting or 3D-render style.',
+    'The picture must make this page\'s fact obvious at a glance: show the action, the cause or the comparison the sentence describes, not just the general setting.',
+    'One clear main subject, easy to recognize. Uncluttered composition.',
+    'Absolutely no words, letters, numbers, labels, logos or captions anywhere in the picture.',
+    young ? 'Gentle and reassuring for young children: nothing gory, frightening or upsetting.' : 'Honest about the facts but never gory or graphic.',
   ].join(' ')
 }
 
@@ -69,12 +71,13 @@ Lesson: "${lesson.title}"
 ${lessonText}
 
 Rules for the book's words:
-- 8 to 10 pages. One short, plain, concrete sentence per page, present tense, in the style of "This is Joey. This is Joey's house."
+- As many pages as the lesson needs to tell its main idea clearly — usually 8 to 14, never more than 16. One short, plain, concrete sentence per page, present tense, in the style of "This is Joey. This is Joey's house."
 - Only facts that are in the lesson above. No metaphors, jokes, sarcasm or anything ambiguous. Sentence length and vocabulary fit ${lesson.ageGroup}.
 - The pages follow the lesson's order and together tell its main idea, clearly.
 - No invented, named characters unless the lesson has them.
 
-For each page also write "scene": one or two sentences describing exactly what to draw for that page — concrete objects, setting and action, no text in the picture.
+For each page also write "scene": two or three sentences describing a realistic photograph that makes that page's fact obvious at a glance — the specific action, cause or comparison, not just the place. Example: for "Going down the mountain is more dangerous than going up." the scene is "Exhausted climbers clipped to a fixed rope carefully step down a steep, icy ridge near the summit of Mount Everest; a sheer drop falls away beside them and clouds are rolling in." Real places and real things only, no text in the picture.
+Avoid copyrighted or trademarked characters, logos and brands (e.g. superheroes, cartoon characters, company mascots) in scenes — show real people, objects or places that explain the idea instead.
 Also write "look": 2–3 sentences describing what stays the same on every page (any recurring people or animals with their exact appearance, the setting, and a color palette), so every picture matches.
 
 Reply with ONLY JSON:
@@ -87,7 +90,7 @@ Reply with ONLY JSON:
   const parsed = JSON.parse(json)
   const pages: DraftPage[] = (Array.isArray(parsed.pages) ? parsed.pages : [])
     .filter((p: unknown): p is DraftPage => !!p && typeof (p as DraftPage).caption === 'string')
-    .slice(0, 12)
+    .slice(0, 16)
     .map((p: DraftPage) => ({ caption: p.caption.trim(), scene: String(p.scene ?? p.caption).trim() }))
   if (pages.length < 3) throw new Error('The book came out too short — please try again.')
   return { title: String(parsed.title || lesson.title).trim(), look: String(parsed.look ?? '').trim(), pages }

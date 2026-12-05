@@ -66,7 +66,13 @@ export async function GET(req: NextRequest) {
 
   // 1. Finish a book that still has pages left to draw.
   const { data: books } = await supabase.from('books').select('id, lesson_id, pages').eq('practitioner_id', OWNER).not('lesson_id', 'is', null)
-  const unfinished = (books ?? []).find(b => (b.pages as AutoPage[] | null)?.some(p => !p.imageUrl && p.scene && (p.tries ?? 0) < MAX_TRIES))
+  // A book whose first picture failed twice can't go on (page 1 sets the
+  // style), so it waits for the practitioner — it must not block the rest.
+  const unfinished = (books ?? []).find(b => {
+    const pages = (b.pages as AutoPage[] | null) ?? []
+    if (pages[0] && !pages[0].imageUrl && (pages[0].tries ?? 0) >= MAX_TRIES) return false
+    return pages.some(p => !p.imageUrl && p.scene && (p.tries ?? 0) < MAX_TRIES)
+  })
   if (unfinished) {
     const r = await drawMissing(unfinished.id)
     return Response.json({ finished: unfinished.id, ...r })
