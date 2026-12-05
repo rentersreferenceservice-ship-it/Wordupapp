@@ -9,7 +9,8 @@ const READ_RATE = 0.85
 // Milliseconds per 'unit' (a letter, or the gap after a word) at that rate,
 // until this tablet's real speed has been measured.
 const DEFAULT_MS_PER_UNIT = 55
-const SPEED_KEY = `book-read-ms-per-unit-${READ_RATE}`
+const SPEED_KEY = `book-read-ms-per-unit-v2-${READ_RATE}`
+const LEAD_MS = 120
 
 // The words of a page, with where each one starts — so the word being
 // spoken can be lit up.
@@ -137,7 +138,8 @@ export default function BookViewer({ book }: { book: Book }) {
     // starts: each word gets time by its length, plus a pause after commas
     // and periods, at this tablet's measured speaking speed.
     const weight = (w: string) => w.replace(/[^\p{L}\p{N}]/gu, '').length + 1.5 + (/[.!?]["')]*$/.test(w) ? 5 : /[,;:]["')]*$/.test(w) ? 2.5 : 0)
-    const weights = words.map(w => weight(w.word))
+    // The last word has no pause after it — the voice just stops.
+    const weights = words.map((w, i) => (i === words.length - 1 ? w.word.replace(/[^\p{L}\p{N}]/gu, '').length + 1.5 : weight(w.word)))
     const total = weights.reduce((a, b) => a + b, 0)
     let unit = DEFAULT_MS_PER_UNIT
     try { const saved = parseFloat(localStorage.getItem(SPEED_KEY) ?? ''); if (saved >= 25 && saved <= 140) unit = saved } catch {}
@@ -154,7 +156,9 @@ export default function BookViewer({ book }: { book: Book }) {
         setLit(k)
         fallbackTimer.current = setTimeout(step, weights[k] * unit)
       }
-      fallbackTimer.current = setTimeout(step, weights[0] * unit)
+      // Light each word a moment early: the voice starts slightly before the
+      // tablet reports it, so the highlight should lead, never lag.
+      fallbackTimer.current = setTimeout(step, Math.max(0, weights[0] * unit - LEAD_MS))
     }
     u.onend = u.onerror = (e: SpeechSynthesisEvent) => {
       if (token !== readToken.current) return
