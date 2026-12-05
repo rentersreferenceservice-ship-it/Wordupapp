@@ -69,17 +69,20 @@ function PageCard({ book, index, lit = null, onRestart }: { book: Book; index: n
   const imageUrl = isCover ? book.coverImageUrl : page?.imageUrl
 
   return (
-    <div className="bg-white rounded-2xl shadow-2xl w-full h-full flex flex-col items-center justify-center p-4 overflow-hidden">
+    // The words always get the room they need; the picture fills what's left.
+    <div className="bg-white rounded-2xl shadow-2xl w-full h-full flex flex-col items-center p-4 overflow-hidden">
       {imageUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={imageUrl} alt={isCover ? book.title : `Page ${index}`} className={`max-w-full object-contain rounded-lg ${isCover ? 'max-h-[60%]' : 'max-h-[75%]'}`} draggable={false} />
+        <div className="flex-1 min-h-0 w-full flex items-center justify-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={imageUrl} alt={isCover ? book.title : `Page ${index}`} className="max-w-full max-h-full object-contain rounded-lg" draggable={false} />
+        </div>
       ) : !isCover ? (
-        <div className="text-gray-300 text-sm">No image</div>
-      ) : null}
+        <div className="flex-1 flex items-center text-gray-300 text-sm">No image</div>
+      ) : <div className="flex-1" />}
 
       {/* The cover always shows the title (with the cover picture above it, if there is one). */}
       {isCover && (
-        <div className="text-center mt-4 px-6">
+        <div className="shrink-0 text-center mt-4 px-4 sm:px-6">
           <h1 className={`text-gray-900 font-bold ${imageUrl ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'}`}><ReadAlong text={book.title} lit={lit} /></h1>
           {book.subtitle && <p className="text-gray-500 text-sm mt-1">{book.subtitle}</p>}
           {book.author && <p className="text-gray-400 text-xs mt-2">by {book.author}</p>}
@@ -87,8 +90,8 @@ function PageCard({ book, index, lit = null, onRestart }: { book: Book; index: n
       )}
 
       {!isCover && page?.caption && (
-        <div className="mt-4 px-6 max-w-lg text-center">
-          <p className="text-gray-900 text-xl leading-relaxed"><ReadAlong text={page.caption} lit={lit} /></p>
+        <div className="shrink-0 mt-3 px-2 sm:px-4 max-w-lg text-center">
+          <p className={`text-gray-900 leading-snug ${page.caption.length > 110 ? 'text-base sm:text-lg' : page.caption.length > 70 ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl'}`}><ReadAlong text={page.caption} lit={lit} /></p>
         </div>
       )}
     </div>
@@ -98,6 +101,10 @@ function PageCard({ book, index, lit = null, onRestart }: { book: Book; index: n
 export default function BookViewer({ book }: { book: Book }) {
   const totalSlides = book.pages.length + 2 // cover + pages + The End
   const [index, setIndex] = useState(0)
+  useEffect(() => {
+    const n = parseInt(new URLSearchParams(window.location.search).get('page') ?? '', 10)
+    if (n > 0 && n <= book.pages.length + 2) setIndex(n - 1)
+  }, [book.pages.length])
   const [flip, setFlip] = useState<{ fromIndex: number; dir: 'next' | 'prev'; animate: boolean } | null>(null)
   const [showHomeScreenTip, setShowHomeScreenTip] = useState(false)
   const [isIOS, setIsIOS] = useState(false)
