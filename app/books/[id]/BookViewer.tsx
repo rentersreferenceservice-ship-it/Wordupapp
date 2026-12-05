@@ -224,19 +224,21 @@ export default function BookViewer({ book }: { book: Book }) {
       <button aria-label="Next page" onClick={next} className="absolute right-0 top-0 h-full w-1/3 z-0" />
 
       {/* Visible controls */}
-      {/* Bottom bar, below the page: arrows, page number, and Read to me
-          (the speller chooses; nothing plays on its own). */}
-      <div className="absolute bottom-4 left-0 right-0 flex items-center justify-center gap-3 z-10">
-        <button onClick={prev} disabled={index === 0} aria-label="Previous page" className="bg-white/15 text-white w-11 h-11 rounded-full text-xl disabled:opacity-30">‹</button>
+      {/* Bottom bar, below the page — never over the picture or the words:
+          Back, Read to me (the speller chooses; nothing plays on its own), Next. */}
+      <div className="absolute bottom-3 left-0 right-0 flex items-center justify-center gap-2 sm:gap-3 z-10 px-2">
+        <button onClick={prev} disabled={index === 0} aria-label="Previous page"
+          className="bg-[#fdf9f4] text-[#2a1f17] border-2 border-[#a08060] px-4 sm:px-5 py-2.5 rounded-full text-base sm:text-lg font-bold disabled:opacity-30">‹ Back</button>
         {canRead && pageText(book, index).trim() ? (
           <button type="button" onClick={readPage}
-            className={`px-6 py-2.5 rounded-full text-lg font-bold shadow-lg border-2 ${reading ? 'bg-[#fdf9f4] text-[#2a1f17] border-[#C9A435]' : 'bg-[#C9A435] text-[#2a1f17] border-[#ab8b2d]'}`}>
+            className={`px-4 sm:px-6 py-2.5 rounded-full text-base sm:text-lg font-bold shadow-lg border-2 ${reading ? 'bg-[#fdf9f4] text-[#2a1f17] border-[#C9A435]' : 'bg-[#C9A435] text-[#2a1f17] border-[#ab8b2d]'}`}>
             {reading ? '⏹ Stop' : '🔊 Read to me'}
           </button>
         ) : null}
-        <span className="text-white/60 text-xs w-10 text-center">{index + 1} / {totalSlides}</span>
-        <button onClick={next} disabled={index === totalSlides - 1} aria-label="Next page" className="bg-white/15 text-white w-11 h-11 rounded-full text-xl disabled:opacity-30">›</button>
+        <button onClick={next} disabled={index === totalSlides - 1} aria-label="Next page"
+          className="bg-[#2a1f17] text-[#fdf9f4] border-2 border-[#2a1f17] px-4 sm:px-5 py-2.5 rounded-full text-base sm:text-lg font-bold disabled:opacity-30">Next ›</button>
       </div>
+      <span className="absolute top-4 left-4 text-white/60 text-xs z-10">Page {index + 1} of {totalSlides}</span>
 
       <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
         <button onClick={() => setShowHomeScreenTip(true)} className="bg-white/10 text-white px-3 py-1.5 rounded-full text-xs">📲 Home Screen</button>
