@@ -191,8 +191,8 @@ export default function BookViewer({ book }: { book: Book }) {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="w-full h-screen flex items-center justify-center p-4 sm:p-10" style={{ perspective: '1800px' }}>
-        <div className="relative w-full max-w-xl" style={{ aspectRatio: '3 / 4' }}>
+      <div className="w-full h-[100dvh] flex items-center justify-center px-4 pt-14 pb-24 sm:px-10" style={{ perspective: '1800px' }}>
+        <div className="relative" style={{ aspectRatio: '3 / 4', height: 'min(100%, calc((100vw - 2rem) * 4 / 3), 52rem)' }}>
           {/* Current page — always flat underneath */}
           <div className="absolute inset-0">
             <PageCard book={book} index={index} lit={lit} />
@@ -223,21 +223,19 @@ export default function BookViewer({ book }: { book: Book }) {
       <button aria-label="Previous page" onClick={prev} className="absolute left-0 top-0 h-full w-1/3 z-0" />
       <button aria-label="Next page" onClick={next} className="absolute right-0 top-0 h-full w-1/3 z-0" />
 
-      {/* Read to me — the speller chooses; nothing plays on its own. */}
-      {canRead && pageText(book, index).trim() && (
-        <div className="absolute bottom-16 left-0 right-0 flex justify-center z-10 pointer-events-none">
+      {/* Visible controls */}
+      {/* Bottom bar, below the page: arrows, page number, and Read to me
+          (the speller chooses; nothing plays on its own). */}
+      <div className="absolute bottom-4 left-0 right-0 flex items-center justify-center gap-3 z-10">
+        <button onClick={prev} disabled={index === 0} aria-label="Previous page" className="bg-white/15 text-white w-11 h-11 rounded-full text-xl disabled:opacity-30">‹</button>
+        {canRead && pageText(book, index).trim() ? (
           <button type="button" onClick={readPage}
-            className={`pointer-events-auto px-6 py-3 rounded-full text-lg font-bold shadow-lg border-2 ${reading ? 'bg-[#fdf9f4] text-[#2a1f17] border-[#C9A435]' : 'bg-[#C9A435] text-[#2a1f17] border-[#ab8b2d]'}`}>
+            className={`px-6 py-2.5 rounded-full text-lg font-bold shadow-lg border-2 ${reading ? 'bg-[#fdf9f4] text-[#2a1f17] border-[#C9A435]' : 'bg-[#C9A435] text-[#2a1f17] border-[#ab8b2d]'}`}>
             {reading ? '⏹ Stop' : '🔊 Read to me'}
           </button>
-        </div>
-      )}
-
-      {/* Visible controls */}
-      <div className="absolute bottom-4 left-0 right-0 flex items-center justify-center gap-4 z-10">
-        <button onClick={prev} disabled={index === 0} className="bg-white/10 text-white px-3 py-2 rounded-full text-sm disabled:opacity-30">‹</button>
-        <span className="text-white/50 text-xs">{index + 1} / {totalSlides}</span>
-        <button onClick={next} disabled={index === totalSlides - 1} className="bg-white/10 text-white px-3 py-2 rounded-full text-sm disabled:opacity-30">›</button>
+        ) : null}
+        <span className="text-white/60 text-xs w-10 text-center">{index + 1} / {totalSlides}</span>
+        <button onClick={next} disabled={index === totalSlides - 1} aria-label="Next page" className="bg-white/15 text-white w-11 h-11 rounded-full text-xl disabled:opacity-30">›</button>
       </div>
 
       <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
