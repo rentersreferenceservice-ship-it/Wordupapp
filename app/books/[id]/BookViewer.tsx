@@ -4,8 +4,39 @@ import { useState, useRef, useEffect } from 'react'
 import type { Book } from '@/lib/bookStore'
 
 const FLIP_MS = 480
+// A little slower than everyday speech, so eyes can follow each word.
+const READ_RATE = 0.85
 
-function PageCard({ book, index }: { book: Book; index: number }) {
+// The words of a page, with where each one starts — so the word being
+// spoken can be lit up.
+function splitWords(text: string): { word: string; start: number }[] {
+  const out: { word: string; start: number }[] = []
+  const re = /\S+/g
+  let m: RegExpExecArray | null
+  while ((m = re.exec(text))) out.push({ word: m[0], start: m.index })
+  return out
+}
+
+function pageText(book: Book, index: number): string {
+  return index === 0 ? book.title : book.pages[index - 1]?.caption ?? ''
+}
+
+// Each word as its own piece, with the one being read lit up in gold.
+function ReadAlong({ text, lit }: { text: string; lit: number | null }) {
+  const words = splitWords(text)
+  return (
+    <>
+      {words.map((w, i) => (
+        <span key={i}>
+          <span className={`rounded px-0.5 transition-colors duration-100 ${lit === i ? 'bg-[#C9A435] text-[#2a1f17]' : ''}`}>{w.word}</span>
+          {i < words.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </>
+  )
+}
+
+function PageCard({ book, index, lit = null }: { book: Book; index: number; lit?: number | null }) {
   const isCover = index === 0
   const page = isCover ? null : book.pages[index - 1]
   const imageUrl = isCover ? book.coverImageUrl : page?.imageUrl
@@ -22,7 +53,7 @@ function PageCard({ book, index }: { book: Book; index: number }) {
       {/* The cover always shows the title (with the cover picture above it, if there is one). */}
       {isCover && (
         <div className="text-center mt-4 px-6">
-          <h1 className={`text-gray-900 font-bold ${imageUrl ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'}`}>{book.title}</h1>
+          <h1 className={`text-gray-900 font-bold ${imageUrl ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'}`}><ReadAlong text={book.title} lit={lit} /></h1>
           {book.subtitle && <p className="text-gray-500 text-sm mt-1">{book.subtitle}</p>}
           {book.author && <p className="text-gray-400 text-xs mt-2">by {book.author}</p>}
         </div>
@@ -30,7 +61,7 @@ function PageCard({ book, index }: { book: Book; index: number }) {
 
       {!isCover && page?.caption && (
         <div className="mt-4 px-6 max-w-lg text-center">
-          <p className="text-gray-900 text-lg">{page.caption}</p>
+          <p className="text-gray-900 text-xl leading-relaxed"><ReadAlong text={page.caption} lit={lit} /></p>
         </div>
       )}
     </div>
@@ -44,6 +75,68 @@ export default function BookViewer({ book }: { book: Book }) {
   const [showHomeScreenTip, setShowHomeScreenTip] = useState(false)
   const [isIOS, setIsIOS] = useState(false)
   const touchStartX = useRef<number | null>(null)
+  // Read to me: the tablet's own voice (the same one used for spelling).
+  const [reading, setReading] = useState(false)
+  const [lit, setLit] = useState<number | null>(null)
+  const [canRead, setCanRead] = useState(false)
+  const readToken = useRef(0)
+  const fallbackTimer = useRef<ReturnType<typeof setInterval> | null>(null)
+
+  useEffect(() => { setCanRead(typeof window !== 'undefined' && !!window.speechSynthesis) }, [])
+
+  function stopReading() {
+    readToken.current++
+    if (fallbackTimer.current) { clearInterval(fallbackTimer.current); fallbackTimer.current = null }
+    try { window.speechSynthesis?.cancel() } catch {}
+    setReading(false)
+    setLit(null)
+  }
+
+  function readPage() {
+    if (reading) { stopReading(); return }
+    const text = pageText(book, index).trim()
+    if (!text || !window.speechSynthesis) return
+    stopReading()
+    const token = ++readToken.current
+    const words = splitWords(text)
+    const u = new SpeechSynthesisUtterance(text)
+    u.rate = READ_RATE
+    let gotBoundary = false
+    u.onboundary = (e: SpeechSynthesisEvent) => {
+      if (token !== readToken.current || (e.name && e.name !== 'word')) return
+      gotBoundary = true
+      if (fallbackTimer.current) { clearInterval(fallbackTimer.current); fallbackTimer.current = null }
+      let k = 0
+      for (let i = 0; i < words.length; i++) if (words[i].start <= e.charIndex) k = i
+      setLit(k)
+    }
+    u.onstart = () => {
+      if (token !== readToken.current) return
+      setLit(0)
+      // Some tablets never say which word they're on; then step through the
+      // words at about the speaking pace instead.
+      setTimeout(() => {
+        if (gotBoundary || token !== readToken.current) return
+        let k = 0
+        fallbackTimer.current = setInterval(() => {
+          k++
+          if (k >= words.length) { if (fallbackTimer.current) clearInterval(fallbackTimer.current); fallbackTimer.current = null; return }
+          setLit(k)
+        }, 430 / READ_RATE)
+      }, 700)
+    }
+    u.onend = u.onerror = () => {
+      if (token !== readToken.current) return
+      if (fallbackTimer.current) { clearInterval(fallbackTimer.current); fallbackTimer.current = null }
+      setReading(false)
+      setLit(null)
+    }
+    setReading(true)
+    window.speechSynthesis.speak(u)
+  }
+
+  // Stop reading when the page turns or the book closes.
+  useEffect(() => stopReading, [index]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     setIsIOS(/iphone|ipad|ipod/i.test(navigator.userAgent))
@@ -51,6 +144,7 @@ export default function BookViewer({ book }: { book: Book }) {
 
   function goTo(newIndex: number, dir: 'next' | 'prev') {
     if (flip || newIndex < 0 || newIndex > totalSlides - 1) return
+    stopReading()
     setFlip({ fromIndex: index, dir, animate: false })
     setIndex(newIndex)
     // Start the flip on the next frame so the initial (unrotated) state paints first.
@@ -101,7 +195,7 @@ export default function BookViewer({ book }: { book: Book }) {
         <div className="relative w-full max-w-xl" style={{ aspectRatio: '3 / 4' }}>
           {/* Current page — always flat underneath */}
           <div className="absolute inset-0">
-            <PageCard book={book} index={index} />
+            <PageCard book={book} index={index} lit={lit} />
           </div>
 
           {/* The outgoing page, flipping away to reveal the current one */}
@@ -128,6 +222,16 @@ export default function BookViewer({ book }: { book: Book }) {
       {/* Tap zones for navigation */}
       <button aria-label="Previous page" onClick={prev} className="absolute left-0 top-0 h-full w-1/3 z-0" />
       <button aria-label="Next page" onClick={next} className="absolute right-0 top-0 h-full w-1/3 z-0" />
+
+      {/* Read to me — the speller chooses; nothing plays on its own. */}
+      {canRead && pageText(book, index).trim() && (
+        <div className="absolute bottom-16 left-0 right-0 flex justify-center z-10 pointer-events-none">
+          <button type="button" onClick={readPage}
+            className={`pointer-events-auto px-6 py-3 rounded-full text-lg font-bold shadow-lg border-2 ${reading ? 'bg-[#fdf9f4] text-[#2a1f17] border-[#C9A435]' : 'bg-[#C9A435] text-[#2a1f17] border-[#ab8b2d]'}`}>
+            {reading ? '⏹ Stop' : '🔊 Read to me'}
+          </button>
+        </div>
+      )}
 
       {/* Visible controls */}
       <div className="absolute bottom-4 left-0 right-0 flex items-center justify-center gap-4 z-10">
