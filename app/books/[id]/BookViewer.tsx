@@ -6,6 +6,10 @@ import type { Book } from '@/lib/bookStore'
 const FLIP_MS = 480
 // A little slower than everyday speech, so eyes can follow each word.
 const READ_RATE = 0.85
+// Milliseconds per 'unit' (a letter, or the gap after a word) at that rate,
+// until this tablet's real speed has been measured.
+const DEFAULT_MS_PER_UNIT = 55
+const SPEED_KEY = `book-read-ms-per-unit-${READ_RATE}`
 
 // The words of a page, with where each one starts — so the word being
 // spoken can be lit up.
@@ -98,13 +102,13 @@ export default function BookViewer({ book }: { book: Book }) {
   const [lit, setLit] = useState<number | null>(null)
   const [canRead, setCanRead] = useState(false)
   const readToken = useRef(0)
-  const fallbackTimer = useRef<ReturnType<typeof setInterval> | null>(null)
+  const fallbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => { setCanRead(typeof window !== 'undefined' && !!window.speechSynthesis) }, [])
 
   function stopReading() {
     readToken.current++
-    if (fallbackTimer.current) { clearInterval(fallbackTimer.current); fallbackTimer.current = null }
+    if (fallbackTimer.current) { clearTimeout(fallbackTimer.current); fallbackTimer.current = null }
     try { window.speechSynthesis?.cancel() } catch {}
     setReading(false)
     setLit(null)
@@ -123,29 +127,45 @@ export default function BookViewer({ book }: { book: Book }) {
     u.onboundary = (e: SpeechSynthesisEvent) => {
       if (token !== readToken.current || (e.name && e.name !== 'word')) return
       gotBoundary = true
-      if (fallbackTimer.current) { clearInterval(fallbackTimer.current); fallbackTimer.current = null }
+      if (fallbackTimer.current) { clearTimeout(fallbackTimer.current); fallbackTimer.current = null }
       let k = 0
       for (let i = 0; i < words.length; i++) if (words[i].start <= e.charIndex) k = i
       setLit(k)
     }
+    // Most tablets say which word they're on (onboundary above). If this one
+    // doesn't, step through the words ourselves from the moment the voice
+    // starts: each word gets time by its length, plus a pause after commas
+    // and periods, at this tablet's measured speaking speed.
+    const weight = (w: string) => w.replace(/[^\p{L}\p{N}]/gu, '').length + 1.5 + (/[.!?]["')]*$/.test(w) ? 5 : /[,;:]["')]*$/.test(w) ? 2.5 : 0)
+    const weights = words.map(w => weight(w.word))
+    const total = weights.reduce((a, b) => a + b, 0)
+    let unit = DEFAULT_MS_PER_UNIT
+    try { const saved = parseFloat(localStorage.getItem(SPEED_KEY) ?? ''); if (saved >= 25 && saved <= 140) unit = saved } catch {}
+    let startedAt = 0
     u.onstart = () => {
       if (token !== readToken.current) return
+      startedAt = performance.now()
       setLit(0)
-      // Some tablets never say which word they're on; then step through the
-      // words at about the speaking pace instead.
-      setTimeout(() => {
+      let k = 0
+      const step = () => {
         if (gotBoundary || token !== readToken.current) return
-        let k = 0
-        fallbackTimer.current = setInterval(() => {
-          k++
-          if (k >= words.length) { if (fallbackTimer.current) clearInterval(fallbackTimer.current); fallbackTimer.current = null; return }
-          setLit(k)
-        }, 430 / READ_RATE)
-      }, 700)
+        k++
+        if (k >= words.length) return
+        setLit(k)
+        fallbackTimer.current = setTimeout(step, weights[k] * unit)
+      }
+      fallbackTimer.current = setTimeout(step, weights[0] * unit)
     }
-    u.onend = u.onerror = () => {
+    u.onend = u.onerror = (e: SpeechSynthesisEvent) => {
       if (token !== readToken.current) return
-      if (fallbackTimer.current) { clearInterval(fallbackTimer.current); fallbackTimer.current = null }
+      if (fallbackTimer.current) { clearTimeout(fallbackTimer.current); fallbackTimer.current = null }
+      // Learn this tablet's real speed for next time (only from a full reading).
+      if (e.type === 'end' && startedAt && words.length >= 3) {
+        const measured = (performance.now() - startedAt) / total
+        if (measured >= 25 && measured <= 140) {
+          try { localStorage.setItem(SPEED_KEY, String(Math.round((unit + measured * 2) / 3))) } catch {}
+        }
+      }
       setReading(false)
       setLit(null)
     }
