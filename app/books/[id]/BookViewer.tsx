@@ -187,7 +187,7 @@ export default function BookViewer({ book }: { book: Book }) {
 
   return (
     <div
-      className="min-h-screen bg-stone-800 flex flex-col items-center justify-center relative select-none overflow-hidden"
+      className="h-[100dvh] bg-stone-800 flex flex-col items-center justify-center relative select-none overflow-hidden"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -226,7 +226,7 @@ export default function BookViewer({ book }: { book: Book }) {
       {/* Visible controls */}
       {/* Bottom bar, below the page — never over the picture or the words:
           Back, Read to me (the speller chooses; nothing plays on its own), Next. */}
-      <div className="absolute bottom-3 left-0 right-0 flex items-center justify-center gap-2 sm:gap-3 z-10 px-2">
+      <div className="fixed left-0 right-0 bottom-0 flex items-center justify-center gap-2 sm:gap-3 z-20 px-2 pt-2" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
         <button onClick={prev} disabled={index === 0} aria-label="Previous page"
           className="bg-[#fdf9f4] text-[#2a1f17] border-2 border-[#a08060] px-4 sm:px-5 py-2.5 rounded-full text-base sm:text-lg font-bold disabled:opacity-30">‹ Back</button>
         {canRead && pageText(book, index).trim() ? (
@@ -238,9 +238,9 @@ export default function BookViewer({ book }: { book: Book }) {
         <button onClick={next} disabled={index === totalSlides - 1} aria-label="Next page"
           className="bg-[#2a1f17] text-[#fdf9f4] border-2 border-[#2a1f17] px-4 sm:px-5 py-2.5 rounded-full text-base sm:text-lg font-bold disabled:opacity-30">Next ›</button>
       </div>
-      <span className="absolute top-4 left-4 text-white/60 text-xs z-10">Page {index + 1} of {totalSlides}</span>
+      <span className="fixed top-4 left-4 text-white/60 text-xs z-20">Page {index + 1} of {totalSlides}</span>
 
-      <div className="absolute top-4 right-4 flex items-center gap-2 z-10">
+      <div className="fixed top-4 right-4 flex items-center gap-2 z-20">
         <button onClick={() => setShowHomeScreenTip(true)} className="bg-white/10 text-white px-3 py-1.5 rounded-full text-xs">📲 Home Screen</button>
         <button onClick={toggleFullscreen} className="bg-white/10 text-white px-3 py-1.5 rounded-full text-xs">⛶ Fullscreen</button>
       </div>

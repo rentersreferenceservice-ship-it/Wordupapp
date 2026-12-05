@@ -1,10 +1,11 @@
 import { auth } from '@clerk/nextjs/server'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { getBook } from '@/lib/bookStore'
 import BookViewer from './BookViewer'
 import AddToTablet from './AddToTablet'
 
 export const dynamic = 'force-dynamic'
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params

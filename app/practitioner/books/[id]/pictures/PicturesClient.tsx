@@ -18,6 +18,7 @@ export default function PicturesClient({ book, auto }: { book: Book; auto: boole
   const [running, setRunning] = useState(false)
   const [shared, setShared] = useState(book.visibility !== 'private')
   const [sharing, setSharing] = useState(false)
+  const [redoing, setRedoing] = useState(false)
   const saveChain = useRef(Promise.resolve())
   const started = useRef(false)
 
@@ -84,6 +85,28 @@ export default function PicturesClient({ book, auto }: { book: Book; auto: boole
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [auto])
 
+  // Keep the sentences, write realistic picture descriptions, redraw every page.
+  async function redoRealistic() {
+    if (running || redoing) return
+    if (!confirm('Redraw every page of this book as realistic, photo-style pictures? The sentences stay the same. (About 40¢.)')) return
+    setRedoing(true)
+    try {
+      const res = await fetch(`/api/practitioner/books/${book.id}/realistic`, { method: 'POST' })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !Array.isArray(data.pages)) throw new Error(data.error || 'Could not redo the book — please try again.')
+      pagesRef.current = data.pages
+      setPages(data.pages)
+      setStatus(data.pages.map(() => 'idle'))
+      setErrors({})
+    } catch (e) {
+      alert((e as Error).message)
+      setRedoing(false)
+      return
+    }
+    setRedoing(false)
+    await drawMissing()
+  }
+
   async function share() {
     setSharing(true)
     await saveChain.current
@@ -114,7 +137,13 @@ export default function PicturesClient({ book, auto }: { book: Book; auto: boole
           </button>
         )}
         {shared && <span className="text-sm font-semibold text-[#5a4a3a] self-center">✓ Shared — families see it on the lesson and in its transcripts.</span>}
-        <a href={`/books/${book.id}`} target="_blank" rel="noopener noreferrer" className="border-2 border-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-semibold">👀 Preview the book</a>
+        <a href={`/books/${book.id}`} target="_blank" rel="noopener noreferrer" className="border-2 border-[#a08060] bg-[#fdf9f4] text-[#2a1f17] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#f0ede8]">👀 Preview the book</a>
+        {!running && (
+          <button type="button" onClick={redoRealistic} disabled={redoing}
+            className="border-2 border-[#ab8b2d] bg-[#C9A435] text-[#2a1f17] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#d4b14a] disabled:opacity-60">
+            {redoing ? '📸 Writing new picture descriptions…' : '📸 Redo in realistic style'}
+          </button>
+        )}
         <Link href={`/practitioner/books/${book.id}/edit`} className="text-sm text-[#8a7060] underline self-center">More settings</Link>
       </div>
 

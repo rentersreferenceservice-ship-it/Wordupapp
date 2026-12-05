@@ -154,3 +154,30 @@ export async function drawBookPage(opts: {
   if (error) throw new PictureError(`Could not save the picture: ${error.message}`)
   return supabase.storage.from('book-images').getPublicUrl(path).data.publicUrl
 }
+
+/** For redoing an existing book in the realistic style: keeps its sentences,
+ *  writes new realistic picture descriptions (and a shared "look") for them. */
+export async function writeRealisticScenes(lesson: { title: string; ageGroup: string; hunks: { text: string }[] } | null, bookTitle: string, captions: string[]): Promise<{ look: string; scenes: string[] }> {
+  const client = new Anthropic()
+  const context = lesson ? lesson.hunks.map(h => h.text.replace(/\([^)]*\)/g, '')).join('\n\n').slice(0, 12000) : ''
+  const message = await client.messages.create({
+    model: 'claude-sonnet-5-5',
+    max_tokens: 16000,
+    messages: [{
+      role: 'user',
+      content: `A picture flip book called "${bookTitle}" has these pages (one sentence each):
+${captions.map((c, i) => `${i + 1}. ${c}`).join('\n')}
+${context ? `\nIt goes with this lesson, for facts and context:\n${context}\n` : ''}
+For EACH page write "scene": two or three sentences describing a realistic photograph that makes that page's fact obvious at a glance — the specific action, cause or comparison, not just the place. Example: for "Going down the mountain is more dangerous than going up." the scene is "Exhausted climbers clipped to a fixed rope carefully step down a steep, icy ridge near the summit of Mount Everest; a sheer drop falls away beside them and clouds are rolling in." Real places and real things only, no text in the picture. Avoid copyrighted or trademarked characters, logos and brands.
+Also write "look": 2–3 sentences on what stays the same on every page (any recurring people or animals with their exact appearance, the setting, the light), so every photo matches.
+
+Reply with ONLY JSON: {"look":"...","scenes":["...", ...]} with exactly ${captions.length} scenes, in page order.`,
+    }],
+  })
+  const text = message.content.filter((b): b is Anthropic.TextBlock => b.type === 'text').map(b => b.text).join('')
+  const json = firstJson(text)
+  if (!json) throw new Error('Could not write the new picture descriptions — please try again.')
+  const parsed = JSON.parse(json)
+  const scenes: string[] = Array.isArray(parsed.scenes) ? parsed.scenes.map((x: unknown) => String(x ?? '')) : []
+  return { look: String(parsed.look ?? ''), scenes: captions.map((c, i) => scenes[i]?.trim() || c) }
+}
