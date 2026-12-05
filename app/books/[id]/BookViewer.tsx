@@ -17,8 +17,12 @@ function splitWords(text: string): { word: string; start: number }[] {
   return out
 }
 
+// Slides: the cover, each page, then a "The End" page.
+const END_TEXT = 'The End'
 function pageText(book: Book, index: number): string {
-  return index === 0 ? book.title : book.pages[index - 1]?.caption ?? ''
+  if (index === 0) return book.title
+  if (index === book.pages.length + 1) return END_TEXT
+  return book.pages[index - 1]?.caption ?? ''
 }
 
 // Each word as its own piece, with the one being read lit up in gold.
@@ -36,7 +40,21 @@ function ReadAlong({ text, lit }: { text: string; lit: number | null }) {
   )
 }
 
-function PageCard({ book, index, lit = null }: { book: Book; index: number; lit?: number | null }) {
+function PageCard({ book, index, lit = null, onRestart }: { book: Book; index: number; lit?: number | null; onRestart?: () => void }) {
+  // The last slide: a clear ending, so the book doesn't just stop.
+  if (index === book.pages.length + 1) {
+    return (
+      <div className="bg-white rounded-2xl shadow-2xl w-full h-full flex flex-col items-center justify-center p-6 overflow-hidden text-center">
+        <p className="text-6xl mb-4">⭐</p>
+        <h2 className="text-4xl sm:text-5xl font-bold text-[#2a1f17]"><ReadAlong text={END_TEXT} lit={lit} /></h2>
+        <p className="text-[#8a7060] text-lg mt-3">{book.title}</p>
+        {onRestart && (
+          <button type="button" onClick={onRestart}
+            className="relative z-30 mt-8 bg-[#C9A435] text-[#2a1f17] border-2 border-[#ab8b2d] px-6 py-3 rounded-full text-lg font-bold">↺ Read it again</button>
+        )}
+      </div>
+    )
+  }
   const isCover = index === 0
   const page = isCover ? null : book.pages[index - 1]
   const imageUrl = isCover ? book.coverImageUrl : page?.imageUrl
@@ -69,7 +87,7 @@ function PageCard({ book, index, lit = null }: { book: Book; index: number; lit?
 }
 
 export default function BookViewer({ book }: { book: Book }) {
-  const totalSlides = 1 + book.pages.length
+  const totalSlides = book.pages.length + 2 // cover + pages + The End
   const [index, setIndex] = useState(0)
   const [flip, setFlip] = useState<{ fromIndex: number; dir: 'next' | 'prev'; animate: boolean } | null>(null)
   const [showHomeScreenTip, setShowHomeScreenTip] = useState(false)
@@ -195,7 +213,7 @@ export default function BookViewer({ book }: { book: Book }) {
         <div className="relative" style={{ aspectRatio: '3 / 4', height: 'min(100%, calc((100vw - 2rem) * 4 / 3), 52rem)' }}>
           {/* Current page — always flat underneath */}
           <div className="absolute inset-0">
-            <PageCard book={book} index={index} lit={lit} />
+            <PageCard book={book} index={index} lit={lit} onRestart={() => goTo(0, 'prev')} />
           </div>
 
           {/* The outgoing page, flipping away to reveal the current one */}
