@@ -11,6 +11,10 @@ const READ_RATE = 0.85
 const DEFAULT_MS_PER_UNIT = 55
 const SPEED_KEY = `book-read-ms-per-unit-v2-${READ_RATE}`
 const LEAD_MS = 120
+// Word-by-word reading (tablets that don't report words) is a touch quicker,
+// since each word is spoken on its own.
+const WORD_RATE = 0.95
+const BOUNDARY_KEY = 'book-tts-reports-words'
 
 // The words of a page, with where each one starts — so the word being
 // spoken can be lit up.
@@ -122,6 +126,32 @@ export default function BookViewer({ book }: { book: Book }) {
     stopReading()
     const token = ++readToken.current
     const words = splitWords(text)
+
+    // Tablets that don't report which word they're saying (most Android
+    // tablets): speak one word at a time, lighting each word exactly as it's
+    // said — it can never drift. Tablets that do report words (most iPads)
+    // read smoothly with the highlight following the voice.
+    let reports: string | null = null
+    try { reports = localStorage.getItem(BOUNDARY_KEY) } catch {}
+    const wordByWord = reports === '0' || (reports === null && /Android/i.test(navigator.userAgent))
+    if (wordByWord) {
+      setReading(true)
+      words.forEach((w, i) => {
+        const wu = new SpeechSynthesisUtterance(w.word)
+        wu.rate = WORD_RATE
+        wu.onstart = () => { if (token === readToken.current) setLit(i) }
+        if (i === words.length - 1) {
+          wu.onend = wu.onerror = () => {
+            if (token !== readToken.current) return
+            setReading(false)
+            setLit(null)
+          }
+        }
+        window.speechSynthesis.speak(wu)
+      })
+      return
+    }
+
     const u = new SpeechSynthesisUtterance(text)
     u.rate = READ_RATE
     let gotBoundary = false
@@ -164,6 +194,8 @@ export default function BookViewer({ book }: { book: Book }) {
       if (token !== readToken.current) return
       if (fallbackTimer.current) { clearTimeout(fallbackTimer.current); fallbackTimer.current = null }
       // Learn this tablet's real speed for next time (only from a full reading).
+      // Remember whether this tablet reports words, so the next page uses the right way.
+      if (e.type === 'end' && words.length >= 3) { try { localStorage.setItem(BOUNDARY_KEY, gotBoundary ? '1' : '0') } catch {} }
       if (e.type === 'end' && startedAt && words.length >= 3) {
         const measured = (performance.now() - startedAt) / total
         if (measured >= 25 && measured <= 140) {
