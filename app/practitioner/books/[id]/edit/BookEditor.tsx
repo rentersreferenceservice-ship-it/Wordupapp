@@ -243,6 +243,11 @@ export default function BookEditor({ book, lessons }: { book: Book; lessons: { i
             </p>
           </div>
 
+          <div className="flex gap-2 flex-wrap">
+            <a href={`/books/${book.id}`} target="_blank" rel="noopener noreferrer" className="bg-[#fdf9f4] text-[#2a1f17] border-2 border-[#a08060] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#f0ede8]">👀 Preview the book</a>
+            {book.pages.some(p => p.scene) && <a href={`/practitioner/books/${book.id}/pictures`} className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a]">🎨 Pictures &amp; redraw</a>}
+          </div>
+
           <div className="pt-2">
             <label className="block text-sm font-medium text-gray-700 mb-2">Visibility</label>
             <div className="flex gap-2">

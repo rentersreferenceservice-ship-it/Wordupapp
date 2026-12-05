@@ -1,6 +1,7 @@
 ﻿import { notFound, redirect } from 'next/navigation'
 import OmbreRow from '@/app/components/OmbreRow'
 import LessonFlipBooks from '@/app/components/LessonFlipBooks'
+import DraftFlipBooks from './DraftFlipBooks'
 import MakeBookButton from './MakeBookButton'
 import { getLesson } from '@/lib/lessonStore'
 import { auth } from '@clerk/nextjs/server'
@@ -84,6 +85,7 @@ export default async function PractitionerLessonPage({ params }: { params: Promi
         <h1 className="text-2xl font-bold text-center mb-1">{lesson.title}</h1>
         {lesson.author && <p className="text-center text-[9pt] text-gray-500 mb-1">By {lesson.author}</p>}
         <LessonFlipBooks lessonId={id} />
+        <DraftFlipBooks lessonId={id} practitionerId={userId} />
 
         {lesson.hashtags?.length > 0 && (
           <p className="text-center text-sm text-[#8a7060] mb-8">
