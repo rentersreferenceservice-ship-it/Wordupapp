@@ -1,13 +1,18 @@
 import type { Metadata } from 'next'
 import TabletConnectionProvider from '@/app/components/TabletConnectionProvider'
 import MotorPlanningLibrary from './MotorPlanningLibrary'
+import { hasFullAccess } from '@/lib/access'
+import { SubscribeBanner } from '@/app/components/SubscribeNudge'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Motor Planning Exercises | Word Up',
   description: 'Upper-body motor planning exercises for spellers — torso, shoulder, arm, wrist and pointer finger — plus a pre-session warm-up and Reach & Poke.',
 }
 
-export default function MotorPlanningPage() {
+export default async function MotorPlanningPage() {
+  const fullAccess = await hasFullAccess()
   // relative z-10 + white: sit above the site's fixed background lettering
   return (
     <main className="relative z-10 min-h-screen bg-white px-4 py-8">
@@ -17,8 +22,9 @@ export default function MotorPlanningPage() {
           Upper-body exercises for pointing to letters, working from the middle out: a steady torso and shoulder let the arm reach
           with control, so the wrist stays steady and the pointer finger can work on its own. Almost everything can be done seated.
         </p>
+        {!fullAccess && <SubscribeBanner freeName="Chase It" />}
         <TabletConnectionProvider>
-          <MotorPlanningLibrary />
+          <MotorPlanningLibrary fullAccess={fullAccess} />
         </TabletConnectionProvider>
       </div>
     </main>

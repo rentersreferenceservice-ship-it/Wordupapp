@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { LockedButton } from '@/app/components/SubscribeNudge'
 import OmbreRow from '@/app/components/OmbreRow'
 import { createPortal } from 'react-dom'
 import { MOTOR_EXERCISES, MOTOR_GROUPS, WARM_UP, type MotorExercise } from '@/lib/motorPlanning'
@@ -117,7 +118,7 @@ function WarmUp({ onClose }: { onClose: () => void }) {
   )
 }
 
-function ReachPokeCard() {
+function ReachPokeCard({ locked = false }: { locked?: boolean }) {
   const tablet = useTabletConnection()
   const [layout, setLayout] = useState<'three' | 'alphabet' | 'keyboard'>('three')
   const [count, setCount] = useState(10)
@@ -132,13 +133,13 @@ function ReachPokeCard() {
           <p className="font-bold text-gray-900">🎯 Reach &amp; Poke</p>
           <p className="text-sm text-gray-600">A letter lights up on a letterboard layout — reach and poke it with a pointer finger. Each new letter is far from the last, so every poke is a real reach.</p>
         </div>
-        <div className="flex gap-2">
+        {locked ? <LockedButton /> : (        <div className="flex gap-2">
           <button data-ombre type="button" onClick={() => setPlaying(true)} className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a]">▶ Play here</button>
           {tablet.code && (
             <button type="button" onClick={() => { tablet.sendGame(game); setSent(true); setTimeout(() => setSent(false), 1500) }}
               className="bg-white text-[#5a4a3a] border-2 border-[#e8d79f] px-4 py-2 rounded-lg text-sm font-semibold">{sent ? '✓ Sent' : '📲 Send to tablet'}</button>
           )}
-        </div>
+        </div>)}
       </div>
       <div className="flex items-center gap-2 flex-wrap">
         <span className="text-xs font-semibold text-gray-500 w-14">Board</span>
@@ -155,7 +156,7 @@ function ReachPokeCard() {
   )
 }
 
-function LevelGameCard({ gameKey, title, desc, color }: { gameKey: string; title: string; desc: string; color: string }) {
+function LevelGameCard({ gameKey, title, desc, color, locked = false }: { gameKey: string; title: string; desc: string; color: string; locked?: boolean }) {
   const tablet = useTabletConnection()
   const [style, setStyle] = useState<GameStyle>('playful')
   const [start, setStart] = useState(0)
@@ -171,13 +172,13 @@ function LevelGameCard({ gameKey, title, desc, color }: { gameKey: string; title
           <p className="font-bold text-gray-900">{title}</p>
           <p className="text-sm text-gray-600">{desc}</p>
         </div>
-        <div className="flex gap-2">
+        {locked ? <LockedButton /> : (        <div className="flex gap-2">
           <button data-ombre type="button" onClick={() => setPlaying(true)} className="bg-[#2a1f17] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#5a4a3a]">▶ Play here</button>
           {tablet.code && (
             <button type="button" onClick={() => { tablet.sendGame(game); setSent(true); setTimeout(() => setSent(false), 1500) }}
               className="bg-white text-[#5a4a3a] border-2 border-[#e8d79f] px-4 py-2 rounded-lg text-sm font-semibold">{sent ? '✓ Sent' : '📲 Send to tablet'}</button>
           )}
-        </div>
+        </div>)}
       </div>
       <div className="flex items-center gap-2 flex-wrap">
         <span className="text-xs font-semibold text-gray-500 w-14">For</span>
@@ -190,7 +191,7 @@ function LevelGameCard({ gameKey, title, desc, color }: { gameKey: string; title
   )
 }
 
-export default function MotorPlanningLibrary() {
+export default function MotorPlanningLibrary({ fullAccess = true }: { fullAccess?: boolean }) {
   const [warmUp, setWarmUp] = useState(false)
   const [big, setBig] = useState<MotorExercise | null>(null)
   return (
@@ -208,14 +209,14 @@ export default function MotorPlanningLibrary() {
         <button data-ombre type="button" onClick={() => setWarmUp(true)} className="bg-[#2a1f17] text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-[#5a4a3a]">▶ Start warm-up</button>
       </div>
 
-      <ReachPokeCard />
+      <ReachPokeCard locked={!fullAccess} />
       <LevelGameCard gameKey="chase" color="border-[#e8d79f] bg-[#fbf5e3]" title="🐞 Chase It"
         desc="A ladybug crawls along a path. Keep a finger on it to chase it to the leaf. Lift off and it waits. 10 levels: straight, wavy, zigzag and loops, getting smaller and faster." />
-      <LevelGameCard gameKey="copytaps" color="border-[#e8d79f] bg-[#fbf5e3]" title="🎹 Copy My Taps"
+      <LevelGameCard locked={!fullAccess} gameKey="copytaps" color="border-[#e8d79f] bg-[#fbf5e3]" title="🎹 Copy My Taps"
         desc="Colored pads light up and play a note, one after another. Tap the same pads in the same order. Starts with 2 taps on 4 big pads, up to 6 taps on 9." />
-      <LevelGameCard gameKey="shrink" color="border-[#e8d79f] bg-[#fbf5e3]" title="🎯 Big to Small"
+      <LevelGameCard locked={!fullAccess} gameKey="shrink" color="border-[#e8d79f] bg-[#fbf5e3]" title="🎯 Big to Small"
         desc="Tap the target. Each one is a little smaller and farther from the middle, building reach and pointing accuracy." />
-      <LevelGameCard gameKey="coloring" color="border-[#e8d79f] bg-[#fbf5e3]" title="🎨 Coloring Pages"
+      <LevelGameCard locked={!fullAccess} gameKey="coloring" color="border-[#e8d79f] bg-[#fbf5e3]" title="🎨 Coloring Pages"
         desc="Pick a color, then tap a part of the picture to fill it in. 8 pictures, from 3 parts (balloons) up to 10 (flower)." />
 
       {MOTOR_GROUPS.map(group => (

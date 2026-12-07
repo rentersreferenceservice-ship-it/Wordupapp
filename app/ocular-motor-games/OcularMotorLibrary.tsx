@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { LockedButton } from '@/app/components/SubscribeNudge'
 import { ombre } from '@/lib/brandOmbre'
 import type { BrainBreak, EyeHandGame, GameSpeed, GameStyle, TargetSize } from '@/lib/types'
 import { BrainBreakOverlay } from '@/app/components/BrainBreakCard'
@@ -56,6 +57,24 @@ function Choice<T extends string | number>({ label, value, options, onChange }: 
 }
 
 const SIZES: { v: TargetSize; label: string }[] = [{ v: 'large', label: 'Large' }, { v: 'medium', label: 'Medium' }, { v: 'small', label: 'Small' }]
+
+// Without a subscription, one game is free to try; the rest show locked.
+export const FREE_OCULAR_GAME = 'bubbles'
+
+function LockedGameRow({ meta, shade }: { meta: typeof GAMES[number]; shade: ReturnType<typeof ombre> }) {
+  return (
+    <div className="border border-gray-200 rounded-2xl p-4 bg-white opacity-90" style={{ borderLeft: `8px solid ${shade.backgroundColor}` }}>
+      <div className="flex items-start justify-between gap-3 flex-wrap">
+        <div>
+          <p className="font-bold text-gray-900">{meta.emoji} {meta.name}
+            <span className="ml-2 text-xs font-medium text-[#5a4a3a] bg-[#fbf5e3] px-2 py-0.5 rounded-full">{meta.skill}</span></p>
+          <p className="text-sm text-gray-500 mt-0.5">{meta.how}</p>
+        </div>
+        <LockedButton />
+      </div>
+    </div>
+  )
+}
 
 function GameRow({ meta, style, shade }: { meta: typeof GAMES[number]; style: GameStyle; shade: ReturnType<typeof ombre> }) {
   const tablet = useTabletConnection()
@@ -235,12 +254,14 @@ function GameRow({ meta, style, shade }: { meta: typeof GAMES[number]; style: Ga
   )
 }
 
-export default function OcularMotorLibrary() {
+export default function OcularMotorLibrary({ fullAccess = true }: { fullAccess?: boolean }) {
   // Kids: playful emoji and gentle starting settings. Teens & adults: plain
   // shapes and letters, harder starting settings, teen/adult games first.
   const [style, setStyle] = useState<GameStyle>('playful')
   const teen = style === 'grownup'
-  const games = teen ? [...GAMES].sort((a, b) => Number(b.ages === 'Teens & adults') - Number(a.ages === 'Teens & adults')) : GAMES
+  const sorted = teen ? [...GAMES].sort((a, b) => Number(b.ages === 'Teens & adults') - Number(a.ages === 'Teens & adults')) : GAMES
+  // The free game goes first for visitors without a subscription.
+  const games = fullAccess ? sorted : [...sorted].sort((a, b) => Number(b.key === FREE_OCULAR_GAME) - Number(a.key === FREE_OCULAR_GAME))
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2 flex-wrap bg-gray-50 rounded-xl px-4 py-3">
@@ -253,7 +274,9 @@ export default function OcularMotorLibrary() {
             : 'Kids: playful pictures and easy starting settings (large targets, small mazes, 4 cards).'}
         </p>
       </div>
-      {games.map((g, i) => <GameRow key={`${g.key}-${style}`} meta={g} style={style} shade={ombre(i, games.length)} />)}
+      {games.map((g, i) => fullAccess || g.key === FREE_OCULAR_GAME
+        ? <GameRow key={`${g.key}-${style}`} meta={g} style={style} shade={ombre(i, games.length)} />
+        : <LockedGameRow key={`${g.key}-${style}`} meta={g} shade={ombre(i, games.length)} />)}
     </div>
   )
 }
