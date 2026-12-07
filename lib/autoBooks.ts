@@ -24,7 +24,7 @@ async function drawMissing(bookId: string): Promise<{ drawn: number; left: numbe
       const url = await drawBookPage({
         practitionerId: book.practitionerId, bookId, index: i,
         caption: pages[i].caption, scene: pages[i].scene || pages[i].caption, look: pages[i].look ?? '',
-        ageGroup: book.ageGroup, referenceUrl,
+        ageGroup: book.ageGroup, referenceUrl, art: pages[0]?.art,
       })
       pages[i] = { ...pages[i], imageUrl: url }
       drawn++
@@ -82,7 +82,7 @@ export async function makeNextBook(): Promise<Record<string, unknown>> {
     // The cover shows the lesson's own title.
     const book = await createBook(OWNER, { title: lesson.title, ageGroup: lesson.ageGroup })
     await updateBook(book.id, OWNER, { lessonId: lesson.id })
-    await updatePages(book.id, OWNER, draft.pages.map(p => ({ imageUrl: '', caption: p.caption, scene: p.scene, look: draft.look })))
+    await updatePages(book.id, OWNER, draft.pages.map(p => ({ imageUrl: '', caption: p.caption, scene: p.scene, look: draft.look, art: draft.art })))
     const r = await drawMissing(book.id)
     return ({ created: book.id, lesson: lesson.title, ...r })
   } catch (e) {

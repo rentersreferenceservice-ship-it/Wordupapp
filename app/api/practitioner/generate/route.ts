@@ -15,10 +15,11 @@ export async function POST(request: NextRequest) {
     const sub = await getPractitionerSubscription(userId)
     if (!sub?.isActive) return Response.json({ error: 'Subscription required' }, { status: 403 })
 
-    const { topic, ageGroup, style, genre } = await request.json()
+    const { topic, ageGroup, style, genre, story } = await request.json()
     if (!topic || !ageGroup) return Response.json({ error: 'Topic and age group are required' }, { status: 400 })
 
-    const lesson = await generateLesson(topic, ageGroup, style, genre)
+    const storyOpts = story && typeof story === 'object' ? { type: String(story.type ?? ''), idea: String(story.idea ?? '').slice(0, 300) } : undefined
+    const lesson = await generateLesson(topic, ageGroup, style, genre, storyOpts)
     lesson.practitionerId = userId
     await saveLesson(lesson)
 

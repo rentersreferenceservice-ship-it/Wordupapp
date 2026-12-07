@@ -8,6 +8,8 @@ export interface BookPage {
   /** For books made from a lesson: what to draw on this page, and what stays the same on every page. */
   scene?: string
   look?: string
+  /** 'storybook' = illustrated (story lessons); otherwise realistic photo style. */
+  art?: 'photo' | 'storybook'
 }
 
 export interface Book {

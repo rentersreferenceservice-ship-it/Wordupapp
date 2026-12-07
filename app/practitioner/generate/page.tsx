@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { ombre } from '@/lib/brandOmbre'
 import { useRouter } from 'next/navigation'
 
 const AGE_GROUPS = [
@@ -43,22 +44,35 @@ const GENRES = [
   { value: 'sel', label: 'Social-Emotional' },
 ]
 
-function Chip({ label, selected, onClick, disabled }: { label: string; selected: boolean; onClick: () => void; disabled: boolean }) {
+function Chip({ label, selected, onClick, disabled, i = 0, n = 1 }: { label: string; selected: boolean; onClick: () => void; disabled: boolean; i?: number; n?: number }) {
+  // Part of the espresso → gold flow: filled when picked, outlined when not.
+  const shade = ombre(i, n)
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-        selected
-          ? 'bg-[#2a1f17] text-white border-[#a08060]'
-          : 'bg-white text-gray-600 border-gray-300 hover:border-[#C9A435] hover:text-[#2a1f17]'
-      } disabled:opacity-50 disabled:cursor-not-allowed`}
+      style={selected ? shade : { backgroundColor: '#fdf9f4', color: '#2a1f17', borderColor: shade.backgroundColor }}
+      className="px-3 py-1.5 rounded-full text-xs font-semibold border-2 hover:brightness-105 transition disabled:opacity-50 disabled:cursor-not-allowed"
     >
       {label}
     </button>
   )
 }
+
+// Story lessons (make-believe; see STORY_TYPES in lib/generateLesson.ts).
+const STORY_CHOICES = [
+  { value: 'rhyming', label: '🎵 Rhyming' },
+  { value: 'silly', label: '🤪 Silly & Funny' },
+  { value: 'animals', label: '🐻 Animal Friends' },
+  { value: 'adventure', label: '🗺️ Adventure' },
+  { value: 'mystery', label: '🔍 Mystery' },
+  { value: 'fantasy', label: '🐉 Fantasy & Magic' },
+  { value: 'space', label: '🚀 Space' },
+  { value: 'ocean', label: '🐠 Under the Sea' },
+  { value: 'friendship', label: '🤝 Friendship' },
+  { value: 'feelings', label: '💛 Big Feelings' },
+]
 
 export default function PractitionerGeneratePage() {
   const router = useRouter()
@@ -74,12 +88,15 @@ export default function PractitionerGeneratePage() {
     )
   }
   const [makeBook, setMakeBook] = useState(false)
+  const [kind, setKind] = useState<'factual' | 'story'>('factual')
+  const [storyType, setStoryType] = useState('rhyming')
+  const [storyIdea, setStoryIdea] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
   async function handleGenerate() {
     if (!topic.trim()) {
-      setError('Please enter a topic.')
+      setError(kind === 'story' ? 'Please say what the story is about.' : 'Please enter a topic.')
       return
     }
     setError('')
@@ -88,11 +105,14 @@ export default function PractitionerGeneratePage() {
       const res = await fetch('/api/practitioner/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topic, ageGroup, style: styles, genre: genres }),
+        body: JSON.stringify(kind === 'story'
+          ? { topic, ageGroup, story: { type: storyType, idea: storyIdea } }
+          : { topic, ageGroup, style: styles, genre: genres }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Generation failed')
-      sessionStorage.setItem(`autocheck_${data.id}`, '1')
+      // Stories are make-believe — no automatic fact check.
+      if (kind === 'factual') sessionStorage.setItem(`autocheck_${data.id}`, '1')
       if (makeBook) sessionStorage.setItem(`makebook_${data.id}`, '1')
       router.push(`/practitioner/lessons/${data.id}`)
     } catch (e: unknown) {
@@ -113,12 +133,25 @@ export default function PractitionerGeneratePage() {
 
         <div className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">Topic</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Lesson type</label>
+            <div className="grid grid-cols-2 gap-2">
+              {([['factual', '📚 Factual', 'Researched, real facts'], ['story', '✨ Story', 'Make-believe, just for fun']] as const).map(([v, label, sub]) => (
+                <button key={v} type="button" disabled={loading} onClick={() => setKind(v)}
+                  className={`text-left rounded-xl border-2 px-4 py-3 transition ${kind === v ? 'bg-[#2a1f17] border-[#2a1f17] text-[#fdf9f4]' : 'bg-[#fdf9f4] border-[#a08060] text-[#2a1f17] hover:bg-[#f0ede8]'}`}>
+                  <span className="block font-bold">{label}</span>
+                  <span className={`block text-xs ${kind === v ? 'text-[#e8d79f]' : 'text-[#8a7060]'}`}>{sub}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">{kind === 'story' ? 'What is the story about?' : 'Topic'}</label>
             <input
               type="text"
               value={topic}
               onChange={e => setTopic(e.target.value)}
-              placeholder="e.g. Photosynthesis, The American Revolution, Emotions"
+              placeholder={kind === 'story' ? 'e.g. a brave little turtle, a trip to the moon, a dragon who is afraid of the dark' : 'e.g. Photosynthesis, The American Revolution, Emotions'}
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               disabled={loading}
               onKeyDown={e => e.key === 'Enter' && handleGenerate()}
@@ -137,11 +170,31 @@ export default function PractitionerGeneratePage() {
             </select>
           </div>
 
+          {kind === 'story' ? (
+            <>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Kind of story</label>
+                <div className="flex flex-wrap gap-2">
+                  {STORY_CHOICES.map((c, i) => (
+                    <Chip key={c.value} label={c.label} selected={storyType === c.value} onClick={() => setStoryType(c.value)} disabled={loading} i={i} n={STORY_CHOICES.length} />
+                  ))}
+                </div>
+                <p className="text-xs text-gray-400 mt-2">Little ones get a rhythmic, read-aloud picture-book style; older spellers get a richer, more imaginative story.</p>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Story idea or favorite things <span className="text-gray-400 font-normal text-xs">(optional)</span></label>
+                <input type="text" value={storyIdea} onChange={e => setStoryIdea(e.target.value)} disabled={loading}
+                  placeholder="e.g. loves trains and the color green — make Maya the hero"
+                  className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
+              </div>
+            </>
+          ) : (<>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Genre <span className="text-gray-400 font-normal text-xs">(pick up to 2 — two makes a cross-subject lesson)</span></label>
             <div className="flex flex-wrap gap-2">
-              {GENRES.map(g => (
+              {GENRES.map((g, gi) => (
                 <Chip
+                  i={gi} n={GENRES.length}
                   key={g.value}
                   label={g.label}
                   selected={g.value === '' ? genres.length === 0 : genres.includes(g.value)}
@@ -155,8 +208,9 @@ export default function PractitionerGeneratePage() {
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Tone <span className="text-gray-400 font-normal text-xs">(pick 1 or 2)</span></label>
             <div className="flex flex-wrap gap-2">
-              {TONES.map(t => (
+              {TONES.map((t, ti) => (
                 <Chip
+                  i={ti} n={TONES.length}
                   key={t.value}
                   label={t.label}
                   selected={styles.includes(t.value)}
@@ -170,6 +224,8 @@ export default function PractitionerGeneratePage() {
               ))}
             </div>
           </div>
+
+          </>)}
 
           <label className="flex items-start gap-3 cursor-pointer select-none">
             <input type="checkbox" checked={makeBook} onChange={e => setMakeBook(e.target.checked)} disabled={loading} className="mt-1 w-5 h-5 accent-[#2a1f17]" />

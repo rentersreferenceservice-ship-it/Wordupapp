@@ -28,7 +28,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     const url = await drawBookPage({
       practitionerId: userId, bookId: id, index,
       // A sentence edited on the pictures page is drawn as written.
-      caption, scene: caption !== page.caption ? caption : (page.scene || caption), look: page.look ?? '', ageGroup: book.ageGroup, referenceUrl,
+      caption, scene: caption !== page.caption ? caption : (page.scene || caption), look: page.look ?? '', ageGroup: book.ageGroup, referenceUrl, art: book.pages[0]?.art,
     })
     return Response.json({ url })
   } catch (e) {

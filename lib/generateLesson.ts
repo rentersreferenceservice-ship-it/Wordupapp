@@ -554,7 +554,43 @@ function firstJsonObject(text: string): string | null {
   return null
 }
 
-export async function generateLesson(topic: string, ageGroup: string, style?: string | string[], genre?: string | string[]): Promise<Lesson> {
+// Story lessons: make-believe stories (no research, no fact check), written
+// for the age group — rhythmic and playful for little ones, imaginative for
+// older spellers. Marked with the #Story hashtag.
+export const STORY_TYPES: Record<string, string> = {
+  rhyming: 'a rhyming, sing-song story with a repeating refrain',
+  silly: 'a silly, funny story full of giggles and surprises',
+  animals: 'a story about animal friends',
+  adventure: 'an exciting adventure or quest',
+  mystery: 'a gentle mystery with clues to solve',
+  fantasy: 'a fantasy story with magic, dragons or enchanted places',
+  space: 'a space adventure among planets and stars',
+  friendship: 'a heartwarming story about friendship and kindness',
+  feelings: 'a story about big feelings and how a character handles them',
+  ocean: 'an underwater ocean adventure',
+}
+export interface StoryOptions { type?: string; idea?: string }
+
+function storyInstruction(topic: string, ageGroup: string, story: StoryOptions): string {
+  const young = /young children|6.8/i.test(ageGroup)
+  const mid = /children|9.11/i.test(ageGroup) && !young
+  const kind = STORY_TYPES[story.type ?? ''] ?? 'an imaginative story'
+  return `STORY LESSON — this lesson is a MAKE-BELIEVE STORY, not a factual lesson. For this lesson these rules REPLACE the content rules about facts, verification, citations and "no invented characters":
+- Write ${kind} about: "${topic}".${story.idea?.trim() ? ` Story idea / favorite things to include: ${story.idea.trim()}.` : ''}
+- Invented characters, talking animals, magic and imagination are welcome. Give the main character a name and keep them the same all the way through.
+- The 8 hunks tell ONE continuous story in order: a clear beginning (who, where, what they want), a middle (a problem or adventure that builds), and a satisfying, happy or hopeful ending in hunk 8.
+${young
+  ? `- For little ones (${ageGroup}): rhythmic and playful, like a picture book read aloud. Use rhyme, a repeating line or refrain that comes back in most hunks (e.g. "Up, up, up went the little red kite!"), sound words (splash! zoom!), very short sentences and simple, familiar words. Warm and gentle — nothing scary.`
+  : mid
+    ? `- For ${ageGroup}: lively and imaginative, with vivid description, a little suspense, humor and a character the reader roots for. Some rhythm and fun word play is welcome.`
+    : `- For ${ageGroup}: rich and imaginative — interesting choices, vivid settings, real stakes and some depth (courage, curiosity, kindness, what-would-you-do moments). Respectful, never babyish.`}
+- Still open with a clear first sentence that sets the scene, so a speller who only hears it understands (no "Meet…" openers).
+- Questions follow all the usual rules: KNOWN and SEMI-OPEN answers come word for word from the story text; MATH can count things in the story; PRIOR KNOWLEDGE asks about the real world the story touches (e.g. real animals, places, weather); OPEN and VAKT invite imagination and feelings ("Imagine you are riding the dragon — what do you see?"). Writing prompts invite the speller's own ideas for the story.
+- KEYWORDS are spelling words from the story, age-appropriate as usual.
+- "citations" must be an empty array [] (it's a made-up story). Include "#Story" in the hashtags.`
+}
+
+export async function generateLesson(topic: string, ageGroup: string, style?: string | string[], genre?: string | string[], story?: StoryOptions): Promise<Lesson> {
   // At most 2 tones — stacking more made lessons repetitive and lower quality.
   const styleKeys = (Array.isArray(style) ? style : (style ? [style] : [])).filter(s => STYLE_INSTRUCTIONS[s]).slice(0, 2)
   const combinedStyle = styleKeys.map(s => STYLE_INSTRUCTIONS[s]).join(' ')
@@ -580,7 +616,8 @@ Do not repeat the same opener, catchphrase, or phrasing from hunk to hunk — va
   //    ~$2.60 and ~6 minutes per lesson — it re-reads every search result).
   // 2. The writer uses only that fact sheet for specific facts, and its
   //    citations are the pages actually found.
-  const factSheet = await researchFacts(client, topic, ageGroup)
+  // Stories are make-believe: no web research.
+  const factSheet = story ? '' : await researchFacts(client, topic, ageGroup)
 
   const message = await client.messages
     .stream({
@@ -596,7 +633,9 @@ Do not repeat the same opener, catchphrase, or phrasing from hunk to hunk — va
       messages: [
         {
           role: 'user',
-          content: `Generate a complete letterboard lesson about "${topic}" written for ${ageGroup}.${styleInstruction}${genreInstruction}
+          content: story ? `Generate a complete letterboard lesson written for ${ageGroup}.
+
+${storyInstruction(topic, ageGroup, story)}` : `Generate a complete letterboard lesson about "${topic}" written for ${ageGroup}.${styleInstruction}${genreInstruction}
 
 VERIFIED FACT SHEET (researched from the web just now):
 ${factSheet}
@@ -730,8 +769,10 @@ FACT RULES: Every specific fact in the lesson — dates, numbers, measurements, 
     title: parsed.title,
     createdAt: new Date().toISOString(),
     hunks: hunksVerified,
-    citations: parsed.citations,
-    hashtags: parsed.hashtags ?? [],
+    citations: story ? [] : parsed.citations,
+    hashtags: story
+      ? ['#Story', ...(parsed.hashtags ?? []).filter(h => !/^#?story$/i.test(h))]
+      : parsed.hashtags ?? [],
   }
 
   // Two VAKT sensory-break games (after pages 3 and 6). Never block a lesson on them.

@@ -99,7 +99,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           <div className="flex justify-center mb-1">
             <img src="/word_up_clean.jpeg" alt="Word Up" className="h-20 object-contain" />
           </div>
-          <p className="text-center text-[10pt] text-gray-500 mb-3">{lesson.isAiGenerated === false ? 'Letterboard Lesson' : 'AI Generated Letterboard Lesson'}</p>
+          <p className="text-center text-[10pt] text-gray-500 mb-3">{lesson.hashtags?.some(h => /^#?story$/i.test(h)) ? '✨ Story Lesson' : lesson.isAiGenerated === false ? 'Letterboard Lesson' : 'AI Generated Letterboard Lesson'}</p>
           <h1 className="text-2xl font-bold text-center mb-1">{lesson.title}</h1>
           {lesson.author && <p className="text-center text-[9pt] text-gray-500 mb-1">By {lesson.author}</p>}
         <LessonFlipBooks lessonId={id} />
@@ -206,7 +206,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           <img src="/word_up_clean.jpeg" alt="Word Up" className="h-20 object-contain" />
         </div>
         <p className="print:hidden text-center text-[10pt] text-gray-500">worduplessongenerator.com</p>
-        <p className="text-center text-[10pt] text-gray-500 mb-3">{lesson.isAiGenerated === false ? 'Letterboard Lesson' : 'AI Generated Letterboard Lesson'}</p>
+        <p className="text-center text-[10pt] text-gray-500 mb-3">{lesson.hashtags?.some(h => /^#?story$/i.test(h)) ? '✨ Story Lesson' : lesson.isAiGenerated === false ? 'Letterboard Lesson' : 'AI Generated Letterboard Lesson'}</p>
         <h1 className="text-2xl font-bold text-center mb-1">{lesson.title}</h1>
         {lesson.author && <p className="text-center text-[9pt] text-gray-500 mb-1">By {lesson.author}</p>}
         <LessonFlipBooks lessonId={id} />

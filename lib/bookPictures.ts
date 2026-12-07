@@ -26,7 +26,22 @@ function pickImageModel(key: string): Promise<string | null> {
   return imageModel
 }
 
-function houseStyle(ageGroup: string): string {
+export type BookArt = 'photo' | 'storybook'
+export const isStoryLesson = (l: { hashtags?: string[] } | null | undefined) => !!l?.hashtags?.some(h => /^#?story$/i.test(h))
+
+function houseStyle(ageGroup: string, art: BookArt = 'photo'): string {
+  if (art === 'storybook') {
+    // Make-believe story lessons look like a real picture book.
+    const young = /young children|6.8/i.test(ageGroup)
+    return [
+      young
+        ? 'Warm, colorful children\'s picture-book illustration, like a beloved read-aloud book: soft painterly textures, friendly rounded characters, cheerful colors.'
+        : 'Rich, imaginative storybook illustration, like a quality illustrated novel or graphic-novel cover: expressive characters, atmospheric light, detailed settings — not babyish.',
+      'The same characters look exactly the same on every page. One clear moment of the story per picture, easy to read at a glance.',
+      'Absolutely no words, letters, numbers, labels, logos or captions anywhere in the picture.',
+      young ? 'Gentle and reassuring: nothing frightening.' : 'Exciting but never gory or graphic.',
+    ].join(' ')
+  }
   // Realistic, like a real documentary photograph: these books teach real
   // facts, so the pictures should look like the real thing.
   const young = /young children|6.8/i.test(ageGroup)
@@ -57,7 +72,8 @@ function firstJson(text: string): string | null {
 }
 
 /** Writes the book's words from the lesson: one plain sentence per page, plus what to draw. */
-export async function writeBookFromLesson(lesson: { title: string; ageGroup: string; hunks: { text: string }[] }): Promise<{ title: string; look: string; pages: DraftPage[] }> {
+export async function writeBookFromLesson(lesson: { title: string; ageGroup: string; hunks: { text: string }[]; hashtags?: string[] }): Promise<{ title: string; look: string; pages: DraftPage[]; art: BookArt }> {
+  const story = isStoryLesson(lesson)
   const client = new Anthropic()
   const lessonText = lesson.hunks.map((h, i) => `Part ${i + 1}: ${h.text.replace(/\([^)]*\)/g, '')}`).join('\n\n')
   const message = await client.messages.create({
@@ -74,9 +90,9 @@ Rules for the book's words:
 - As many pages as the lesson needs to tell its main idea clearly — usually 8 to 14, never more than 16. One short, plain, concrete sentence per page, present tense, in the style of "This is Joey. This is Joey's house."
 - Only facts that are in the lesson above. No metaphors, jokes, sarcasm or anything ambiguous. Sentence length and vocabulary fit ${lesson.ageGroup}.
 - The pages follow the lesson's order and together tell its main idea, clearly.
-- No invented, named characters unless the lesson has them.
+${story ? '- This lesson is a make-believe STORY: retell it with its own characters (same names), keeping its rhythm, refrains and fun. Keep the magic and imagination.' : '- No invented, named characters unless the lesson has them.'}
 
-For each page also write "scene": two or three sentences describing a realistic photograph that makes that page's fact obvious at a glance — the specific action, cause or comparison, not just the place. Example: for "Going down the mountain is more dangerous than going up." the scene is "Exhausted climbers clipped to a fixed rope carefully step down a steep, icy ridge near the summit of Mount Everest; a sheer drop falls away beside them and clouds are rolling in." Real places and real things only, no text in the picture.
+For each page also write "scene": two or three sentences describing ${story ? 'a storybook illustration that shows that moment of the story clearly' : 'a realistic photograph that makes that page\'s fact obvious at a glance'}${story ? ' — the characters, what they are doing and how they feel, in the setting of the story. No text in the picture.' : ' — the specific action, cause or comparison, not just the place. Example: for "Going down the mountain is more dangerous than going up." the scene is "Exhausted climbers clipped to a fixed rope carefully step down a steep, icy ridge near the summit of Mount Everest; a sheer drop falls away beside them and clouds are rolling in." Real places and real things only, no text in the picture.'}
 Avoid copyrighted or trademarked characters, logos and brands (e.g. superheroes, cartoon characters, company mascots) in scenes — show real people, objects or places that explain the idea instead.
 Also write "look": 2–3 sentences describing what stays the same on every page (any recurring people or animals with their exact appearance, the setting, and a color palette), so every picture matches.
 
@@ -93,7 +109,7 @@ Reply with ONLY JSON:
     .slice(0, 16)
     .map((p: DraftPage) => ({ caption: p.caption.trim(), scene: String(p.scene ?? p.caption).trim() }))
   if (pages.length < 3) throw new Error('The book came out too short — please try again.')
-  return { title: String(parsed.title || lesson.title).trim(), look: String(parsed.look ?? '').trim(), pages }
+  return { title: String(parsed.title || lesson.title).trim(), look: String(parsed.look ?? '').trim(), pages, art: story ? 'storybook' : 'photo' }
 }
 
 export class PictureError extends Error {}
@@ -101,7 +117,7 @@ export class PictureError extends Error {}
 /** Draws one page and stores it; returns the picture's public URL. */
 export async function drawBookPage(opts: {
   practitionerId: string; bookId: string; index: number
-  caption: string; scene: string; look: string; ageGroup: string; referenceUrl?: string | null
+  caption: string; scene: string; look: string; ageGroup: string; referenceUrl?: string | null; art?: BookArt
 }): Promise<string> {
   const key = process.env.OPENAI_API_KEY
   if (!key) throw new PictureError('The picture service isn’t set up yet (no OpenAI key on the server).')
@@ -109,7 +125,7 @@ export async function drawBookPage(opts: {
   if (!IMAGE_MODEL) throw new PictureError('OpenAI isn’t letting this account use its picture maker yet. This usually means the ID verification isn’t finished (platform.openai.com → Settings → Organization → Verify).')
 
   const prompt = [
-    houseStyle(opts.ageGroup),
+    houseStyle(opts.ageGroup, opts.art),
     opts.look && `Keep these the same on every page: ${opts.look}`,
     opts.referenceUrl && 'Match the attached picture exactly in drawing style, colors and any recurring characters — this is another page of the same book.',
     `This page: ${opts.scene}`,

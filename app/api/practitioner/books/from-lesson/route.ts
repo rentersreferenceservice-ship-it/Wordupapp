@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
     // The cover shows the lesson's own title.
     const book = await createBook(userId, { title: lesson.title, ageGroup: lesson.ageGroup })
     await updateBook(book.id, userId, { lessonId: lesson.id })
-    await updatePages(book.id, userId, draft.pages.map(p => ({ imageUrl: '', caption: p.caption, scene: p.scene, look: draft.look })))
+    await updatePages(book.id, userId, draft.pages.map(p => ({ imageUrl: '', caption: p.caption, scene: p.scene, look: draft.look, art: draft.art })))
     return Response.json({ id: book.id })
   } catch (e) {
     console.error('from-lesson failed:', e)
