@@ -67,7 +67,10 @@ function Chip({ label, selected, onClick, disabled, i = 0, n = 1 }: { label: str
 
 export default function GeneratePage() {
   const router = useRouter()
-  const { isSignedIn } = useUser()
+  const { isSignedIn, user } = useUser()
+  // Word Up's own account can ask for a flip book with a public lesson.
+  const isAdmin = user?.id === 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p'
+  const [makeBook, setMakeBook] = useState(false)
 
   const [topic, setTopic] = useState('')
   const [ageGroup, setAgeGroup] = useState(AGE_GROUPS[0])
@@ -152,6 +155,7 @@ export default function GeneratePage() {
 
       const lesson: Lesson = await res.json()
       if (!isSignedIn) sessionStorage.setItem('wordupEmail', email.trim().toLowerCase())
+      if (isAdmin && makeBook) sessionStorage.setItem(`makebook_${lesson.id}`, '1')
       router.push(`/lessons/${lesson.id}`)
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Something went wrong.')
@@ -332,6 +336,16 @@ export default function GeneratePage() {
           </div>
 
           </>)}
+
+          {isAdmin && (
+            <label className="flex items-start gap-3 cursor-pointer select-none">
+              <input type="checkbox" checked={makeBook} onChange={e => setMakeBook(e.target.checked)} disabled={loading} className="mt-1 w-5 h-5 accent-[#2a1f17]" />
+              <span>
+                <span className="block text-sm font-medium text-gray-700">📖 Also make a flip book</span>
+                <span className="block text-xs text-gray-400">Only you see this. After the lesson is made, one tap writes and draws the book; it stays private until you share it.</span>
+              </span>
+            </label>
+          )}
 
           {!isSignedIn && (
             <div>

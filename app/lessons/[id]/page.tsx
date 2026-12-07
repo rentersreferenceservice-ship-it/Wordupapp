@@ -1,4 +1,6 @@
 ﻿import { notFound } from 'next/navigation'
+import MakeBookButton from '@/app/practitioner/lessons/[id]/MakeBookButton'
+import DraftFlipBooks from '@/app/practitioner/lessons/[id]/DraftFlipBooks'
 import OmbreRow from '@/app/components/OmbreRow'
 import LessonFlipBooks from '@/app/components/LessonFlipBooks'
 import { getLesson } from '@/lib/lessonStore'
@@ -192,6 +194,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           >
             Contact
           </a>
+          {isAdmin && <MakeBookButton lessonId={id} />}
           {isAdmin && <FactCheckButton lessonId={id} />}
           {isAdmin && <VerifyToggle lessonId={id} initialVerified={lesson.verified ?? false} />}
           {isAdmin && <Link href={`/lessons/${id}/edit`} className="bg-[#fdf9f4] text-gray-800 px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#f0ede8] transition-colors">Edit Lesson</Link>}
@@ -210,6 +213,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         <h1 className="text-2xl font-bold text-center mb-1">{lesson.title}</h1>
         {lesson.author && <p className="text-center text-[9pt] text-gray-500 mb-1">By {lesson.author}</p>}
         <LessonFlipBooks lessonId={id} />
+        {isAdmin && userId && <DraftFlipBooks lessonId={id} practitionerId={userId} />}
 
         {lesson.hashtags?.length > 0 && (
           <p className="text-center text-sm text-[#8a7060] mb-4">
