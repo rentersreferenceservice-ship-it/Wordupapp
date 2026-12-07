@@ -6,7 +6,7 @@ export function SubscribeBanner({ freeName }: { freeName: string }) {
   return (
     <div className="mb-5 bg-[#C9A435] border-2 border-[#ab8b2d] rounded-xl px-5 py-4 flex items-center justify-between gap-4 flex-wrap">
       <p className="text-sm text-[#2a1f17]">
-        <b>Try {freeName} free!</b> For additional games, please consider a subscription to the Word Up Lesson Generator.
+        <b>Try {freeName}!</b> For additional games, please consider a subscription to the Word Up Lesson Generator.
       </p>
       <Link href="/subscribe" className="shrink-0 bg-[#2a1f17] text-[#fdf9f4] px-4 py-2 rounded-lg text-sm font-bold hover:bg-[#5a4a3a]">Subscribe</Link>
     </div>
