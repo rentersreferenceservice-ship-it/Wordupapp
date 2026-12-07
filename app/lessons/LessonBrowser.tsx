@@ -238,7 +238,8 @@ function SuggestEditModal({ lessons, onClose }: { lessons: Lesson[]; onClose: ()
   )
 }
 
-export default function LessonBrowser({ lessons, isSubscribed = false }: { lessons: Lesson[]; isSubscribed?: boolean }) {
+export default function LessonBrowser({ lessons, isSubscribed = false, bookLessonIds = [] }: { lessons: Lesson[]; isSubscribed?: boolean; bookLessonIds?: string[] }) {
+  const hasBook = new Set(bookLessonIds)
   const { isSignedIn } = useUser()
   const { openSignIn, openSignUp } = useClerk()
   const [ageFilter, setAgeFilter] = useState('All Ages')
@@ -401,6 +402,9 @@ export default function LessonBrowser({ lessons, isSubscribed = false }: { lesso
                   <span className="font-medium text-gray-900">{lesson.title}</span>
                   {lesson.verified && (
                     <span className="inline-flex items-center gap-1 bg-[#C9A435] border border-[#ab8b2d] text-[#2a1f17] text-[10px] font-semibold px-2 py-0.5 rounded-full">✓ Verified</span>
+                  )}
+                  {hasBook.has(lesson.id) && (
+                    <span className="inline-flex items-center gap-1 bg-[#C9A435] border border-[#ab8b2d] text-[#2a1f17] text-[10px] font-semibold px-2 py-0.5 rounded-full">📖 Flip book inside</span>
                   )}
                 </div>
                 <div className="text-sm text-gray-500 mt-0.5 flex gap-2 flex-wrap items-center">

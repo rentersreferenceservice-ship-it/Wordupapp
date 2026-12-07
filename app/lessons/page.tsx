@@ -2,6 +2,7 @@ import { listLessons } from '@/lib/lessonStore'
 import LessonBrowser from './LessonBrowser'
 import { auth } from '@clerk/nextjs/server'
 import { getUserUsage } from '@/lib/usageStore'
+import { getSupabase } from '@/lib/supabase'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,5 +30,12 @@ export default async function LessonsPage() {
     // show empty library rather than crashing
   }
 
-  return <LessonBrowser lessons={lessons} isSubscribed={isSubscribed} />
+  // Lessons with a shared flip book get a "Flip book inside" tag.
+  let bookLessonIds: string[] = []
+  try {
+    const { data } = await getSupabase().from('books').select('lesson_id').not('lesson_id', 'is', null).neq('visibility', 'private')
+    bookLessonIds = [...new Set((data ?? []).map(b => b.lesson_id as string))]
+  } catch {}
+
+  return <LessonBrowser lessons={lessons} isSubscribed={isSubscribed} bookLessonIds={bookLessonIds} />
 }
