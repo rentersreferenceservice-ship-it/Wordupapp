@@ -1,4 +1,6 @@
 import { auth } from '@clerk/nextjs/server'
+import { newPublicLessonsWithoutBook } from '@/lib/newPublicLessons'
+import MakeBookButton from '@/app/practitioner/lessons/[id]/MakeBookButton'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { getBooks } from '@/lib/bookStore'
@@ -11,6 +13,7 @@ export default async function BooksLibraryPage() {
   if (!userId) redirect('/practitioner/get-started')
 
   const books = await getBooks(userId)
+  const newPublic = userId === 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p' ? await newPublicLessonsWithoutBook() : []
 
   return (
     <main className="min-h-screen px-6 py-8 max-w-4xl mx-auto">
@@ -30,6 +33,25 @@ export default async function BooksLibraryPage() {
       </div>
 
       {userId === 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p' && <MakeNextBookButton />}
+
+      {/* New lessons people made in the public library that don't have a flip book yet. */}
+      {newPublic.length > 0 && (
+        <section className="mb-8 border-2 border-[#C9A435] bg-[#fbf5e3] rounded-2xl p-4">
+          <h2 className="text-lg font-bold text-[#2a1f17]">🆕 New public library lessons <span className="text-sm font-normal">({newPublic.length} without a flip book)</span></h2>
+          <p className="text-sm text-[#5a4a3a] mb-3">Made on the public Lesson Generator in the last 30 days. Make a book for any you like — it stays private until you review and share it.</p>
+          <ul className="space-y-2">
+            {newPublic.map(l => (
+              <li key={l.id} className="bg-white rounded-xl border border-[#e8d79f] px-3 py-2 flex items-center justify-between gap-3 flex-wrap">
+                <div className="min-w-[200px] flex-1">
+                  <Link href={`/lessons/${l.id}`} className="font-semibold text-gray-900 hover:text-[#8a7060]">{l.isStory ? '✨ ' : ''}{l.title}</Link>
+                  <p className="text-xs text-gray-500">{l.ageGroup} · made {new Date(l.createdAt).toLocaleDateString()}</p>
+                </div>
+                <MakeBookButton lessonId={l.id} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Books made from lessons (overnight or with "Make a flip book") wait here until shared. */}
       {(() => {

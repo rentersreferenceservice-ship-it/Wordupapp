@@ -1,4 +1,5 @@
 ﻿import { auth } from '@clerk/nextjs/server'
+import { newPublicLessonsWithoutBook } from '@/lib/newPublicLessons'
 import { ombre } from '@/lib/brandOmbre'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
@@ -34,6 +35,8 @@ export default async function PractitionerDashboard() {
 
   // Flip books made from lessons that are drawn and waiting to be shared.
   const myBooks = await getBooks(userId)
+  // New public-library lessons without a flip book (Word Up's account only).
+  const newPublic = isAdmin ? (await newPublicLessonsWithoutBook()).length : 0
   const booksToReview = myBooks.filter(b => b.lessonId && b.visibility === 'private' && b.pages.length > 0 && b.pages.every(p => p.imageUrl) && b.pages.some(p => p.scene)).length
 
   const [students, sessions, { data: rawUnpaid }] = await Promise.all([
@@ -91,7 +94,7 @@ export default async function PractitionerDashboard() {
             { href: '/practitioner/open-session', label: '+ Open Session' },
             { href: '/practitioner/no-lesson-session', label: 'No Lesson Session' },
             { href: '/type-to-talk/conversation', label: 'Tablet to Tablet' },
-            { href: '/practitioner/books', label: <>📖 My Flip Books{booksToReview > 0 && <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none">{booksToReview} to review</span>}</> },
+            { href: '/practitioner/books', label: <>📖 My Flip Books{booksToReview > 0 && <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none">{booksToReview} to review</span>}{newPublic > 0 && <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none">{newPublic} new {newPublic === 1 ? 'lesson' : 'lessons'}</span>}</> },
             { href: '/ocular-motor-games', label: '👀 Ocular Motor Games' },
             { href: '/motor-planning', label: '🖐️ Motor Planning Exercises' },
             { href: '/at-home', label: '🏠 At-Home Activities' },
