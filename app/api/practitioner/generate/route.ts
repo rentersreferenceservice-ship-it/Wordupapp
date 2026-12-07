@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     const { topic, ageGroup, style, genre, story } = await request.json()
     if (!topic || !ageGroup) return Response.json({ error: 'Topic and age group are required' }, { status: 400 })
 
-    const storyOpts = story && typeof story === 'object' ? { type: String(story.type ?? ''), idea: String(story.idea ?? '').slice(0, 300) } : undefined
+    const storyOpts = story && typeof story === 'object' ? { types: Array.isArray(story.types) ? story.types.map(String).slice(0, 2) : story.type ? [String(story.type)] : [], other: String(story.other ?? '').slice(0, 120), idea: String(story.idea ?? '').slice(0, 300) } : undefined
     const lesson = await generateLesson(topic, ageGroup, style, genre, storyOpts)
     lesson.practitionerId = userId
     await saveLesson(lesson)

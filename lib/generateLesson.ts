@@ -569,12 +569,15 @@ export const STORY_TYPES: Record<string, string> = {
   feelings: 'a story about big feelings and how a character handles them',
   ocean: 'an underwater ocean adventure',
 }
-export interface StoryOptions { type?: string; idea?: string }
+export interface StoryOptions { type?: string; types?: string[]; other?: string; idea?: string }
 
 function storyInstruction(topic: string, ageGroup: string, story: StoryOptions): string {
   const young = /young children|6.8/i.test(ageGroup)
   const mid = /children|9.11/i.test(ageGroup) && !young
-  const kind = STORY_TYPES[story.type ?? ''] ?? 'an imaginative story'
+  // Up to 2 kinds blended together, plus anything typed in "Something else".
+  const kinds = [...(story.types ?? (story.type ? [story.type] : []))].map(t => STORY_TYPES[t]).filter(Boolean).slice(0, 2)
+  if (story.other?.trim()) kinds.push(`a story that is ${story.other.trim()}`)
+  const kind = kinds.length ? kinds.join(', blended with ') : 'an imaginative story'
   return `STORY LESSON — this lesson is a MAKE-BELIEVE STORY, not a factual lesson. For this lesson these rules REPLACE the content rules about facts, verification, citations and "no invented characters":
 - Write ${kind} about: "${topic}".${story.idea?.trim() ? ` Story idea / favorite things to include: ${story.idea.trim()}.` : ''}
 - Invented characters, talking animals, magic and imagination are welcome. Give the main character a name and keep them the same all the way through.

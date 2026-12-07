@@ -89,7 +89,12 @@ export default function PractitionerGeneratePage() {
   }
   const [makeBook, setMakeBook] = useState(false)
   const [kind, setKind] = useState<'factual' | 'story'>('factual')
-  const [storyType, setStoryType] = useState('rhyming')
+  const [storyTypes, setStoryTypes] = useState<string[]>(['rhyming'])
+  const [storyOther, setStoryOther] = useState('')
+  // Up to 2 kinds; picking a third replaces the older one.
+  function toggleStoryType(v: string) {
+    setStoryTypes(prev => prev.includes(v) ? prev.filter(x => x !== v) : [...prev, v].slice(-2))
+  }
   const [storyIdea, setStoryIdea] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -106,7 +111,7 @@ export default function PractitionerGeneratePage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(kind === 'story'
-          ? { topic, ageGroup, story: { type: storyType, idea: storyIdea } }
+          ? { topic, ageGroup, story: { types: storyTypes, other: storyOther, idea: storyIdea } }
           : { topic, ageGroup, style: styles, genre: genres }),
       })
       const data = await res.json()
@@ -173,12 +178,15 @@ export default function PractitionerGeneratePage() {
           {kind === 'story' ? (
             <>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Kind of story</label>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Kind of story <span className="text-gray-400 font-normal text-xs">(pick 1 or 2)</span></label>
                 <div className="flex flex-wrap gap-2">
                   {STORY_CHOICES.map((c, i) => (
-                    <Chip key={c.value} label={c.label} selected={storyType === c.value} onClick={() => setStoryType(c.value)} disabled={loading} i={i} n={STORY_CHOICES.length} />
+                    <Chip key={c.value} label={c.label} selected={storyTypes.includes(c.value)} onClick={() => toggleStoryType(c.value)} disabled={loading} i={i} n={STORY_CHOICES.length} />
                   ))}
                 </div>
+                <input type="text" value={storyOther} onChange={e => setStoryOther(e.target.value)} disabled={loading}
+                  placeholder="Something else? e.g. a bedtime story, a pirate story, a fairy tale"
+                  className="mt-3 w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
                 <p className="text-xs text-gray-400 mt-2">Little ones get a rhythmic, read-aloud picture-book style; older spellers get a richer, more imaginative story.</p>
               </div>
               <div>
