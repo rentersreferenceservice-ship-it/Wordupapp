@@ -582,6 +582,7 @@ function storyInstruction(topic: string, ageGroup: string, story: StoryOptions):
 - Write ${kind} about: "${topic}".${story.idea?.trim() ? ` Story idea / favorite things to include: ${story.idea.trim()}.` : ''}
 - Each hunk: 6–8 sentences (this replaces the usual 4–6), so the story has room to unfold.
 - Invented characters, talking animals, magic and imagination are welcome. Give the main character a name and keep them the same all the way through.
+- Never give characters a specific age or age label (no numbers like \"15\" or \"a 12-year-old\", no \"teenage\"/\"teen\"/\"tween\"), and don't base a character's age on the reader's age group. Describe people simply instead — a young boy, a young girl, a young man, a young woman, an old man, a sweet old lady.
 - The 8 hunks tell ONE continuous story in order: a clear beginning (who, where, what they want), a middle (a problem or adventure that builds), and a satisfying, happy or hopeful ending in hunk 8.
 ${young
   ? `- For little ones (${ageGroup}): rhythmic and playful, like a picture book read aloud. Use rhyme, a repeating line or refrain that comes back in most hunks (e.g. "Up, up, up went the little red kite!"), sound words (splash! zoom!), very short sentences and simple, familiar words. Warm and gentle — nothing scary.`

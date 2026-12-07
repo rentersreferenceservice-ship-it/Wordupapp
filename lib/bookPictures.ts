@@ -94,6 +94,7 @@ ${story ? '- This lesson is a make-believe STORY: retell it with its own charact
 
 For each page also write "scene": two or three sentences describing ${story ? 'a storybook illustration that shows that moment of the story clearly' : 'a realistic photograph that makes that page\'s fact obvious at a glance'}${story ? ' — the characters, what they are doing and how they feel, in the setting of the story. No text in the picture.' : ' — the specific action, cause or comparison, not just the place. Example: for "Going down the mountain is more dangerous than going up." the scene is "Exhausted climbers clipped to a fixed rope carefully step down a steep, icy ridge near the summit of Mount Everest; a sheer drop falls away beside them and clouds are rolling in." Real places and real things only, no text in the picture.'}
 Avoid copyrighted or trademarked characters, logos and brands (e.g. superheroes, cartoon characters, company mascots) in scenes — show real people, objects or places that explain the idea instead.
+Never give characters a specific age or age label (no numbers like "15" or "a 12-year-old", no "teenage"/"teen"/"tween"), and don't base a character's age on the reader's age group. Describe people simply instead — a young boy, a young girl, a young man, a young woman, an old man, a sweet old lady.
 Also write "look": 2–3 sentences describing what stays the same on every page (any recurring people or animals with their exact appearance, the setting, and a color palette), so every picture matches.
 
 Reply with ONLY JSON:
@@ -185,6 +186,7 @@ export async function writeRealisticScenes(lesson: { title: string; ageGroup: st
 ${captions.map((c, i) => `${i + 1}. ${c}`).join('\n')}
 ${context ? `\nIt goes with this lesson, for facts and context:\n${context}\n` : ''}
 For EACH page write "scene": two or three sentences describing a realistic photograph that makes that page's fact obvious at a glance — the specific action, cause or comparison, not just the place. Example: for "Going down the mountain is more dangerous than going up." the scene is "Exhausted climbers clipped to a fixed rope carefully step down a steep, icy ridge near the summit of Mount Everest; a sheer drop falls away beside them and clouds are rolling in." Real places and real things only, no text in the picture. Avoid copyrighted or trademarked characters, logos and brands.
+Never give characters a specific age or age label (no numbers like "15" or "a 12-year-old", no "teenage"/"teen"/"tween"), and don't base a character's age on the reader's age group. Describe people simply instead — a young boy, a young girl, a young man, a young woman, an old man, a sweet old lady.
 Also write "look": 2–3 sentences on what stays the same on every page (any recurring people or animals with their exact appearance, the setting, the light), so every photo matches.
 
 Reply with ONLY JSON: {"look":"...","scenes":["...", ...]} with exactly ${captions.length} scenes, in page order.`,
