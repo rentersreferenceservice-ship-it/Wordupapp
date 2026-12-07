@@ -72,7 +72,12 @@ export async function makeNextBook(): Promise<Record<string, unknown>> {
   const has = new Set((books ?? []).map(b => b.lesson_id as string))
   const { data: own } = await supabase.from('lessons').select('id').eq('practitioner_id', OWNER).order('created_at', { ascending: true }).limit(2000)
   const { data: pub } = await supabase.from('lessons').select('id').is('practitioner_id', null).order('created_at', { ascending: true }).limit(2000)
-  const nextId = [...(own ?? []), ...(pub ?? [])].map(l => l.id as string).find(id => !has.has(id))
+  // New public-library lessons (made in the last 30 days, newest first) come
+  // first, so a book is ready for approval within about an hour of someone
+  // creating one. Then the practitioner's lessons, then older public ones.
+  const since = new Date(Date.now() - 30 * 864e5).toISOString()
+  const { data: fresh } = await supabase.from('lessons').select('id').is('practitioner_id', null).gte('created_at', since).order('created_at', { ascending: false }).limit(200)
+  const nextId = [...(fresh ?? []), ...(own ?? []), ...(pub ?? [])].map(l => l.id as string).find(id => !has.has(id))
   if (!nextId) return ({ done: true, message: 'Every lesson has a flip book.' })
 
   const lesson = await getLesson(nextId)
