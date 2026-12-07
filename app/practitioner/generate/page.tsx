@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { STORY_CHOICES } from '@/app/components/storyChoices'
 import { ombre } from '@/lib/brandOmbre'
 import { useRouter } from 'next/navigation'
 
@@ -60,19 +61,6 @@ function Chip({ label, selected, onClick, disabled, i = 0, n = 1 }: { label: str
   )
 }
 
-// Story lessons (make-believe; see STORY_TYPES in lib/generateLesson.ts).
-const STORY_CHOICES = [
-  { value: 'rhyming', label: '🎵 Rhyming' },
-  { value: 'silly', label: '🤪 Silly & Funny' },
-  { value: 'animals', label: '🐻 Animal Friends' },
-  { value: 'adventure', label: '🗺️ Adventure' },
-  { value: 'mystery', label: '🔍 Mystery' },
-  { value: 'fantasy', label: '🐉 Fantasy & Magic' },
-  { value: 'space', label: '🚀 Space' },
-  { value: 'ocean', label: '🐠 Under the Sea' },
-  { value: 'friendship', label: '🤝 Friendship' },
-  { value: 'feelings', label: '💛 Big Feelings' },
-]
 
 export default function PractitionerGeneratePage() {
   const router = useRouter()

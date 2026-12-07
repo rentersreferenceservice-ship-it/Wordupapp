@@ -16,7 +16,10 @@ export const maxDuration = 300
 
 export async function POST(request: NextRequest) {
   try {
-    const { topic, ageGroup, style, genre, email } = await request.json()
+    const { topic, ageGroup, style, genre, email, story } = await request.json()
+    const storyOpts = story && typeof story === 'object'
+      ? { types: Array.isArray(story.types) ? story.types.map(String).slice(0, 2) : [], other: String(story.other ?? '').slice(0, 120), idea: String(story.idea ?? '').slice(0, 300) }
+      : undefined
 
     if (!topic || !ageGroup) {
       return Response.json({ error: 'Topic and age group are required' }, { status: 400 })
@@ -43,7 +46,7 @@ export async function POST(request: NextRequest) {
         return Response.json({ error: 'SUBSCRIBE_REQUIRED' }, { status: 403 })
       }
 
-      const lesson = await generateLesson(topic, ageGroup, style, genre)
+      const lesson = await generateLesson(topic, ageGroup, style, genre, storyOpts)
       await saveLesson(lesson)
 
       await supabase.from('free_users').upsert(
@@ -67,7 +70,7 @@ export async function POST(request: NextRequest) {
       return Response.json({ error: 'LESSON_LIMIT_REACHED' }, { status: 403 })
     }
 
-    const lesson = await generateLesson(topic, ageGroup, style, genre)
+    const lesson = await generateLesson(topic, ageGroup, style, genre, storyOpts)
     await saveLesson(lesson)
     await incrementLessons(userId)
     return Response.json(lesson)

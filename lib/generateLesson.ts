@@ -580,6 +580,7 @@ function storyInstruction(topic: string, ageGroup: string, story: StoryOptions):
   const kind = kinds.length ? kinds.join(', blended with ') : 'an imaginative story'
   return `STORY LESSON — this lesson is a MAKE-BELIEVE STORY, not a factual lesson. For this lesson these rules REPLACE the content rules about facts, verification, citations and "no invented characters":
 - Write ${kind} about: "${topic}".${story.idea?.trim() ? ` Story idea / favorite things to include: ${story.idea.trim()}.` : ''}
+- Each hunk: 6–8 sentences (this replaces the usual 4–6), so the story has room to unfold.
 - Invented characters, talking animals, magic and imagination are welcome. Give the main character a name and keep them the same all the way through.
 - The 8 hunks tell ONE continuous story in order: a clear beginning (who, where, what they want), a middle (a problem or adventure that builds), and a satisfying, happy or hopeful ending in hunk 8.
 ${young

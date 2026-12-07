@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { STORY_CHOICES } from '@/app/components/storyChoices'
 import { ombre } from '@/lib/brandOmbre'
 import { useRouter } from 'next/navigation'
 import { useUser, SignUpButton } from '@clerk/nextjs'
@@ -79,6 +80,13 @@ export default function GeneratePage() {
       prev.includes(value) ? prev.filter(g => g !== value) : [...prev, value].slice(-2)
     )
   }
+  const [kind, setKind] = useState<'factual' | 'story'>('factual')
+  const [storyTypes, setStoryTypes] = useState<string[]>(['rhyming'])
+  const [storyOther, setStoryOther] = useState('')
+  const [storyIdea, setStoryIdea] = useState('')
+  function toggleStoryType(v: string) {
+    setStoryTypes(prev => prev.includes(v) ? prev.filter(x => x !== v) : [...prev, v].slice(-2))
+  }
   const [email, setEmail] = useState('')
   const [referral, setReferral] = useState('')
   const [loading, setLoading] = useState(false)
@@ -118,7 +126,9 @@ export default function GeneratePage() {
     setError('')
     setLoading(true)
     try {
-      const body: Record<string, unknown> = { topic, ageGroup, style: styles, genre: genres }
+      const body: Record<string, unknown> = kind === 'story'
+        ? { topic, ageGroup, story: { types: storyTypes, other: storyOther, idea: storyIdea } }
+        : { topic, ageGroup, style: styles, genre: genres }
       if (!isSignedIn) body.email = email.trim().toLowerCase()
 
       const res = await fetch('/api/generate', {
@@ -230,12 +240,25 @@ export default function GeneratePage() {
 
         <div className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">Topic</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Lesson type</label>
+            <div className="grid grid-cols-2 gap-2">
+              {([['factual', '📚 Factual', 'Researched, real facts'], ['story', '✨ Story', 'Make-believe, just for fun']] as const).map(([v, label, sub]) => (
+                <button key={v} type="button" disabled={loading} onClick={() => setKind(v)}
+                  className={`text-left rounded-xl border-2 px-4 py-3 transition ${kind === v ? 'bg-[#2a1f17] border-[#2a1f17] text-[#fdf9f4]' : 'bg-[#fdf9f4] border-[#a08060] text-[#2a1f17] hover:bg-[#f0ede8]'}`}>
+                  <span className="block font-bold">{label}</span>
+                  <span className={`block text-xs ${kind === v ? 'text-[#e8d79f]' : 'text-[#8a7060]'}`}>{sub}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">{kind === 'story' ? 'What is the story about?' : 'Topic'}</label>
             <input
               type="text"
               value={topic}
               onChange={e => setTopic(e.target.value)}
-              placeholder="e.g. Photosynthesis, The American Revolution, Emotions"
+              placeholder={kind === 'story' ? 'e.g. a brave little turtle, a trip to the moon, a dragon who is afraid of the dark' : 'e.g. Photosynthesis, The American Revolution, Emotions'}
               className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]"
               disabled={loading}
               onKeyDown={e => e.key === 'Enter' && handleGenerate()}
@@ -254,6 +277,28 @@ export default function GeneratePage() {
             </select>
           </div>
 
+          {kind === 'story' ? (
+            <>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Kind of story <span className="text-gray-400 font-normal text-xs">(pick 1 or 2)</span></label>
+                <div className="flex flex-wrap gap-2">
+                  {STORY_CHOICES.map((c, i) => (
+                    <Chip key={c.value} label={c.label} selected={storyTypes.includes(c.value)} onClick={() => toggleStoryType(c.value)} disabled={loading} i={i} n={STORY_CHOICES.length} />
+                  ))}
+                </div>
+                <input type="text" value={storyOther} onChange={e => setStoryOther(e.target.value)} disabled={loading}
+                  placeholder="Something else? e.g. a bedtime story, a pirate story, a fairy tale"
+                  className="mt-3 w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
+                <p className="text-xs text-gray-400 mt-2">Little ones get a rhythmic, read-aloud picture-book style; older spellers get a richer, more imaginative story.</p>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Story idea or favorite things <span className="text-gray-400 font-normal text-xs">(optional)</span></label>
+                <input type="text" value={storyIdea} onChange={e => setStoryIdea(e.target.value)} disabled={loading}
+                  placeholder="e.g. loves trains and the color green — make Maya the hero"
+                  className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#C9A435]" />
+              </div>
+            </>
+          ) : (<>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Genre <span className="text-gray-400 font-normal text-xs">(pick up to 2 — two makes a cross-subject lesson)</span></label>
             <div className="flex flex-wrap gap-2">
@@ -285,6 +330,8 @@ export default function GeneratePage() {
               ))}
             </div>
           </div>
+
+          </>)}
 
           {!isSignedIn && (
             <div>
