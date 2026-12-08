@@ -1,7 +1,7 @@
 import { getSupabase } from './supabase'
 import { getLesson } from './lessonStore'
 import { createBook, getBook, updateBook, updatePages, type BookPage } from './bookStore'
-import { drawBookPage, writeBookFromLesson } from './bookPictures'
+import { CharacterLessonError, SKIPPED_SUBTITLE, drawBookPage, writeBookFromLesson } from './bookPictures'
 
 // The flip-book maker: each call makes (or finishes) ONE book for the next
 // lesson without one — practitioner lessons first, then public ones. Books
@@ -91,6 +91,11 @@ export async function makeNextBook(): Promise<Record<string, unknown>> {
     const r = await drawMissing(book.id)
     return ({ created: book.id, lesson: lesson.title, ...r })
   } catch (e) {
+    if (e instanceof CharacterLessonError) {
+      // No book for character lessons — a hidden placeholder so it isn't tried again.
+      await supabase.from('books').insert({ practitioner_id: OWNER, title: lesson.title, subtitle: SKIPPED_SUBTITLE, lesson_id: lesson.id, pages: [], visibility: 'private' })
+      return { skipped: lesson.title, reason: e.character }
+    }
     console.error('make-books: could not make a book for', lesson.title, e)
     return { error: e instanceof Error ? e.message : String(e), lesson: lesson.title }
   }

@@ -51,7 +51,8 @@ export async function getBooks(practitionerId: string): Promise<Book[]> {
     .select('*')
     .eq('practitioner_id', practitionerId)
     .order('updated_at', { ascending: false })
-  return (data ?? []).map(mapRow)
+  // Hidden placeholders mark lessons that get no flip book (well-known characters).
+  return (data ?? []).map(mapRow).filter(b => !(b.subtitle ?? '').startsWith('SKIPPED:'))
 }
 
 export async function getPublicBooks(): Promise<Book[]> {

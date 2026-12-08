@@ -11,6 +11,7 @@ export default async function DraftFlipBooks({ lessonId, practitionerId }: { les
     .eq('lesson_id', lessonId)
     .eq('practitioner_id', practitionerId)
     .eq('visibility', 'private')
+    .or('subtitle.is.null,subtitle.not.like.SKIPPED:*') // not the "no book" placeholders
   if (!data?.length) return null
   return (
     <div className="print:hidden my-4 border-2 border-dashed border-[#C9A435] bg-[#fbf5e3] rounded-2xl p-4">

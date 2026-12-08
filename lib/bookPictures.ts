@@ -98,7 +98,9 @@ Avoid copyrighted or trademarked characters, logos and brands (e.g. superheroes,
 Never give characters a specific age or age label (no numbers like "15" or "a 12-year-old", no "teenage"/"teen"/"tween"), and don't base a character's age on the reader's age group. Describe people simply instead — a young boy, a young girl, a young man, a young woman, an old man, a sweet old lady.
 Also write "look": 2–3 sentences describing what stays the same on every page (any recurring people or animals with their exact appearance, the setting, and a color palette), so every picture matches.
 
-Reply with ONLY JSON:
+FIRST CHECK: if the lesson's main subject is a famous copyrighted or trademarked fictional character or franchise (e.g. Marvel or DC superheroes, Pokémon/Pikachu, Looney Tunes, Disney or Pixar characters, Scooby-Doo, Wednesday Addams, Harry Potter, Mario), do NOT write a book — the pictures can't show those characters. Reply with ONLY {"skip":true,"reason":"<the character or franchise>"} instead. Lessons about real people, real places, history, science or original made-up characters are fine.
+
+Otherwise reply with ONLY JSON:
 {"title":"...","look":"...","pages":[{"caption":"...","scene":"..."}]}`,
     }],
   })
@@ -106,6 +108,7 @@ Reply with ONLY JSON:
   const json = firstJson(text)
   if (!json) throw new Error('Could not write the book — please try again.')
   const parsed = JSON.parse(json)
+  if (parsed.skip) throw new CharacterLessonError(String(parsed.reason ?? 'well-known characters'))
   const pages: DraftPage[] = (Array.isArray(parsed.pages) ? parsed.pages : [])
     .filter((p: unknown): p is DraftPage => !!p && typeof (p as DraftPage).caption === 'string')
     .slice(0, 16)
@@ -115,6 +118,15 @@ Reply with ONLY JSON:
 }
 
 export class PictureError extends Error {}
+
+/** The lesson is about famous copyrighted characters — no flip book for it. */
+export class CharacterLessonError extends Error {
+  constructor(public character: string) {
+    super(`This lesson is about ${character}. Flip books can't show well-known characters (the picture service won't draw them, and they belong to their owners), so no book is made for it.`)
+  }
+}
+/** Marks a lesson that gets no flip book (a hidden placeholder, so the maker skips it). */
+export const SKIPPED_SUBTITLE = 'SKIPPED: well-known characters'
 
 /** Draws one page and stores it; returns the picture's public URL. */
 export async function drawBookPage(opts: {

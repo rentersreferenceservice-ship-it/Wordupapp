@@ -3,7 +3,7 @@ import { auth } from '@clerk/nextjs/server'
 import Anthropic from '@anthropic-ai/sdk'
 import { getLesson } from '@/lib/lessonStore'
 import { createBook, updateBook, updatePages } from '@/lib/bookStore'
-import { writeBookFromLesson } from '@/lib/bookPictures'
+import { CharacterLessonError, writeBookFromLesson } from '@/lib/bookPictures'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 120
@@ -26,6 +26,7 @@ export async function POST(req: NextRequest) {
     await updatePages(book.id, userId, draft.pages.map(p => ({ imageUrl: '', caption: p.caption, scene: p.scene, look: draft.look, art: draft.art })))
     return Response.json({ id: book.id })
   } catch (e) {
+    if (e instanceof CharacterLessonError) return Response.json({ error: e.message }, { status: 422 })
     console.error('from-lesson failed:', e)
     if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) {
       return Response.json({ error: "The AI service isn't accepting the app's key right now." }, { status: 503 })
