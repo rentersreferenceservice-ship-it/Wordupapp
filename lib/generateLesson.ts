@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk'
+import { OVERUSED_NAMES, pickNames } from './storyNames'
 import type { Lesson, Hunk } from './types'
 import { v4 as uuidv4 } from 'uuid'
 import { addBrainBreaks } from './brainBreaks'
@@ -572,6 +573,9 @@ export const STORY_TYPES: Record<string, string> = {
 export interface StoryOptions { type?: string; types?: string[]; other?: string; idea?: string }
 
 function storyInstruction(topic: string, ageGroup: string, story: StoryOptions): string {
+  // Names picked at random for every story — AI writers otherwise reuse the
+  // same few (Mara, Pip…). A name given in the story idea wins.
+  const [hero, friend, other] = pickNames(3)
   const young = /young children|6.8/i.test(ageGroup)
   const mid = /children|9.11/i.test(ageGroup) && !young
   // Up to 2 kinds blended together, plus anything typed in "Something else".
@@ -581,7 +585,8 @@ function storyInstruction(topic: string, ageGroup: string, story: StoryOptions):
   return `STORY LESSON — this lesson is a MAKE-BELIEVE STORY, not a factual lesson. For this lesson these rules REPLACE the content rules about facts, verification, citations and "no invented characters":
 - Write ${kind} about: "${topic}".${story.idea?.trim() ? ` Story idea / favorite things to include: ${story.idea.trim()}.` : ''}
 - Each hunk: 6–8 sentences (this replaces the usual 4–6), so the story has room to unfold.
-- Invented characters, talking animals, magic and imagination are welcome. Give the main character a name and keep them the same all the way through.
+- Invented characters, talking animals, magic and imagination are welcome. Keep each character's name the same all the way through.
+- NAMES: unless the story idea above names the hero, the main character is named ${hero}; if more named characters are needed, use ${friend} and then ${other}. Never use these overused names: ${OVERUSED_NAMES.join(', ')}.
 - Never give characters a specific age or age label (no numbers like \"15\" or \"a 12-year-old\", no \"teenage\"/\"teen\"/\"tween\"), and don't base a character's age on the reader's age group. Describe people simply instead — a young boy, a young girl, a young man, a young woman, an old man, a sweet old lady.
 - The 8 hunks tell ONE continuous story in order: a clear beginning (who, where, what they want), a middle (a problem or adventure that builds), and a satisfying, happy or hopeful ending in hunk 8.
 ${young
@@ -589,7 +594,7 @@ ${young
   : mid
     ? `- For ${ageGroup}: lively and imaginative, with vivid description, a little suspense, humor and a character the reader roots for. Some rhythm and fun word play is welcome.`
     : `- For ${ageGroup}: rich and imaginative — interesting choices, vivid settings, real stakes and some depth (courage, curiosity, kindness, what-would-you-do moments). Respectful, never babyish.`}
-- Still open with a clear first sentence that sets the scene, so a speller who only hears it understands (no "Meet…" openers).
+- OPENING: begin in the middle of something happening — the place, the weather, a sound, an action (e.g. "Rain drummed on the lighthouse roof all night."). Do NOT start by introducing the main character: no "Meet…", "This is…", "There once was a…named…", "Once upon a time there lived…" or "Hi, my name is…". The character comes in naturally once the story is moving. The first sentence must still be clear to a speller who only hears it.
 - Questions follow all the usual rules: KNOWN and SEMI-OPEN answers come word for word from the story text; MATH can count things in the story; PRIOR KNOWLEDGE asks about the real world the story touches (e.g. real animals, places, weather); OPEN and VAKT invite imagination and feelings ("Imagine you are riding the dragon — what do you see?"). Writing prompts invite the speller's own ideas for the story.
 - KEYWORDS are spelling words from the story, age-appropriate as usual.
 - "citations" must be an empty array [] (it's a made-up story). Include "#Story" in the hashtags.`
