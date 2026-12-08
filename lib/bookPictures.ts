@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk'
+import sharp from 'sharp'
 import { getSupabase } from './supabase'
 
 // Flip books made from a lesson, with pictures drawn by OpenAI's image model
@@ -166,8 +167,11 @@ export async function drawBookPage(opts: {
 
   const supabase = getSupabase()
   await supabase.storage.createBucket('book-images', { public: true }).catch(() => {})
-  const path = `${opts.practitionerId}/auto-${opts.bookId}-p${opts.index + 1}-${Date.now()}.png`
-  const { error } = await supabase.storage.from('book-images').upload(path, Buffer.from(b64, 'base64'), { contentType: 'image/png' })
+  // Saved as WebP (~10× smaller than the PNG the picture service sends), so
+  // book pages load quickly on tablets. Looks the same at book size.
+  const webp = await toWebp(Buffer.from(b64, 'base64'))
+  const path = `${opts.practitionerId}/auto-${opts.bookId}-p${opts.index + 1}-${Date.now()}.webp`
+  const { error } = await supabase.storage.from('book-images').upload(path, webp, { contentType: 'image/webp' })
   if (error) throw new PictureError(`Could not save the picture: ${error.message}`)
   return supabase.storage.from('book-images').getPublicUrl(path).data.publicUrl
 }
@@ -198,4 +202,9 @@ Reply with ONLY JSON: {"look":"...","scenes":["...", ...]} with exactly ${captio
   const parsed = JSON.parse(json)
   const scenes: string[] = Array.isArray(parsed.scenes) ? parsed.scenes.map((x: unknown) => String(x ?? '')) : []
   return { look: String(parsed.look ?? ''), scenes: captions.map((c, i) => scenes[i]?.trim() || c) }
+}
+
+/** A book picture as a smaller WebP (max 1024px, good quality). */
+export async function toWebp(input: Buffer): Promise<Buffer> {
+  return sharp(input).resize(1024, 1024, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toBuffer()
 }

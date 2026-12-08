@@ -216,6 +216,15 @@ export default function BookViewer({ book }: { book: Book }) {
     window.speechSynthesis.speak(u)
   }
 
+  // Load the pictures just ahead (and behind) while this page is being read,
+  // so turning the page is instant.
+  useEffect(() => {
+    const urls = [index + 1, index + 2, index - 1]
+      .map(i => (i === 0 ? book.coverImageUrl : book.pages[i - 1]?.imageUrl))
+      .filter((u): u is string => !!u)
+    urls.forEach(u => { const img = new Image(); img.src = u })
+  }, [index, book])
+
   // Stop reading when the page turns or the book closes.
   useEffect(() => stopReading, [index]) // eslint-disable-line react-hooks/exhaustive-deps
 
