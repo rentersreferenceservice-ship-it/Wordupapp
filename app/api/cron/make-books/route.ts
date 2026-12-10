@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
 import { makeNextBook } from '@/lib/autoBooks'
+import { topUpColoringLibrary } from '@/lib/coloringLibrary'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 300
@@ -12,6 +13,8 @@ export async function GET(req: NextRequest) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 })
   }
   if (process.env.BOOK_AUTOMAKE === 'off') return Response.json({ paused: true })
+  // Build up the Ocular Motor coloring page collection, one page per run, until it has enough.
+  const coloring = await topUpColoringLibrary().catch(() => null)
   const r = await makeNextBook()
-  return Response.json(r, { status: r.error ? 500 : 200 })
+  return Response.json({ ...r, coloring }, { status: r.error ? 500 : 200 })
 }
