@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { keywordsIn } from '@/lib/keywords'
 import ColoringPageCard from '@/app/components/ColoringPageCard'
 import { ReadinessPanel, AfterChips, useSessionContext } from '@/app/practitioner/components/SessionContextPanel'
 import { STATE_OPTIONS, type SessionContext } from '@/lib/sessionContext'
@@ -26,14 +27,10 @@ const QUESTION_COLORS: Record<QuestionType, string> = {
   OPEN: '#db2777',
 }
 
+// Spelling words: single whole ALL-CAPS words, ignoring pronunciation
+// guides in parentheses (so "(bar-THOL-uh-myoo)" never adds "THOL").
 function extractKeywords(text: string): string[] {
-  const matches = text.match(/\b[A-Z][A-Z\s\-']{1,}[A-Z]\b/g) ?? []
-  const unique: string[] = []
-  for (const m of matches) {
-    const word = m.trim()
-    if (word.length >= 2 && !unique.includes(word)) unique.push(word)
-  }
-  return unique
+  return keywordsIn(text)
 }
 
 interface QuestionCapture {

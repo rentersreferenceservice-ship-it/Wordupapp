@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import { keywordsIn } from '@/lib/keywords'
 import { ReadinessPanel, AfterChips, useSessionContext } from '@/app/practitioner/components/SessionContextPanel'
 import { STATE_OPTIONS, type SessionContext } from '@/lib/sessionContext'
 import { useRouter } from 'next/navigation'
@@ -9,14 +10,10 @@ import type { Hunk } from '@/lib/types'
 import SessionNotesImages from '../SessionNotesImages'
 import SmartNotesField from '@/app/practitioner/components/SmartNotesField'
 
+// Spelling words: single whole ALL-CAPS words, ignoring pronunciation
+// guides in parentheses (so "(bar-THOL-uh-myoo)" never adds "THOL").
 function extractKeywords(text: string): string[] {
-  const matches = text.match(/\b[A-Z][A-Z\s\-']{1,}[A-Z]\b/g) ?? []
-  const unique: string[] = []
-  for (const m of matches) {
-    const trimmed = m.trim()
-    if (!unique.includes(trimmed)) unique.push(trimmed)
-  }
-  return unique
+  return keywordsIn(text)
 }
 
 function synthResponsesFromHunks(hunks: Hunk[]): SessionResponse[] {
