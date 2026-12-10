@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk'
+import { enforceKeywords } from './enforceKeywords'
 import { OVERUSED_NAMES, pickNames } from './storyNames'
 import type { Lesson, Hunk } from './types'
 import { v4 as uuidv4 } from 'uuid'
@@ -27,7 +28,8 @@ CONTENT RULES (non-negotiable):
 
 LESSON STRUCTURE RULES (non-negotiable):
 - Each hunk: 4–6 sentences (clear, engaging, scaffolded)
-- Each hunk: 4–6 KEYWORDS in ALL CAPS (first appearance only) — never fewer than 4.
+- Each hunk: 5–7 KEYWORDS in ALL CAPS (first appearance only) — never fewer than 5.
+- Never repeat a KEYWORD anywhere in the lesson: once a word has been a spelling word in one hunk, it is written in normal letters everywhere after that, and each hunk's KEYWORDS are new words.
 - Every KEYWORD is ONE single, whole word, spelled one word at a time on the letterboard: no two-word phrases (write SOLAR and SYSTEM in caps only if each is its own keyword — never "SOLAR SYSTEM" as one keyword), no hyphenated words, no abbreviations or acronyms (NASA, DNA), no numbers, no possessives ('s), and never a fragment of a word.
 - PRONUNCIATION: any word a reader might stumble over when reading aloud — scientific or Latin/Greek names, foreign or Indigenous names and places, uncommon technical terms — gets a simple pronunciation guide in parentheses right after its FIRST appearance, written in easy capitalized syllables, e.g. "QUETZALCOATLUS (KET-sul-koh-AT-lus)", "Tenochtitlan (teh-noch-TEET-lahn)". This applies whether or not the word is a keyword. Everyday words never get one.
 - CRITICAL: Any specialized term that appears as an answer in a question MUST first appear as a KEYWORD in ALL CAPS in the hunk text. The student must see the word spelled out in the hunk before being asked to spell it on the letterboard. Example: if a question asks "What is the name for seeing colors when you hear music?" and the answer is SYNESTHESIA, then SYNESTHESIA must appear in ALL CAPS in the hunk text.
@@ -772,7 +774,9 @@ FACT RULES: Every specific fact in the lesson — dates, numbers, measurements, 
     : correctedHunks
 
   // Programmatically verify and fix any PK questions whose answer is in the hunk text
-  const hunksVerified = await fixBadPriorKnowledge(hunksWithYoutube as Lesson['hunks'], client)
+  const hunksChecked = await fixBadPriorKnowledge(hunksWithYoutube as Lesson['hunks'], client)
+  // 5–7 spelling words per hunk, none repeated in the lesson (fixes only capitalization).
+  const hunksVerified = await enforceKeywords(hunksChecked, client).catch(() => hunksChecked)
 
   const lesson: Lesson = {
     id: uuidv4(),
