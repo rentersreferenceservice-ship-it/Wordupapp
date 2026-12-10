@@ -1,4 +1,5 @@
 ﻿import { notFound } from 'next/navigation'
+import ColoringPageCard from '@/app/components/ColoringPageCard'
 import SendPictureButton from '@/app/components/SendPictureButton'
 import MakeBookButton from '@/app/practitioner/lessons/[id]/MakeBookButton'
 import DraftFlipBooks from '@/app/practitioner/lessons/[id]/DraftFlipBooks'
@@ -215,6 +216,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         {lesson.author && <p className="text-center text-[9pt] text-gray-500 mb-1">By {lesson.author}</p>}
         <LessonFlipBooks lessonId={id} />
         {isAdmin && userId && <DraftFlipBooks lessonId={id} practitionerId={userId} />}
+        <ColoringPageCard lessonId={id} title={lesson.title} initialUrl={lesson.hunks[lesson.hunks.length - 1]?.coloringPage?.imageUrl} canMake={isSubscribed} />
 
         {lesson.hashtags?.length > 0 && (
           <p className="text-center text-sm text-[#8a7060] mb-4">

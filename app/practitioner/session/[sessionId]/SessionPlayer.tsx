@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef, useCallback } from 'react'
+import ColoringPageCard from '@/app/components/ColoringPageCard'
 import { ReadinessPanel, AfterChips, useSessionContext } from '@/app/practitioner/components/SessionContextPanel'
 import { STATE_OPTIONS, type SessionContext } from '@/lib/sessionContext'
 import { GameResultContext, postGameResult, type GameResult } from '@/app/components/gameComplete'
@@ -1236,6 +1237,10 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
         {/* Lesson content card */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-4">
           <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">Hunk {hunk.number}</p>
+          {/* The lesson's coloring page, available on every hunk. */}
+          <ColoringPageCard compact lessonId={lessonId} title={lesson.title} canMake
+            initialUrl={lesson.hunks[lesson.hunks.length - 1]?.coloringPage?.imageUrl}
+            onSend={g => handleSendGameToTt(g)} />
 
           {hunk.imageUrl && (
             <>
@@ -1248,6 +1253,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
           )}
 
           <p className="text-gray-900 leading-relaxed mb-5">{hunk.text}</p>
+
           {hunk.watchVideo && (
             <WatchVideoCard video={hunk.watchVideo} onSendToTablet={() => handleSendVideoToTt(hunk.watchVideo!.videoId, hunk.watchVideo!.title)} />
           )}

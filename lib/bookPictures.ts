@@ -220,3 +220,60 @@ Reply with ONLY JSON: {"look":"...","scenes":["...", ...]} with exactly ${captio
 export async function toWebp(input: Buffer): Promise<Buffer> {
   return sharp(input).resize(1024, 1024, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toBuffer()
 }
+
+/** A coloring page for a lesson: bold black outlines on white, simple enough
+ *  for finger painting. If the lesson's flip book has a cover, its main
+ *  character/subject is traced from it so the page matches the book. */
+export async function drawColoringPage(opts: { lessonId: string; title: string; summary: string; ageGroup: string; isStory: boolean; coverUrl?: string | null }): Promise<string> {
+  const key = process.env.OPENAI_API_KEY
+  if (!key) throw new PictureError('The picture service isn’t set up yet (no OpenAI key on the server).')
+  const model = await pickImageModel(key)
+  if (!model) throw new PictureError('OpenAI isn’t letting this account use its picture maker yet.')
+  const young = /young children|6.8/i.test(opts.ageGroup)
+  const prompt = [
+    'A children\'s coloring page: pure black outlines on a plain white background. No color, no gray, no shading, no texture, no hatching.',
+    young
+      ? 'Very simple: one big main subject with thick, bold, smooth outlines and a few large, closed areas to color — easy for a young child coloring with a finger.'
+      : 'Simple but interesting: one main subject with bold, clean outlines, closed areas of medium size and a little detail — not babyish, still easy to color with a finger.',
+    'Centered, filling most of the page, with only a very simple background (or none).',
+    'Absolutely no words, letters, numbers or logos.',
+    'Never a copyrighted or trademarked character.',
+    opts.coverUrl
+      ? 'Trace the main character or subject of the attached picture as this coloring page (same character, same pose idea), as clean line art.'
+      : `Subject: the main ${opts.isStory ? 'character' : 'subject'} of this lesson — "${opts.title}". ${opts.summary}`,
+  ].join('\n')
+
+  let res: Response
+  if (opts.coverUrl) {
+    const ref = await fetch(opts.coverUrl)
+    if (!ref.ok) throw new PictureError('Could not load the book cover.')
+    const form = new FormData()
+    form.append('model', model)
+    form.append('prompt', prompt)
+    form.append('size', '1024x1024')
+    form.append('quality', 'medium')
+    form.append('image[]', new Blob([await ref.arrayBuffer()], { type: ref.headers.get('content-type') ?? 'image/png' }), 'cover.png')
+    res = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { Authorization: `Bearer ${key}` }, body: form })
+  } else {
+    res = await fetch('https://api.openai.com/v1/images/generations', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model, prompt, size: '1024x1024', quality: 'medium', n: 1 }),
+    })
+  }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    console.error('OpenAI coloring page error:', res.status, data?.error?.message)
+    throw new PictureError('The picture service couldn’t draw this coloring page — please try again.')
+  }
+  const b64: string | undefined = data?.data?.[0]?.b64_json
+  if (!b64) throw new PictureError('The picture service sent back no picture — please try again.')
+  // Pure black-and-white keeps the lines crisp for coloring underneath.
+  const png = await sharp(Buffer.from(b64, 'base64')).resize(1024, 1024, { fit: 'inside' }).grayscale().threshold(170).png({ compressionLevel: 9 }).toBuffer()
+  const supabase = getSupabase()
+  await supabase.storage.createBucket('book-images', { public: true }).catch(() => {})
+  const path = `coloring/${opts.lessonId}-${Date.now()}.png`
+  const { error } = await supabase.storage.from('book-images').upload(path, png, { contentType: 'image/png' })
+  if (error) throw new PictureError(`Could not save the coloring page: ${error.message}`)
+  return supabase.storage.from('book-images').getPublicUrl(path).data.publicUrl
+}

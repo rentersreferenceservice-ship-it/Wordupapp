@@ -6,6 +6,7 @@ import { playCorrect, playWin, playWrong } from './sounds'
 import type { BrainBreak } from '@/lib/types'
 import EyeHandGameView from './EyeHandGames'
 import DressUp from './DressUp'
+import FingerPaint from './FingerPaint'
 import dynamic from 'next/dynamic'
 
 // LevelRunner renders BrainBreakGame itself, so load it lazily (no import cycle).
@@ -35,6 +36,7 @@ export const BRAIN_BREAK_NAMES: Record<BrainBreak['type'], string> = {
   spotdiff: 'Spot the Difference',
   reachpoke: 'Reach & Poke',
   chase: 'Chase It',
+  paint: 'Coloring Page',
   balloons: 'Balloon Float',
   fireflies: 'Fireflies',
   lettertrail: 'Letter Trail',
@@ -397,6 +399,7 @@ export default function BrainBreakGame({ game }: { game: BrainBreak }) {
 
 function GameView({ game }: { game: BrainBreak }) {
   switch (game.type) {
+    case 'paint': return <FingerPaint imageUrl={game.imageUrl} title={game.title} />
     case 'hangman': return <WordGuess word={game.word} hint={game.hint} more={game.more} />
     case 'match': return <PictureMatch pairs={game.pairs} />
     case 'wordsearch': return <WordSearch words={game.words} size={game.size} />

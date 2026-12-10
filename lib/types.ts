@@ -27,6 +27,8 @@ export interface Hunk {
   brainBreak?: BrainBreak
   /** Short "Watch & listen" clip for sensory-rich pages (see lib/watchVideos.ts). */
   watchVideo?: { videoId: string; title: string; duration: string; description: string }
+  /** On the lesson's last hunk: its finger-painting coloring page (see lib/bookPictures.ts drawColoringPage). */
+  coloringPage?: { imageUrl: string }
 }
 
 // Short sensory-break games placed between hunks. Built for spellers:
@@ -70,6 +72,8 @@ export type EyeHandGame =
   | { type: 'copytaps'; pads: number; length: number; rounds: number }
   | { type: 'coloring'; page: string }
   | { type: 'findit'; scene: string; targets: number; clutter: number; size: number }
+  // Finger-painting coloring page (one per lesson): tap a color, color with a finger
+  | { type: 'paint'; imageUrl: string; title?: string }
   | { type: 'chase'; path: 'straight' | 'wave' | 'zigzag' | 'loop'; speed: GameSpeed; size: TargetSize; trips: number; style?: GameStyle }
   | { type: 'dressup'; scenario: string; distractors: number }
   // Picture Puzzle: a series of levels (more pieces each time). Each level is

@@ -1,4 +1,5 @@
 ﻿import { notFound, redirect } from 'next/navigation'
+import ColoringPageCard from '@/app/components/ColoringPageCard'
 import OmbreRow from '@/app/components/OmbreRow'
 import LessonFlipBooks from '@/app/components/LessonFlipBooks'
 import DraftFlipBooks from './DraftFlipBooks'
@@ -86,6 +87,7 @@ export default async function PractitionerLessonPage({ params }: { params: Promi
         {lesson.author && <p className="text-center text-[9pt] text-gray-500 mb-1">By {lesson.author}</p>}
         <LessonFlipBooks lessonId={id} />
         <DraftFlipBooks lessonId={id} practitionerId={userId} />
+        <ColoringPageCard lessonId={id} title={lesson.title} initialUrl={lesson.hunks[lesson.hunks.length - 1]?.coloringPage?.imageUrl} canMake={true} />
 
         {lesson.hashtags?.length > 0 && (
           <p className="text-center text-sm text-[#8a7060] mb-8">
