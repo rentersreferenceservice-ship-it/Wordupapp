@@ -11,10 +11,11 @@ interface TabletConnectionValue {
   code: string | null
   sendQuestion: (text: string) => void
   sendVideo: (videoId: string, title?: string) => void
+  sendImage: (url: string, caption?: string) => void
   sendGame: (game: BrainBreak) => void
 }
 
-const TabletConnectionContext = createContext<TabletConnectionValue>({ code: null, sendQuestion: () => {}, sendVideo: () => {}, sendGame: () => {} })
+const TabletConnectionContext = createContext<TabletConnectionValue>({ code: null, sendQuestion: () => {}, sendVideo: () => {}, sendImage: () => {}, sendGame: () => {} })
 
 export function useTabletConnection() {
   return useContext(TabletConnectionContext)
@@ -98,6 +99,13 @@ export default function TabletConnectionProvider({ children }: { children: React
     setTimeout(() => setSent(null), 2000)
   }
 
+  function sendImage(url: string, caption?: string) {
+    if (!channelRef.current) return
+    channelRef.current.send({ type: 'broadcast', event: 'image', payload: { url, caption } })
+    setSent('Picture')
+    setTimeout(() => setSent(null), 2000)
+  }
+
   function sendGame(game: BrainBreak) {
     if (!channelRef.current) return
     channelRef.current.send({ type: 'broadcast', event: 'game', payload: { game } })
@@ -106,7 +114,7 @@ export default function TabletConnectionProvider({ children }: { children: React
   }
 
   return (
-    <TabletConnectionContext.Provider value={{ code, sendQuestion, sendVideo, sendGame }}>
+    <TabletConnectionContext.Provider value={{ code, sendQuestion, sendVideo, sendImage, sendGame }}>
       <div className="mb-4 bg-[#fbf5e3] border border-[#e8d79f] rounded-xl px-4 py-3 print:hidden">
         {code ? (
           <div className="flex items-center justify-between flex-wrap gap-2">

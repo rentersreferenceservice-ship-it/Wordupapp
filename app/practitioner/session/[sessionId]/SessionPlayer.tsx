@@ -224,6 +224,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
   // Type to Talk live sync — a paired tablet the student types answers into
   const [ttPanelOpen, setTtPanelOpen] = useState(false)
   const [ttCode, setTtCode] = useState<string | null>(null)
+  const [pictureSent, setPictureSent] = useState(false)
   const [ttQrDataUrl, setTtQrDataUrl] = useState<string | null>(null)
   const [ttConnecting, setTtConnecting] = useState(false)
   const [ttError, setTtError] = useState('')
@@ -345,6 +346,13 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
   async function handleSendVideoToTt(videoId: string, title?: string) {
     await ensureTtChannel()
     ttChannelRef.current?.send({ type: 'broadcast', event: 'video', payload: { videoId, title } })
+  }
+
+  async function handleSendImageToTt(url: string, caption?: string) {
+    await ensureTtChannel()
+    ttChannelRef.current?.send({ type: 'broadcast', event: 'image', payload: { url, caption } })
+    setPictureSent(true)
+    setTimeout(() => setPictureSent(false), 1500)
   }
 
   async function handleSendGameToTt(game: BrainBreak) {
@@ -1230,7 +1238,13 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
           <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">Hunk {hunk.number}</p>
 
           {hunk.imageUrl && (
-            <img src={hunk.imageUrl} alt={hunk.imageAlt || ''} className="w-full max-h-48 object-contain rounded-xl mb-4 bg-gray-50" />
+            <>
+              <img src={hunk.imageUrl} alt={hunk.imageAlt || ''} className="w-full max-h-48 object-contain rounded-xl mb-2 bg-gray-50" />
+              <button type="button" onClick={() => handleSendImageToTt(hunk.imageUrl!, hunk.imageAlt)}
+                className="mb-4 text-xs font-semibold bg-[#fdf9f4] text-[#2a1f17] border-2 border-[#a08060] px-3 py-1.5 rounded-lg hover:bg-[#f0ede8]">
+                {pictureSent ? '✓ Sent' : '📲 Send picture to tablet'}
+              </button>
+            </>
           )}
 
           <p className="text-gray-900 leading-relaxed mb-5">{hunk.text}</p>

@@ -1,4 +1,5 @@
 ﻿import { notFound } from 'next/navigation'
+import SendPictureButton from '@/app/components/SendPictureButton'
 import MakeBookButton from '@/app/practitioner/lessons/[id]/MakeBookButton'
 import DraftFlipBooks from '@/app/practitioner/lessons/[id]/DraftFlipBooks'
 import OmbreRow from '@/app/components/OmbreRow'
@@ -237,6 +238,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
                 className="w-full max-h-48 object-contain rounded-xl mb-3 bg-gray-50"
               />
             )}
+            {hunk.imageUrl && <SendPictureButton url={hunk.imageUrl} caption={hunk.imageAlt} />}
             <p className="mb-3 text-gray-900 leading-relaxed">{hunk.text}</p>
             {hunk.watchVideo && <WatchVideoCard video={hunk.watchVideo} />}
             <div className="space-y-2 pl-2">

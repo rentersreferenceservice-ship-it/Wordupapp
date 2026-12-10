@@ -31,6 +31,7 @@ export default function LiveClient({ code }: { code: string }) {
   const [deviceConnectedNotice, setDeviceConnectedNotice] = useState(false)
   const [video, setVideo] = useState<{ videoId: string; title?: string } | null>(null)
   const [game, setGame] = useState<BrainBreak | null>(null)
+  const [picture, setPicture] = useState<{ url: string; caption?: string } | null>(null)
   const channelRef = useRef<ReturnType<ReturnType<typeof getSupabaseBrowserClient>['channel']> | null>(null)
   const questionRef = useRef<LiveQuestion | null>(null)
   const latestAnswerRef = useRef('')
@@ -90,6 +91,10 @@ export default function LiveClient({ code }: { code: string }) {
       .on('broadcast', { event: 'video' }, (payload) => {
         const data = payload.payload as { videoId: string; title?: string }
         if (data.videoId) setVideo({ videoId: data.videoId, title: data.title })
+      })
+      .on('broadcast', { event: 'image' }, (payload) => {
+        const data = payload.payload as { url?: string; caption?: string }
+        if (data.url && /^https:\/\//.test(data.url)) setPicture({ url: data.url, caption: data.caption })
       })
       .on('broadcast', { event: 'game' }, (payload) => {
         const data = payload.payload as { game?: BrainBreak }
@@ -195,6 +200,14 @@ export default function LiveClient({ code }: { code: string }) {
         </GameResultContext.Provider>
       )}
       {video && <VideoOverlay videoId={video.videoId} title={video.title} onClose={() => setVideo(null)} />}
+      {picture && (
+        <div className="fixed inset-0 z-50 bg-[#2a1f17] flex flex-col items-center justify-center p-4" onClick={() => setPicture(null)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={picture.url} alt={picture.caption ?? ''} className="max-w-full max-h-[80dvh] object-contain rounded-xl" />
+          {picture.caption && <p className="text-[#fdf9f4] text-xl mt-3 text-center max-w-2xl">{picture.caption}</p>}
+          <button type="button" onClick={() => setPicture(null)} className="mt-4 bg-[#C9A435] text-[#2a1f17] px-8 py-3 rounded-full text-lg font-bold">✓ Done</button>
+        </div>
+      )}
     </>
   )
 
@@ -243,7 +256,8 @@ export default function LiveClient({ code }: { code: string }) {
         key={question.sequence}
         currentQuestion={question.text}
         onLiveChange={handleLiveChange}
-        rows={10}
+        rows={3}
+        large
       />
       {connectQrDataUrl && (
         <div className="mt-4 text-center">
