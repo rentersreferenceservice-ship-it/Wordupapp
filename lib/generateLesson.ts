@@ -27,7 +27,9 @@ CONTENT RULES (non-negotiable):
 
 LESSON STRUCTURE RULES (non-negotiable):
 - Each hunk: 4–6 sentences (clear, engaging, scaffolded)
-- Each hunk: 5–7 KEYWORDS in ALL CAPS (first appearance only)
+- Each hunk: 4–6 KEYWORDS in ALL CAPS (first appearance only) — never fewer than 4.
+- Every KEYWORD is ONE single, whole word, spelled one word at a time on the letterboard: no two-word phrases (write SOLAR and SYSTEM in caps only if each is its own keyword — never "SOLAR SYSTEM" as one keyword), no hyphenated words, no abbreviations or acronyms (NASA, DNA), no numbers, no possessives ('s), and never a fragment of a word.
+- PRONUNCIATION: any word a reader might stumble over when reading aloud — scientific or Latin/Greek names, foreign or Indigenous names and places, uncommon technical terms — gets a simple pronunciation guide in parentheses right after its FIRST appearance, written in easy capitalized syllables, e.g. "QUETZALCOATLUS (KET-sul-koh-AT-lus)", "Tenochtitlan (teh-noch-TEET-lahn)". This applies whether or not the word is a keyword. Everyday words never get one.
 - CRITICAL: Any specialized term that appears as an answer in a question MUST first appear as a KEYWORD in ALL CAPS in the hunk text. The student must see the word spelled out in the hunk before being asked to spell it on the letterboard. Example: if a question asks "What is the name for seeing colors when you hear music?" and the answer is SYNESTHESIA, then SYNESTHESIA must appear in ALL CAPS in the hunk text.
 - KEYWORDS are the spelling words students will spell on the letterboard — they MUST be age-appropriate in length and complexity:
   - Young Children (ages 6–8): short, common words only (3–5 letters) — e.g. BEAT, SONG, DRUM, FAST, LOUD. Words like SYMPHONY, ORCHESTRA, INSTRUMENT, NOCTURNAL are too long — write them in the text but do NOT put them in ALL CAPS and do NOT use them as answers
