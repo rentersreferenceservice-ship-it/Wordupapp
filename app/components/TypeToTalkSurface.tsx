@@ -1,6 +1,6 @@
 'use client'
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ChangeEvent } from 'react'
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ChangeEvent, useLayoutEffect } from 'react'
 
 const SENTENCE_ENDERS = ['.', '!', '?']
 const SPEECH_RATE = 1.15
@@ -39,6 +39,19 @@ const SIZE_KEY = 'tt-tablet-text-size'
 const TypeToTalkSurface = forwardRef<TypeToTalkSurfaceHandle, TypeToTalkSurfaceProps>(
   function TypeToTalkSurface({ placeholder, rows = 10, currentQuestion, onLiveChange, large = false }, ref) {
     const [size, setSize] = useState(3)
+    // On the speller's tablet the box starts small and grows a line at a time
+    // as they write (up to about 8 lines, then it scrolls).
+    const boxRef = useRef<HTMLTextAreaElement>(null)
+    useLayoutEffect(() => {
+      const el = boxRef.current
+      if (!el || !large) return
+      const line = parseFloat(getComputedStyle(el).lineHeight) || 32
+      const pad = el.offsetHeight - el.clientHeight + parseFloat(getComputedStyle(el).paddingTop) + parseFloat(getComputedStyle(el).paddingBottom)
+      el.style.height = 'auto'
+      const want = Math.min(el.scrollHeight + (el.offsetHeight - el.clientHeight), line * 8 + pad)
+      el.style.height = `${Math.max(want, line * rows + pad)}px`
+      el.style.overflowY = el.scrollHeight > want ? 'auto' : 'hidden'
+    })
     useEffect(() => {
       if (!large) return
       try { const n = parseInt(localStorage.getItem(SIZE_KEY) ?? '', 10); if (n >= 0 && n < QUESTION_SIZES.length) setSize(n) } catch {}
@@ -156,6 +169,7 @@ const TypeToTalkSurface = forwardRef<TypeToTalkSurfaceHandle, TypeToTalkSurfaceP
           </div>
         </div>
         <textarea
+          ref={boxRef}
           value={text}
           onChange={handleTextChange}
           onFocus={unlockSpeech}
@@ -165,7 +179,7 @@ const TypeToTalkSurface = forwardRef<TypeToTalkSurfaceHandle, TypeToTalkSurfaceP
           autoCapitalize="off"
           autoComplete="off"
           spellCheck={false}
-          className={`w-full border-2 border-[#a08060] rounded-xl px-4 py-3 leading-relaxed font-serif focus:outline-none focus:ring-2 focus:ring-[#C9A435] resize-y ${large ? ANSWER_SIZES[size] : 'text-base'}`}
+          className={`w-full border-2 border-[#a08060] rounded-xl px-4 py-3 leading-relaxed font-serif focus:outline-none focus:ring-2 focus:ring-[#C9A435] ${large ? 'resize-none' : 'resize-y'} ${large ? ANSWER_SIZES[size] : 'text-base'}`}
         />
         <p className="text-xs text-gray-400">Press Enter twice to finish a paragraph — it will be read aloud.</p>
       </div>
