@@ -1,6 +1,6 @@
 'use client'
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ChangeEvent, useLayoutEffect } from 'react'
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ChangeEvent } from 'react'
 
 const SENTENCE_ENDERS = ['.', '!', '?']
 const SPEECH_RATE = 1.15
@@ -35,23 +35,11 @@ interface TypeToTalkSurfaceProps {
 const QUESTION_SIZES = ['text-xl', 'text-2xl', 'text-3xl', 'text-4xl', 'text-5xl']
 const ANSWER_SIZES = ['text-lg', 'text-xl', 'text-2xl', 'text-3xl', 'text-4xl']
 const SIZE_KEY = 'tt-tablet-text-size'
+const NEWLINE = String.fromCharCode(10)
 
 const TypeToTalkSurface = forwardRef<TypeToTalkSurfaceHandle, TypeToTalkSurfaceProps>(
   function TypeToTalkSurface({ placeholder, rows = 10, currentQuestion, onLiveChange, large = false }, ref) {
     const [size, setSize] = useState(3)
-    // On the speller's tablet the box starts small and grows a line at a time
-    // as they write (up to about 8 lines, then it scrolls).
-    const boxRef = useRef<HTMLTextAreaElement>(null)
-    useLayoutEffect(() => {
-      const el = boxRef.current
-      if (!el || !large) return
-      const line = parseFloat(getComputedStyle(el).lineHeight) || 32
-      const pad = el.offsetHeight - el.clientHeight + parseFloat(getComputedStyle(el).paddingTop) + parseFloat(getComputedStyle(el).paddingBottom)
-      el.style.height = 'auto'
-      const want = Math.min(el.scrollHeight + (el.offsetHeight - el.clientHeight), line * 8 + pad)
-      el.style.height = `${Math.max(want, line * rows + pad)}px`
-      el.style.overflowY = el.scrollHeight > want ? 'auto' : 'hidden'
-    })
     useEffect(() => {
       if (!large) return
       try { const n = parseInt(localStorage.getItem(SIZE_KEY) ?? '', 10); if (n >= 0 && n < QUESTION_SIZES.length) setSize(n) } catch {}
@@ -169,12 +157,13 @@ const TypeToTalkSurface = forwardRef<TypeToTalkSurfaceHandle, TypeToTalkSurfaceP
           </div>
         </div>
         <textarea
-          ref={boxRef}
           value={text}
           onChange={handleTextChange}
           onFocus={unlockSpeech}
           placeholder={placeholder ?? "Type here — letters are spoken as they're poked, words on space, sentences on a period, and paragraphs on a double Enter…"}
-          rows={rows}
+          // Speller's tablet: stays at its starting size (3 lines) and gets one
+          // more line each time they press Return — never grows on its own.
+          rows={large ? Math.max(rows, text.split(NEWLINE).length) : rows}
           autoCorrect="off"
           autoCapitalize="off"
           autoComplete="off"
