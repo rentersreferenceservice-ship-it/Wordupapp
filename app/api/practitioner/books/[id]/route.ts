@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
 import { getBook, updateBook, deleteBook } from '@/lib/bookStore'
+import { applyBookPicturesToLesson } from '@/lib/bookToLesson'
 
 export const dynamic = 'force-dynamic'
 
@@ -30,6 +31,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     lessonId: body.lessonId,
   })
   if ('error' in result) return Response.json({ error: result.error }, { status: 500 })
+  // Approved (shared): a public-library lesson now uses the book's pictures too.
+  if (body.visibility === 'link' || body.visibility === 'public') await applyBookPicturesToLesson(id).catch(() => 0)
   return Response.json(result)
 }
 

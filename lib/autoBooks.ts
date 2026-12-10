@@ -1,6 +1,7 @@
 import { getSupabase } from './supabase'
 import { getLesson } from './lessonStore'
 import { createBook, getBook, updateBook, updatePages, type BookPage } from './bookStore'
+import { applyBookPicturesToLesson } from './bookToLesson'
 import { CharacterLessonError, SKIPPED_SUBTITLE, drawBookPage, writeBookFromLesson } from './bookPictures'
 
 // The flip-book maker: each call makes (or finishes) ONE book for the next
@@ -47,6 +48,8 @@ async function drawMissing(bookId: string): Promise<{ drawn: number; left: numbe
     await Promise.all([worker(), worker(), worker()])
   }
   await updatePages(bookId, book.practitionerId, pages)
+  // Book finished: its pictures become the lesson's pictures too.
+  if (pages.every(p => p.imageUrl)) await applyBookPicturesToLesson(bookId).catch(() => 0)
   return { drawn, left: pages.filter(p => !p.imageUrl && (p.tries ?? 0) < MAX_TRIES).length }
 }
 
