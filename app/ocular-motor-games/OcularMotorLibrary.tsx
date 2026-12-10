@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import ColoringLibraryRow from './ColoringLibraryRow'
 import { LockedButton } from '@/app/components/SubscribeNudge'
 import { ombre } from '@/lib/brandOmbre'
 import type { BrainBreak, EyeHandGame, GameSpeed, GameStyle, TargetSize } from '@/lib/types'
@@ -274,6 +275,7 @@ export default function OcularMotorLibrary({ fullAccess = true }: { fullAccess?:
             : 'Kids: playful pictures and easy starting settings (large targets, small mazes, 4 cards).'}
         </p>
       </div>
+      <ColoringLibraryRow style={style} fullAccess={fullAccess} />
       {games.map((g, i) => fullAccess || g.key === FREE_OCULAR_GAME
         ? <GameRow key={`${g.key}-${style}`} meta={g} style={style} shade={ombre(i, games.length)} />
         : <LockedGameRow key={`${g.key}-${style}`} meta={g} shade={ombre(i, games.length)} />)}
