@@ -20,6 +20,8 @@ export default function RootNav() {
   if (pathname === '/') return null
   if (pathname.startsWith('/about')) return null
   if (pathname.startsWith('/contact')) return null
+  if (pathname.startsWith('/privacy')) return null
+  if (pathname.startsWith('/terms')) return null
   if (pathname.startsWith('/practice-tools')) return null
   if (pathname.startsWith('/practitioner-services')) return null
   if (pathname.startsWith('/parent-resources')) return null

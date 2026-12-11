@@ -43,6 +43,8 @@ export default function PublicFooter() {
                 className="block transition-colors hover:text-white">
                 Facebook — Word Up S2C
               </a>
+              <Link href="/privacy" className="block transition-colors hover:text-white">Privacy Policy</Link>
+              <Link href="/terms" className="block transition-colors hover:text-white">Terms of Service</Link>
             </div>
           </div>
 
