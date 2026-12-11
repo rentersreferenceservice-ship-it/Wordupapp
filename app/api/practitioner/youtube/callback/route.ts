@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { googleClientId, googleClientSecret } from '@/lib/youtubeTokens'
 import { auth } from '@clerk/nextjs/server'
 import { getSupabase } from '@/lib/supabase'
 
@@ -23,8 +24,8 @@ export async function GET(req: NextRequest) {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       code,
-      client_id: process.env.GOOGLE_CLIENT_ID ?? '',
-      client_secret: process.env.GOOGLE_CLIENT_SECRET ?? '',
+      client_id: googleClientId(),
+      client_secret: googleClientSecret(),
       redirect_uri: redirectUri,
       grant_type: 'authorization_code',
     }),

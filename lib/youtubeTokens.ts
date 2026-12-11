@@ -14,8 +14,8 @@ export async function getValidAccessToken(practitionerId: string): Promise<strin
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({
-        client_id: process.env.GOOGLE_CLIENT_ID ?? '',
-        client_secret: process.env.GOOGLE_CLIENT_SECRET ?? '',
+        client_id: googleClientId(),
+        client_secret: googleClientSecret(),
         refresh_token: data.refresh_token,
         grant_type: 'refresh_token',
       }),
@@ -37,4 +37,13 @@ export async function canUpload(accessToken: string): Promise<boolean> {
   if (!res.ok) return false
   const info = await res.json().catch(() => ({}))
   return String(info.scope ?? '').includes('youtube.upload')
+}
+
+/** The Google Client ID, cleaned up — pasting it through an email can turn it
+ *  into a link ("http://…/"), which Google rejects as an unknown client. */
+export function googleClientId(): string {
+  return (process.env.GOOGLE_CLIENT_ID ?? '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '')
+}
+export function googleClientSecret(): string {
+  return (process.env.GOOGLE_CLIENT_SECRET ?? '').trim()
 }

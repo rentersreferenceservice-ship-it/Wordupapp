@@ -1,4 +1,5 @@
 import { auth } from '@clerk/nextjs/server'
+import { googleClientId, googleClientSecret } from '@/lib/youtubeTokens'
 import { NextResponse } from 'next/server'
 
 export const dynamic = 'force-dynamic'
@@ -7,7 +8,7 @@ export async function GET() {
   const { userId } = await auth()
   if (!userId) return NextResponse.json({ error: 'Not logged in' }, { status: 401 })
 
-  const clientId = process.env.GOOGLE_CLIENT_ID
+  const clientId = googleClientId()
   if (!clientId) return NextResponse.json({ error: 'Google OAuth not configured' }, { status: 500 })
 
   // One fixed address, so it matches the redirect registered with Google.
