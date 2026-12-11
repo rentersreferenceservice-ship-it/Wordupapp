@@ -151,7 +151,10 @@ export default function UploadVideosClient() {
     <div className="space-y-4">
       <label className={`inline-flex items-center gap-2 bg-[#2a1f17] text-[#fdf9f4] px-5 py-3 rounded-xl font-semibold cursor-pointer hover:bg-[#5a4a3a] ${running ? 'opacity-50 pointer-events-none' : ''}`}>
         📂 {rows.length ? 'Choose different videos' : 'Choose videos'}
-        <input type="file" accept="video/*" multiple className="hidden" onChange={e => choose(e.target.files)} />
+        {/* File types (not "video/*"), so tablets open their Files screen — where
+            the card reader's clips are — instead of the phone-camera gallery.
+            Sony camcorders save .MP4 (XAVC) or .MTS/.M2TS (AVCHD). */}
+        <input type="file" accept=".mp4,.MP4,.mts,.MTS,.m2ts,.M2TS,.mov,.MOV,.m4v,.avi" multiple className="hidden" onChange={e => choose(e.target.files)} />
       </label>
       {matching && <p className="text-sm text-[#5a4a3a]">Matching the videos to your sessions…</p>}
       {error && <p className="text-sm text-red-600">{error}</p>}
