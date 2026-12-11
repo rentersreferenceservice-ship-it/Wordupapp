@@ -34,3 +34,8 @@ export function useSignalComplete(score?: { score: number; total: number }) {
 export function postGameResult(url: string, body: Record<string, unknown>) {
   fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(() => {})
 }
+
+// Where a finished coloring page is saved — attached to the current session
+// (its transcript pictures). Provided by the session screen and the speller's
+// paired tablet; elsewhere finished pages aren't saved.
+export const ArtworkContext = createContext<((picture: Blob) => Promise<boolean>) | null>(null)

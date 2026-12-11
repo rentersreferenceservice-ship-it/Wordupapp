@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { useSignalComplete } from './gameComplete'
+import { useContext, useEffect, useRef, useState } from 'react'
+import { ArtworkContext, useSignalComplete } from './gameComplete'
 
 // Finger-painting coloring page: tap a color, then color with a finger.
 // The paint goes on a canvas UNDER the black outlines (the line art sits on
@@ -22,6 +22,8 @@ export default function FingerPaint({ imageUrl, title }: { imageUrl: string; tit
   const [brush, setBrush] = useState(BRUSHES[0].px)
   const [erasing, setErasing] = useState(false)
   const [done, setDone] = useState(false)
+  const saveArtwork = useContext(ArtworkContext)
+  const [saved, setSaved] = useState<'saving' | 'saved' | 'failed' | null>(null)
   const drawing = useRef<{ x: number; y: number } | null>(null)
   const history = useRef<ImageData[]>([])
   const SIZE = 1024
@@ -76,6 +78,28 @@ export default function FingerPaint({ imageUrl, title }: { imageUrl: string; tit
     ctx.fillRect(0, 0, SIZE, SIZE)
   }
 
+  // The finished page (colors + outlines) as a picture, to attach to the session.
+  async function finish() {
+    setDone(true)
+    if (!saveArtwork) return
+    setSaved('saving')
+    try {
+      const out = document.createElement('canvas')
+      out.width = SIZE; out.height = SIZE
+      const ctx = out.getContext('2d')!
+      ctx.drawImage(canvasRef.current!, 0, 0)
+      const lines = new Image()
+      lines.crossOrigin = 'anonymous'
+      await new Promise<void>((resolve, reject) => { lines.onload = () => resolve(); lines.onerror = () => reject(new Error('lines')); lines.src = imageUrl })
+      ctx.globalCompositeOperation = 'multiply'
+      ctx.drawImage(lines, 0, 0, SIZE, SIZE)
+      const blob = await new Promise<Blob | null>(r => out.toBlob(r, 'image/jpeg', 0.85))
+      setSaved(blob && (await saveArtwork(blob)) ? 'saved' : 'failed')
+    } catch {
+      setSaved('failed')
+    }
+  }
+
   return (
     <div className="space-y-3">
       {title && <p className="text-center text-lg font-semibold text-[#2a1f17]">🎨 {title}</p>}
@@ -101,9 +125,10 @@ export default function FingerPaint({ imageUrl, title }: { imageUrl: string; tit
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={imageUrl} alt="" draggable={false} className="absolute inset-0 w-full h-full object-contain pointer-events-none" style={{ mixBlendMode: 'multiply' }} />
       </div>
+      {saved && <p className="text-center text-sm text-[#5a4a3a]">{saved === 'saving' ? 'Saving to the session…' : saved === 'saved' ? '✓ Saved to the session transcript' : 'Couldn’t save it to the session.'}</p>}
       {done ? <Finished /> : (
         <div className="text-center">
-          <button type="button" onClick={() => setDone(true)} className="bg-[#C9A435] text-[#2a1f17] border-2 border-[#ab8b2d] px-6 py-2.5 rounded-full font-bold">✓ I&apos;m done</button>
+          <button type="button" onClick={finish} className="bg-[#C9A435] text-[#2a1f17] border-2 border-[#ab8b2d] px-6 py-2.5 rounded-full font-bold">✓ I&apos;m done</button>
         </div>
       )}
     </div>

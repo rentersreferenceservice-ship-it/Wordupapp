@@ -5,7 +5,7 @@ import { keywordsIn } from '@/lib/keywords'
 import ColoringPageCard from '@/app/components/ColoringPageCard'
 import { ReadinessPanel, AfterChips, useSessionContext } from '@/app/practitioner/components/SessionContextPanel'
 import { STATE_OPTIONS, type SessionContext } from '@/lib/sessionContext'
-import { GameResultContext, postGameResult, type GameResult } from '@/app/components/gameComplete'
+import { ArtworkContext, GameResultContext, postGameResult, type GameResult } from '@/app/components/gameComplete'
 import { useRouter } from 'next/navigation'
 import type { Lesson, QuestionType } from '@/lib/types'
 import type { SessionResponse, CRP } from '@/lib/practitionerStore'
@@ -928,6 +928,12 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
 
   return (
     <GameResultContext.Provider value={reportGame}>
+    <ArtworkContext.Provider value={async picture => {
+      const form = new FormData()
+      form.append('file', picture, 'coloring.jpg')
+      const res = await fetch(`/api/practitioner/sessions/${sessionId}/notes-images`, { method: 'POST', body: form }).catch(() => null)
+      return !!res?.ok
+    }}>
     <main className="min-h-screen bg-gray-50 px-4 py-6">
       <div className="max-w-3xl mx-auto">
 
@@ -1671,6 +1677,7 @@ export default function SessionPlayer({ sessionId, studentName, sessionDate, les
         </div>
       </div>
     </main>
+    </ArtworkContext.Provider>
     </GameResultContext.Provider>
   )
 }

@@ -6,7 +6,7 @@ import { generateQRDataUrlFromUrl } from '@/lib/qrcode'
 import TypeToTalkSurface from '@/app/components/TypeToTalkSurface'
 import VideoOverlay from '@/app/components/VideoOverlay'
 import { BrainBreakOverlay } from '@/app/components/BrainBreakCard'
-import { GameResultContext, postGameResult, type GameResult } from '@/app/components/gameComplete'
+import { ArtworkContext, GameResultContext, postGameResult, type GameResult } from '@/app/components/gameComplete'
 import type { BrainBreak } from '@/lib/types'
 
 interface LiveQuestion {
@@ -196,7 +196,15 @@ export default function LiveClient({ code }: { code: string }) {
     <>
       {game && (
         <GameResultContext.Provider value={(r: GameResult) => postGameResult('/api/type-to-talk/game-results', { ...r, code })}>
-          <BrainBreakOverlay game={game} onClose={() => setGame(null)} />
+          <ArtworkContext.Provider value={async picture => {
+            const form = new FormData()
+            form.append('code', code)
+            form.append('file', picture, 'coloring.jpg')
+            const res = await fetch('/api/type-to-talk/artwork', { method: 'POST', body: form }).catch(() => null)
+            return !!(res && (await res.json().catch(() => ({}))).ok)
+          }}>
+            <BrainBreakOverlay game={game} onClose={() => setGame(null)} />
+          </ArtworkContext.Provider>
         </GameResultContext.Provider>
       )}
       {video && <VideoOverlay videoId={video.videoId} title={video.title} onClose={() => setVideo(null)} />}
