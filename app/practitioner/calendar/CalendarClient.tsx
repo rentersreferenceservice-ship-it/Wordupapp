@@ -121,6 +121,8 @@ export default function CalendarClient({ students, initialAppointments, initialY
       if (!map[a.appointment_date]) map[a.appointment_date] = []
       map[a.appointment_date].push(a)
     }
+    // Always in time order — including appointments just added.
+    for (const d of Object.keys(map)) map[d].sort((x, y) => x.appointment_time.localeCompare(y.appointment_time))
     return map
   }, [appointments])
 

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { auth } from '@clerk/nextjs/server'
 import { getSupabase } from '@/lib/supabase'
 
 export const dynamic = 'force-dynamic'
@@ -6,11 +7,13 @@ export const dynamic = 'force-dynamic'
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url)
   const code = searchParams.get('code')
-  const userId = searchParams.get('state')
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? ''
+  // The signed-in practitioner (not just the returned state) owns the connection.
+  const { userId: signedIn } = await auth()
+  const userId = signedIn && searchParams.get('state') === signedIn ? signedIn : null
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://www.worduplessongenerator.com'
 
   if (!code || !userId) {
-    return NextResponse.redirect(`${appUrl}/practitioner/dashboard?yt=error`)
+    return NextResponse.redirect(`${appUrl}/practitioner/upload-videos?yt=error`)
   }
 
   const redirectUri = `${appUrl}/api/practitioner/youtube/callback`
@@ -28,7 +31,7 @@ export async function GET(req: NextRequest) {
   })
 
   if (!tokenRes.ok) {
-    return NextResponse.redirect(`${appUrl}/practitioner/dashboard?yt=error`)
+    return NextResponse.redirect(`${appUrl}/practitioner/upload-videos?yt=error`)
   }
 
   const tokens = await tokenRes.json()
@@ -40,5 +43,5 @@ export async function GET(req: NextRequest) {
     expires_at: tokens.expires_in ? Date.now() + tokens.expires_in * 1000 : null,
   })
 
-  return NextResponse.redirect(`${appUrl}/practitioner/dashboard?yt=connected`)
+  return NextResponse.redirect(`${appUrl}/practitioner/upload-videos?yt=connected`)
 }

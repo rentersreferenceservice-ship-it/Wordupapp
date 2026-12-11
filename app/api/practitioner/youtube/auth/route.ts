@@ -10,7 +10,8 @@ export async function GET() {
   const clientId = process.env.GOOGLE_CLIENT_ID
   if (!clientId) return NextResponse.json({ error: 'Google OAuth not configured' }, { status: 500 })
 
-  const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL}/api/practitioner/youtube/callback`
+  // One fixed address, so it matches the redirect registered with Google.
+  const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL || 'https://www.worduplessongenerator.com'}/api/practitioner/youtube/callback`
 
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth')
   url.searchParams.set('client_id', clientId)
