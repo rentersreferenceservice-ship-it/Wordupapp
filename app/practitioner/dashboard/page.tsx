@@ -95,6 +95,7 @@ export default async function PractitionerDashboard() {
             { href: '/practitioner/calendar', label: '📅 Calendar' },
             { href: '/practitioner/open-session', label: '+ Open Session' },
             { href: '/practitioner/no-lesson-session', label: 'No Lesson Session' },
+            { href: '/practitioner/upload-videos', label: '🎬 Upload session videos' },
             { href: '/type-to-talk/conversation', label: 'Tablet to Tablet' },
             { href: '/practitioner/books', label: <>📖 My Flip Books{booksToReview > 0 && <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none">{booksToReview} to review</span>}{publicToApprove > 0 && <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none">{publicToApprove} public {publicToApprove === 1 ? 'book' : 'books'} to approve</span>}</> },
             { href: '/ocular-motor-games', label: '👀 Ocular Motor Games' },

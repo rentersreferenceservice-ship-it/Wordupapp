@@ -10,7 +10,9 @@ export const maxDuration = 300
 // checked videos for VAKT questions flagged youtubeNeedsPick (bad videos the
 // audit removed). Uses at most BUDGET searches so about half the day's
 // ~100 searches stay free for generating new lessons.
-const BUDGET = 50
+// 25 searches (2,500 units) leaves room in the 10,000-unit day for the
+// session video uploader (about 1,600 units per upload).
+const BUDGET = 25
 
 export async function GET(req: NextRequest) {
   const authHeader = req.headers.get('authorization')
