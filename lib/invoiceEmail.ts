@@ -155,6 +155,7 @@ export async function sendInvoiceEmail(
   })
 
   if (resendError) return { error: resendError.message }
+  console.log(`Invoice #${invoice.invoice_number} emailed → to: ${to.join(', ')}${cc.length ? ` cc: ${cc.join(', ')}` : ''}`)
   return { ok: true }
 }
 
