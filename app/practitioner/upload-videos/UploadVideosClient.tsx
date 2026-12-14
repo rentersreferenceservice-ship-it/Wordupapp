@@ -20,6 +20,8 @@ type Row = {
   studentId: string | null
   sessionId: string | null
   invoice: boolean
+  /** Paid on the spot — the new invoice is marked paid in full. */
+  paid: boolean
   status: 'ready' | 'uploading' | 'attaching' | 'invoicing' | 'done' | 'error'
   progress: number
   message?: string
@@ -90,7 +92,7 @@ export default function UploadVideosClient() {
         const m = d.results[i] ?? {}
         return {
           file: f, recordedAt: starts[i].start, estimated: !starts[i].measured, studentId: m.studentId ?? null, sessionId: m.sessionId ?? null,
-          invoice: !!m.sessionId && !m.invoiced, status: 'ready', progress: 0,
+          invoice: !!m.sessionId && !m.invoiced, paid: false, status: 'ready', progress: 0,
         }
       }))
     } catch (e) {
@@ -163,6 +165,16 @@ export default function UploadVideosClient() {
           }).then(r => r.json())
           if (!inv.invoiceId) throw new Error(`Uploaded and attached, but the invoice wasn't created: ${inv.error ?? 'unknown problem'}`)
           update(i, { invoiceId: inv.invoiceId })
+          if (row.paid) {
+            // Same as ticking "Paid" on the invoice page: paid in full.
+            const d = await fetch(`/api/practitioner/invoice/${inv.invoiceId}`).then(r => r.json()).catch(() => null)
+            const amount = Number(d?.invoice?.amount)
+            const p = await fetch(`/api/practitioner/invoice/${inv.invoiceId}`, {
+              method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ isPaid: true, ...(Number.isFinite(amount) ? { amountPaid: amount } : {}) }),
+            })
+            if (!p.ok) throw new Error('Uploaded and invoiced, but the invoice couldn’t be marked paid. Open the invoice to mark it.')
+          }
           if (st?.funderEmail) {
             const em = await fetch(`/api/practitioner/invoice/${inv.invoiceId}/email`, {
               method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}),
@@ -240,14 +252,22 @@ export default function UploadVideosClient() {
                     sess?.invoiced
                       ? <p className="text-sm text-gray-500 mt-2">✓ Already invoiced — no new invoice.</p>
                       : (
+                        <>
                         <label className="flex items-start gap-2 mt-2 text-sm cursor-pointer">
-                          <input type="checkbox" disabled={locked} checked={r.invoice} onChange={e => update(i, { invoice: e.target.checked })} className="mt-0.5 w-5 h-5 accent-[#2a1f17]" />
+                          <input type="checkbox" disabled={locked} checked={r.invoice} onChange={e => update(i, { invoice: e.target.checked, ...(e.target.checked ? {} : { paid: false }) })} className="mt-0.5 w-5 h-5 accent-[#2a1f17]" />
                           <span>
                             {st?.funderEmail
                               ? <>Create the invoice{st.rate != null ? <> (<b>${Number(st.rate).toFixed(2)}</b>)</> : null} and email it to <b>{st.funderEmail}</b></>
                               : <>Create the invoice{st?.rate != null ? <> (<b>${Number(st.rate).toFixed(2)}</b>)</> : null} — <span className="text-[#8a7060]">no funder email on file, so it won&apos;t be emailed</span></>}
                           </span>
                         </label>
+                        {r.invoice && (
+                          <label className="flex items-center gap-2 mt-1 ml-7 text-sm cursor-pointer">
+                            <input type="checkbox" disabled={locked} checked={r.paid} onChange={e => update(i, { paid: e.target.checked })} className="w-5 h-5 accent-[#C9A435]" />
+                            <span>💵 Already paid — mark it paid</span>
+                          </label>
+                        )}
+                        </>
                       )
                   )}
                   {!r.studentId && <p className="text-sm text-[#8a7060] mt-2">Couldn&apos;t tell who this is — choose the student (or leave it to just upload the video).</p>}
@@ -266,7 +286,7 @@ export default function UploadVideosClient() {
                         <p className="text-[#2a1f17]">✓ Done —
                           {r.videoUrl && <> <a href={r.videoUrl} target="_blank" rel="noopener noreferrer" className="underline">video</a></>}
                           {r.sessionId && <> · <a href={`/practitioner/transcript/${r.sessionId}`} className="underline">transcript</a></>}
-                          {r.invoiceId && <> · <a href={`/practitioner/invoice/${r.invoiceId}`} className="underline">invoice{st?.funderEmail ? ' (emailed)' : ''}</a></>}
+                          {r.invoiceId && <> · <a href={`/practitioner/invoice/${r.invoiceId}`} className="underline">invoice{r.paid ? ' (paid' : ''}{st?.funderEmail ? (r.paid ? ', emailed)' : ' (emailed)') : (r.paid ? ')' : '')}</a></>}
                         </p>
                       )}
                       {r.status === 'error' && <p className="text-red-600">{r.message}</p>}
