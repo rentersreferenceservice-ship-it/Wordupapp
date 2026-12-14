@@ -15,6 +15,8 @@ type SessionOpt = { id: string; day: string; lessonTitle: string | null; invoice
 type Row = {
   file: File
   recordedAt: number
+  /** Start time guessed (clip length unreadable) — worth a closer look. */
+  estimated?: boolean
   studentId: string | null
   sessionId: string | null
   invoice: boolean
@@ -23,6 +25,31 @@ type Row = {
   message?: string
   videoUrl?: string
   invoiceId?: string
+}
+
+// Camcorders stamp a clip with the time it STOPPED recording. Subtract the
+// clip's length to get when it started — that's what matches the session.
+// If the device can't read the length (e.g. some .MTS clips), assume a
+// typical session.
+const TYPICAL_MINUTES = 45
+function clipLengthSeconds(file: File): Promise<number | null> {
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(file)
+    const v = document.createElement('video')
+    let done = false
+    const finish = (d: number | null) => { if (done) return; done = true; URL.revokeObjectURL(url); v.removeAttribute('src'); resolve(d) }
+    v.preload = 'metadata'
+    v.onloadedmetadata = () => finish(Number.isFinite(v.duration) && v.duration > 0 ? v.duration : null)
+    v.onerror = () => finish(null)
+    setTimeout(() => finish(null), 8000)
+    v.src = url
+  })
+}
+async function recordingStart(file: File): Promise<{ start: number; measured: boolean }> {
+  const secs = await clipLengthSeconds(file)
+  return secs != null
+    ? { start: file.lastModified - secs * 1000, measured: true }
+    : { start: file.lastModified - TYPICAL_MINUTES * 60_000, measured: false }
 }
 
 const when = (ms: number) => new Date(ms).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
@@ -49,10 +76,11 @@ export default function UploadVideosClient() {
     const list = [...files].filter(isVideo).sort((a, b) => a.lastModified - b.lastModified)
     if (!list.length) { setError('None of those were video files — please choose the video clips.'); return }
     setError(''); setMatching(true)
+    const starts = await Promise.all(list.map(recordingStart))
     try {
       const res = await fetch('/api/practitioner/video-uploads/match', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ videos: list.map(f => ({ name: f.name, recordedAt: f.lastModified })), tzOffsetMinutes: new Date().getTimezoneOffset() }),
+        body: JSON.stringify({ videos: list.map((f, i) => ({ name: f.name, recordedAt: starts[i].start })), tzOffsetMinutes: new Date().getTimezoneOffset() }),
       })
       const d = await res.json()
       if (!res.ok) throw new Error(d.error || 'Could not match the videos.')
@@ -61,7 +89,7 @@ export default function UploadVideosClient() {
       setRows(list.map((f, i) => {
         const m = d.results[i] ?? {}
         return {
-          file: f, recordedAt: f.lastModified, studentId: m.studentId ?? null, sessionId: m.sessionId ?? null,
+          file: f, recordedAt: starts[i].start, estimated: !starts[i].measured, studentId: m.studentId ?? null, sessionId: m.sessionId ?? null,
           invoice: !!m.sessionId && !m.invoiced, status: 'ready', progress: 0,
         }
       }))
@@ -183,7 +211,7 @@ export default function UploadVideosClient() {
               return (
                 <li key={i} className={`border-2 rounded-2xl p-4 bg-white ${r.status === 'error' ? 'border-red-300' : r.status === 'done' ? 'border-[#C9A435]' : 'border-[#e8d79f]'}`}>
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <p className="font-semibold text-gray-900">🎬 {when(r.recordedAt)}</p>
+                    <p className="font-semibold text-gray-900">🎬 Started {r.estimated ? 'about ' : ''}{when(r.recordedAt)}</p>
                     <p className="text-xs text-gray-400">{r.file.name} · {(r.file.size / 1e6).toFixed(0)} MB</p>
                   </div>
                   <div className="grid sm:grid-cols-2 gap-2 mt-2">
