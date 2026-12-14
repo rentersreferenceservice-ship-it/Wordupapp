@@ -22,6 +22,8 @@ type Row = {
   invoice: boolean
   /** Paid on the spot — the new invoice is marked paid in full. */
   paid: boolean
+  /** The session already has its video (an earlier, interrupted batch) — skipped unless asked. */
+  skip: boolean
   status: 'ready' | 'uploading' | 'attaching' | 'invoicing' | 'done' | 'error'
   progress: number
   message?: string
@@ -92,7 +94,7 @@ export default function UploadVideosClient() {
         const m = d.results[i] ?? {}
         return {
           file: f, recordedAt: starts[i].start, estimated: !starts[i].measured, studentId: m.studentId ?? null, sessionId: m.sessionId ?? null,
-          invoice: !!m.sessionId && !m.invoiced, paid: false, status: 'ready', progress: 0,
+          invoice: !!m.sessionId && !m.invoiced, paid: false, skip: !!m.hasVideo, status: 'ready', progress: 0,
         }
       }))
     } catch (e) {
@@ -142,9 +144,18 @@ export default function UploadVideosClient() {
 
   async function run() {
     setRunning(true); setError('')
+    // Keep the screen on while uploading — a sleeping tablet pauses the browser
+    // and can stop the upload. Re-asked if the page is hidden and shown again.
+    type Lock = { release: () => Promise<void> }
+    const wl = (navigator as unknown as { wakeLock?: { request: (t: 'screen') => Promise<Lock> } }).wakeLock
+    let lock: Lock | null = null
+    const grab = async () => { try { lock = wl ? await wl.request('screen') : null } catch { lock = null } }
+    const onVisible = () => { if (document.visibilityState === 'visible') grab() }
+    await grab()
+    document.addEventListener('visibilitychange', onVisible)
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i]
-      if (row.status === 'done') continue
+      if (row.status === 'done' || row.skip) continue
       const st = studentOf(row.studentId)
       const title = `${st?.name ?? 'Session'} — ${dayLabel(row.recordedAt)}`
       try {
@@ -187,10 +198,12 @@ export default function UploadVideosClient() {
         update(i, { status: 'error', message: (e as Error).message })
       }
     }
+    document.removeEventListener('visibilitychange', onVisible)
+    try { await (lock as Lock | null)?.release() } catch {}
     setRunning(false)
   }
 
-  const pending = rows.filter(r => r.status !== 'done').length
+  const pending = rows.filter(r => r.status !== 'done' && !r.skip).length
   return (
     <div className="space-y-4">
       {/* Two ways in, because practitioners keep videos in different places:
@@ -233,7 +246,7 @@ export default function UploadVideosClient() {
                         onChange={e => {
                           const sid = e.target.value || null
                           const first = sid ? (sessionsByStudent[sid] ?? []).find(x => x.day === localDay(r.recordedAt)) ?? null : null
-                          update(i, { studentId: sid, sessionId: first?.id ?? null, invoice: !!first && !first.invoiced })
+                          update(i, { studentId: sid, sessionId: first?.id ?? null, invoice: !!first && !first.invoiced, skip: false })
                         }}>
                         <option value="">— Choose the student —</option>
                         {students.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -242,7 +255,7 @@ export default function UploadVideosClient() {
                     <label className="text-sm">
                       <span className="block text-xs font-semibold text-gray-500 mb-0.5">Session</span>
                       <select disabled={locked || !r.studentId} value={r.sessionId ?? ''} className="w-full border border-gray-300 rounded-lg px-2 py-2 bg-white"
-                        onChange={e => { const id = e.target.value || null; const s2 = sessions.find(x => x.id === id); update(i, { sessionId: id, invoice: !!s2 && !s2.invoiced }) }}>
+                        onChange={e => { const id = e.target.value || null; const s2 = sessions.find(x => x.id === id); update(i, { sessionId: id, invoice: !!s2 && !s2.invoiced, skip: false }) }}>
                         <option value="">No session — just upload the video</option>
                         {sessions.map(s => <option key={s.id} value={s.id}>{s.day} · {s.lessonTitle ?? 'Session'}{s.invoiced ? ' (invoiced)' : ''}</option>)}
                       </select>
@@ -269,6 +282,10 @@ export default function UploadVideosClient() {
                         )}
                         </>
                       )
+                  )}
+                  {r.skip && r.status === 'ready' && (
+                    <p className="text-sm text-[#5a4a3a] mt-2">✓ This session already has its video, so it won&apos;t be uploaded again.{' '}
+                      <button type="button" disabled={locked} onClick={() => update(i, { skip: false })} className="underline">Upload anyway</button></p>
                   )}
                   {!r.studentId && <p className="text-sm text-[#8a7060] mt-2">Couldn&apos;t tell who this is — choose the student (or leave it to just upload the video).</p>}
 
@@ -300,7 +317,7 @@ export default function UploadVideosClient() {
             <div className="sticky bottom-3">
               <button type="button" onClick={run} disabled={running}
                 className="w-full bg-[#C9A435] text-[#2a1f17] border-2 border-[#ab8b2d] py-3 rounded-xl text-lg font-bold shadow-lg disabled:opacity-70">
-                {running ? 'Uploading… keep this page open' : `⬆️ Upload ${pending} video${pending === 1 ? '' : 's'}`}
+                {running ? 'Uploading… keep this page open (the screen stays on)' : `⬆️ Upload ${pending} video${pending === 1 ? '' : 's'}`}
               </button>
             </div>
           )}

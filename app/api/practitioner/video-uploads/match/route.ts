@@ -29,6 +29,12 @@ export async function POST(req: NextRequest) {
   const { data: settings } = await supabase.from('practitioner_settings').select('session_rate').eq('practitioner_id', userId).maybeSingle()
   const defaultRate = settings?.session_rate ?? null
   const invoiced = new Set((invoices ?? []).map(i => i.session_id as string))
+  // Sessions that already have their video (e.g. a batch that was interrupted).
+  const sessionIds = (sessions ?? []).map(s => s.id as string)
+  const { data: vids } = sessionIds.length
+    ? await supabase.from('session_responses').select('session_id').eq('question_type', 'SESSION_VIDEO').in('session_id', sessionIds)
+    : { data: [] as { session_id: string }[] }
+  const hasVideo = new Set((vids ?? []).map(v => v.session_id as string))
   const studentById = new Map((students ?? []).map(s => [s.id as string, s]))
 
   const results = videos.map((v: { name: string; recordedAt: number }) => {
@@ -60,6 +66,7 @@ export async function POST(req: NextRequest) {
       studentId: studentId ?? null, studentName: st?.name ?? null,
       sessionId: session?.id ?? null, lessonTitle: session?.lesson_title ?? null,
       invoiced: session ? invoiced.has(session.id as string) : false,
+      hasVideo: session ? hasVideo.has(session.id as string) : false,
       rate: st?.session_rate ?? defaultRate, funderEmail: st?.funder_email ?? null,
     }
   })
