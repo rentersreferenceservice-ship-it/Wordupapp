@@ -16,8 +16,17 @@ export function useBackToClose(onClose: () => void) {
     window.addEventListener('popstate', onPop)
     return () => {
       window.removeEventListener('popstate', onPop)
-      // Closed with the Done button: remove the step we added.
-      if (window.history.state?.wordupOverlay) window.history.back()
+      // Closed with the Done button: just un-mark the step we added. Never
+      // step back here: on a tablet that opened the page from a QR code,
+      // going back can leave the page (closing the whole lesson window).
+      // The leftover step points at this same page, so a later Back press
+      // simply does nothing visible.
+      const state = window.history.state
+      if (state?.wordupOverlay) {
+        const rest = { ...state }
+        delete rest.wordupOverlay
+        window.history.replaceState(rest, '')
+      }
     }
   }, [])
 }
