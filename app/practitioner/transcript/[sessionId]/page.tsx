@@ -12,6 +12,7 @@ import GenerateInvoiceButton from './GenerateInvoiceButton'
 import AccuracyChart from '@/app/AccuracyChart'
 import SpellerSentenceInput from './SpellerSentenceInput'
 import SessionNotesImages from './SessionNotesImages'
+import MoveSessionButton from './MoveSessionButton'
 
 export const dynamic = 'force-dynamic'
 
@@ -45,6 +46,12 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
     .select('name, age_group, guardian_email, session_rate')
     .eq('id', session.student_id)
     .single()
+
+  const { data: allStudents } = await getSupabase()
+    .from('students')
+    .select('id, name')
+    .eq('practitioner_id', userId)
+    .order('name')
 
   const [responses, accuracyHistory, lessonRow, crpRow] = await Promise.all([
     getSessionResponses(sessionId),
@@ -155,6 +162,9 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
               <p className="text-2xl font-bold text-gray-900">{studentData?.name}</p>
               <p className="text-sm text-gray-500 mt-1">{studentData?.age_group}</p>
               <p className="text-sm text-gray-500">{new Date(session.session_date + 'T00:00:00').toLocaleDateString()}</p>
+              <div className="mt-2 flex justify-end">
+                <MoveSessionButton sessionId={sessionId} currentStudentId={session.student_id} students={allStudents ?? []} />
+              </div>
             </div>
           </div>
 
