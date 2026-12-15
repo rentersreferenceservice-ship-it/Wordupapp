@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useBackToClose } from './useBackToClose'
 import { createPortal } from 'react-dom'
 import type { BrainBreak } from '@/lib/types'
 import BrainBreakGame, { BRAIN_BREAK_NAMES } from './BrainBreakGame'
@@ -12,12 +13,14 @@ import { useTabletConnection } from './TabletConnectionProvider'
 // (backdrop-blur) traps "fixed" layers inside it, so the game opened at the
 // top of the lesson, off-screen, leaving a blank white screen.
 export function BrainBreakOverlay({ game, onClose }: { game: BrainBreak; onClose: () => void }) {
+  useBackToClose(onClose)
   return createPortal(
     <div className="fixed inset-0 z-50 bg-white overflow-y-auto">
       <div className="max-w-2xl mx-auto px-4 py-4">
-        <div className="flex items-center justify-between mb-4">
-          <p className="text-lg font-bold text-[#5a4a3a]">🧠 Brain Break — {BRAIN_BREAK_NAMES[game.type]}</p>
-          <button type="button" onClick={onClose} className="bg-gray-900 text-white px-5 py-2.5 rounded-xl text-base font-semibold hover:bg-gray-700">
+        {/* Stays at the top while scrolling, so Done is always in reach. */}
+        <div className="sticky top-0 z-10 bg-white -mx-4 px-4 py-2 flex items-center justify-between gap-3 mb-4 border-b border-[#f0ede8]">
+          <p className="text-lg font-bold text-[#5a4a3a]">{game.type === 'paint' ? '🎨' : '🧠'} {BRAIN_BREAK_NAMES[game.type]}</p>
+          <button type="button" onClick={onClose} className="shrink-0 bg-[#2a1f17] text-[#fdf9f4] px-6 py-3 rounded-xl text-lg font-bold hover:bg-[#5a4a3a]">
             ✕ Done
           </button>
         </div>

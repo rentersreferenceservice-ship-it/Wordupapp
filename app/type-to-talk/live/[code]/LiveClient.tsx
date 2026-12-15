@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useBackToClose } from '@/app/components/useBackToClose'
 import { getSupabaseBrowserClient } from '@/lib/supabaseClient'
 import { generateQRDataUrlFromUrl } from '@/lib/qrcode'
 import TypeToTalkSurface from '@/app/components/TypeToTalkSurface'
@@ -208,14 +209,7 @@ export default function LiveClient({ code }: { code: string }) {
         </GameResultContext.Provider>
       )}
       {video && <VideoOverlay videoId={video.videoId} title={video.title} onClose={() => setVideo(null)} />}
-      {picture && (
-        <div className="fixed inset-0 z-50 bg-[#2a1f17] flex flex-col items-center justify-center p-4" onClick={() => setPicture(null)}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={picture.url} alt={picture.caption ?? ''} className="max-w-full max-h-[80dvh] object-contain rounded-xl" />
-          {picture.caption && <p className="text-[#fdf9f4] text-xl mt-3 text-center max-w-2xl">{picture.caption}</p>}
-          <button type="button" onClick={() => setPicture(null)} className="mt-4 bg-[#C9A435] text-[#2a1f17] px-8 py-3 rounded-full text-lg font-bold">✓ Done</button>
-        </div>
-      )}
+      {picture && <PictureOverlay picture={picture} onClose={() => setPicture(null)} />}
     </>
   )
 
@@ -280,6 +274,20 @@ export default function LiveClient({ code }: { code: string }) {
           )}
         </div>
       )}
+    </div>
+  )
+}
+
+// A picture sent from the lesson: big, on top of the question. Back or Done
+// closes just the picture.
+function PictureOverlay({ picture, onClose }: { picture: { url: string; caption?: string }; onClose: () => void }) {
+  useBackToClose(onClose)
+  return (
+    <div className="fixed inset-0 z-50 bg-[#2a1f17] flex flex-col items-center justify-center p-4" onClick={onClose}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={picture.url} alt={picture.caption ?? ''} className="max-w-full max-h-[80dvh] object-contain rounded-xl" />
+      {picture.caption && <p className="text-[#fdf9f4] text-xl mt-3 text-center max-w-2xl">{picture.caption}</p>}
+      <button type="button" onClick={onClose} className="mt-4 bg-[#C9A435] text-[#2a1f17] px-8 py-3 rounded-full text-lg font-bold">✓ Done</button>
     </div>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { createPortal } from 'react-dom'
+import { useBackToClose } from './useBackToClose'
 import { youtubeVideoUrl } from '@/lib/qrcode'
 
 // Full-screen video shown ON TOP of the speller's screen. It's only a layer —
@@ -11,6 +12,7 @@ export default function VideoOverlay({ videoId, title, onClose }: {
   title?: string
   onClose: () => void
 }) {
+  useBackToClose(onClose)
   // Portal into <body> so no parent styling can trap this full-screen layer.
   return createPortal(
     <div className="fixed inset-0 z-50 bg-black flex flex-col">
