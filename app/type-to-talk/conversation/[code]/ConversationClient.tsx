@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import SaveToRecord from './SaveToRecord'
 import { getSupabaseBrowserClient } from '@/lib/supabaseClient'
 import { generateQRDataUrlFromUrl } from '@/lib/qrcode'
 import TypeToTalkSurface, { type TypeToTalkSurfaceHandle } from '@/app/components/TypeToTalkSurface'
@@ -298,8 +299,9 @@ export default function ConversationClient({ code }: { code: string }) {
             📺 Share a video
           </button>
           <button type="button" onClick={handleSave} disabled={messages.length === 0} className="text-sm bg-gray-100 text-gray-700 border-2 border-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-200 disabled:opacity-50">
-            {saved ? '✓ Saved' : 'Save conversation'}
+            {saved ? '✓ Downloaded' : '⬇ Download'}
           </button>
+          <SaveToRecord messages={messages} />
         </div>
       </div>
 
