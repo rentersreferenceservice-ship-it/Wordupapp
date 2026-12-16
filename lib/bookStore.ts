@@ -128,7 +128,18 @@ export async function updatePages(
 }
 
 export async function deleteBook(id: string, practitionerId: string): Promise<{ ok: true } | { error: string }> {
-  const { error } = await getSupabase()
+  const supabase = getSupabase()
+  const { data: row } = await supabase.from('books').select('lesson_id').eq('id', id).eq('practitioner_id', practitionerId).maybeSingle()
+  if (row?.lesson_id) {
+    // A lesson's book: keep a hidden, empty placeholder instead, so the
+    // hourly book maker doesn't just make (and pay for) the same book again.
+    const { error } = await supabase.from('books')
+      .update({ subtitle: 'SKIPPED: deleted by practitioner', pages: [], cover_image_url: null, visibility: 'private' })
+      .eq('id', id).eq('practitioner_id', practitionerId)
+    if (error) return { error: error.message }
+    return { ok: true }
+  }
+  const { error } = await supabase
     .from('books')
     .delete()
     .eq('id', id)

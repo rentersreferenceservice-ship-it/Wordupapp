@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { getBooks } from '@/lib/bookStore'
 import MakeNextBookButton from './MakeNextBookButton'
+import DeleteBookButton from './DeleteBookButton'
 
 export const dynamic = 'force-dynamic'
 
@@ -47,7 +48,8 @@ export default async function BooksLibraryPage() {
               {toReview.map(b => {
                 const done = b.pages.filter(p => p.imageUrl).length
                 return (
-                  <Link key={b.id} href={`/practitioner/books/${b.id}/pictures`} className="group bg-white rounded-xl border border-[#e8d79f] p-2">
+                  <div key={b.id} className="bg-white rounded-xl border border-[#e8d79f] p-2 flex flex-col">
+                  <Link href={`/practitioner/books/${b.id}/pictures`} className="group flex-1">
                     <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-1.5 flex items-center justify-center">
                       {b.coverImageUrl
                         // eslint-disable-next-line @next/next/no-img-element
@@ -58,6 +60,8 @@ export default async function BooksLibraryPage() {
                     <p className="text-[11px] text-gray-500">{done === b.pages.length ? '✓ Ready to review' : `${done} of ${b.pages.length} pictures`}</p>
                     <p className={`text-[10px] font-bold mt-0.5 ${publicIds.has(b.lessonId!) ? 'text-[#8a7060]' : 'text-gray-400'}`}>{publicIds.has(b.lessonId!) ? '🌐 Public library' : 'Your lesson'}</p>
                   </Link>
+                  <div className="mt-1.5 pt-1.5 border-t border-[#f0ede8] text-center"><DeleteBookButton bookId={b.id} title={b.title} /></div>
+                  </div>
                 )
               })}
             </div>
