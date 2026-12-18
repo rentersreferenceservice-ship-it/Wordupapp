@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { track } from '@/lib/track'
 
 export default function SubscribeButton({ referral, skipTrial, buttonStyle }: { referral?: string; skipTrial?: boolean; buttonStyle?: React.CSSProperties }) {
   const [loading, setLoading] = useState(false)
@@ -9,6 +10,7 @@ export default function SubscribeButton({ referral, skipTrial, buttonStyle }: { 
   async function handleSubscribe() {
     setLoading(true)
     setError('')
+    track('subscribe_tap', skipTrial ? 'subscribe now' : 'free month')
     try {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
@@ -17,12 +19,15 @@ export default function SubscribeButton({ referral, skipTrial, buttonStyle }: { 
       })
       const data = await res.json()
       if (data.url) {
+        track('checkout_open')
         window.location.href = data.url
       } else {
+        track('checkout_problem', String(data.error || 'Unknown error'))
         setError(`Error: ${data.error || 'Unknown error'}`)
         setLoading(false)
       }
     } catch {
+      track('checkout_problem', 'network')
       setError('Could not start checkout. Please try again.')
       setLoading(false)
     }

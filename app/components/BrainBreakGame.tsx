@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@/lib/track'
 import { GameInfoContext, useSignalComplete } from './gameComplete'
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { playCorrect, playWin, playWrong } from './sounds'
@@ -398,6 +399,7 @@ export default function BrainBreakGame({ game }: { game: BrainBreak }) {
 }
 
 function GameView({ game }: { game: BrainBreak }) {
+  useEffect(() => { if (game.type !== 'paint') track('game', game.type) }, [game.type])
   switch (game.type) {
     case 'paint': return <FingerPaint imageUrl={game.imageUrl} title={game.title} />
     case 'hangman': return <WordGuess word={game.word} hint={game.hint} more={game.more} />

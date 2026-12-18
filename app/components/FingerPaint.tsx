@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@/lib/track'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { ArtworkContext, useSignalComplete } from './gameComplete'
 
@@ -18,6 +19,7 @@ function Finished() {
 
 export default function FingerPaint({ imageUrl, title }: { imageUrl: string; title?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  useEffect(() => { track('coloring', title) }, [imageUrl, title])
   const [color, setColor] = useState(COLORS[0])
   const [brush, setBrush] = useState(BRUSHES[0].px)
   const [erasing, setErasing] = useState(false)

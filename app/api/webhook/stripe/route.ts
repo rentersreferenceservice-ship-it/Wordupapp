@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { logSiteEvent } from '@/lib/siteEvents'
 import Stripe from 'stripe'
 import { setSubscribed } from '@/lib/usageStore'
 import { setPractitionerSubscription, BillingPeriod } from '@/lib/practitionerStore'
@@ -49,6 +50,7 @@ export async function POST(req: NextRequest) {
   switch (event.type) {
     case 'checkout.session.completed': {
       const session = event.data.object as Stripe.Checkout.Session
+      await logSiteEvent({ event: 'paid', detail: session.metadata?.practitionerTier ? 'practitioner' : 'family' }).catch(() => {})
       const clerkUserId = session.metadata?.clerkUserId
       const practitionerTier = session.metadata?.practitionerTier
       const billingPeriod = session.metadata?.billingPeriod as BillingPeriod | undefined

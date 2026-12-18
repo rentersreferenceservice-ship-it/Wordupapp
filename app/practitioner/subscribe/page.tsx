@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { track } from '@/lib/track'
 
 export default function PractitionerSubscribePage() {
   const router = useRouter()
@@ -13,16 +14,19 @@ export default function PractitionerSubscribePage() {
 
   async function subscribe(billing: 'monthly' | 'annual', skipTrial = false) {
     setLoading(billing)
+    track('subscribe_tap', `practitioner ${billing}`)
     const source = document.referrer ? new URL(document.referrer).pathname : 'direct'
     const res = await fetch('/api/practitioner/subscribe', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ billing, origin: window.location.origin, source, skipTrial }),
     })
-    const data = await res.json()
+    const data = await res.json().catch(() => ({}))
     if (data.url) {
+      track('checkout_open', 'practitioner')
       window.location.href = data.url
     } else {
+      track('checkout_problem', `practitioner: ${data.error || res.status}`)
       setLoading(null)
     }
   }

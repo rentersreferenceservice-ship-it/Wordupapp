@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@/lib/track'
 import { useState, useRef, useEffect } from 'react'
 import type { Book } from '@/lib/bookStore'
 
@@ -101,6 +102,7 @@ function PageCard({ book, index, lit = null, onRestart }: { book: Book; index: n
 export default function BookViewer({ book }: { book: Book }) {
   const totalSlides = book.pages.length + 2 // cover + pages + The End
   const [index, setIndex] = useState(0)
+  useEffect(() => { track('book_open', book.title) }, [book.id, book.title])
   useEffect(() => {
     const n = parseInt(new URLSearchParams(window.location.search).get('page') ?? '', 10)
     if (n > 0 && n <= book.pages.length + 2) setIndex(n - 1)
@@ -320,7 +322,7 @@ export default function BookViewer({ book }: { book: Book }) {
         <button onClick={prev} disabled={index === 0} aria-label="Previous page"
           className="bg-[#fdf9f4] text-[#2a1f17] border-2 border-[#a08060] px-4 sm:px-5 py-2.5 rounded-full text-base sm:text-lg font-bold disabled:opacity-30">‹ Back</button>
         {canRead && pageText(book, index).trim() ? (
-          <button type="button" onClick={readPage}
+          <button type="button" onClick={() => { if (!reading) track('book_read', book.title); readPage() }}
             className={`px-4 sm:px-6 py-2.5 rounded-full text-base sm:text-lg font-bold shadow-lg border-2 ${reading ? 'bg-[#fdf9f4] text-[#2a1f17] border-[#C9A435]' : 'bg-[#C9A435] text-[#2a1f17] border-[#ab8b2d]'}`}>
             {reading ? '⏹ Stop' : '🔊 Read to me'}
           </button>

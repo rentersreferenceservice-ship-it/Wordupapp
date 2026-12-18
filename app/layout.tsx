@@ -4,6 +4,7 @@ import BackgroundText from "./BackgroundText";
 import { ClerkProvider } from "@clerk/nextjs";
 import RootNav from "./RootNav";
 import { Analytics } from "@vercel/analytics/next";
+import PageTracker from "./PageTracker";
 
 export const metadata: Metadata = {
   title: "Word Up | S2C Practitioner · New Hampshire",
@@ -37,6 +38,7 @@ export default function RootLayout({
           <RootNav />
           {children}
           <Analytics />
+          <PageTracker />
         </body>
       </html>
     </ClerkProvider>

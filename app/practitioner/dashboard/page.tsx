@@ -105,6 +105,7 @@ export default async function PractitionerDashboard() {
             { href: '/practitioner/finances', label: 'Finances' },
             { href: '/practitioner/settings', label: 'Business Settings' },
             ...(isAdmin ? [{ href: '/practitioner/testimonials', label: '✦ Testimonials' }] : []),
+            ...(isAdmin ? [{ href: '/practitioner/traffic', label: '📈 Traffic' }] : []),
           ]
           const n = links.length + 2 // + Suggest an Edit and Add to Home Screen
           return (

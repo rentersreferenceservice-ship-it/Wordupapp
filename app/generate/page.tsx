@@ -1,5 +1,6 @@
 'use client'
 
+import { track } from '@/lib/track'
 import { useState, useEffect } from 'react'
 import { STORY_CHOICES } from '@/app/components/storyChoices'
 import { ombre } from '@/lib/brandOmbre'
@@ -147,6 +148,7 @@ export default function GeneratePage() {
           return
         }
         if (data.error === 'LESSON_LIMIT_REACHED') {
+          track('lesson_limit')
           setShowLimitReached(true)
           return
         }
@@ -154,6 +156,7 @@ export default function GeneratePage() {
       }
 
       const lesson: Lesson = await res.json()
+      track('free_lesson', kind === 'story' ? 'story' : undefined)
       if (!isSignedIn) sessionStorage.setItem('wordupEmail', email.trim().toLowerCase())
       if (isAdmin && makeBook) sessionStorage.setItem(`makebook_${lesson.id}`, '1')
       router.push(`/lessons/${lesson.id}`)
