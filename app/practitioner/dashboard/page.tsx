@@ -14,6 +14,9 @@ import InvoiceLookup from './InvoiceLookup'
 import GettingStarted from './GettingStarted'
 import CopyLinkButton from '@/app/components/CopyLinkButton'
 import { getBooks } from '@/lib/bookStore'
+import { getBookMaker, lessonsWithoutBooks } from '@/lib/bookMakerSetting'
+import { nhDay } from '@/lib/siteEvents'
+import BookMakerNotice from './BookMakerNotice'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,6 +43,10 @@ export default async function PractitionerDashboard() {
   const publicIds = await publicLessonIds(readyBooks.map(b => b.lessonId!))
   const publicToApprove = readyBooks.filter(b => publicIds.has(b.lessonId!)).length
   const booksToReview = readyBooks.length - publicToApprove
+  // Paused flip-book maker: ask again once its date comes.
+  const bookMaker = isAdmin ? await getBookMaker() : null
+  const askBookMaker = !!(bookMaker?.paused && bookMaker.askAfter && nhDay() >= bookMaker.askAfter)
+  const booksRemaining = askBookMaker ? await lessonsWithoutBooks(userId!) : 0
 
   const [students, sessions, { data: rawUnpaid }] = await Promise.all([
     getStudents(userId),
@@ -80,6 +87,7 @@ export default async function PractitionerDashboard() {
 
   return (
     <main className="min-h-screen px-6 py-8 max-w-5xl mx-auto">
+      {askBookMaker && booksRemaining > 0 && <BookMakerNotice remaining={booksRemaining} />}
       <div className="flex flex-col gap-3 mb-8">
         <div className="flex items-center gap-4">
           <img src="/word_up_clean.jpeg" alt="Word Up" style={{ width: 100 }} />
