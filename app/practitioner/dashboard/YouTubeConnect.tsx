@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 
-export default function YouTubeConnect({ isConnected }: { isConnected: boolean }) {
+export default function YouTubeConnect({ isConnected, expired = false }: { isConnected: boolean; expired?: boolean }) {
   const [disconnecting, setDisconnecting] = useState(false)
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -28,7 +28,9 @@ export default function YouTubeConnect({ isConnected }: { isConnected: boolean }
             <p className="text-sm font-semibold text-gray-900">YouTube</p>
             {isConnected
               ? <p className="text-xs text-green-600 font-medium">Connected</p>
-              : <p className="text-xs text-gray-400">Not connected</p>
+              : expired
+                ? <p className="text-xs text-red-600 font-medium">Connection expired — tap Reconnect</p>
+                : <p className="text-xs text-gray-400">Not connected</p>
             }
           </div>
         </div>
@@ -46,7 +48,7 @@ export default function YouTubeConnect({ isConnected }: { isConnected: boolean }
             href="/api/practitioner/youtube/auth"
             className="bg-[#2a1f17] text-[#fdf9f4] hover:bg-[#5a4a3a] px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors"
           >
-            Connect
+            {expired ? 'Reconnect' : 'Connect'}
           </a>
         )}
       </div>

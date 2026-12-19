@@ -9,7 +9,7 @@ export async function GET() {
   const { userId } = await auth()
   if (!userId) return Response.json({ error: 'Not logged in' }, { status: 401 })
   const token = await getValidAccessToken(userId)
-  if (!token) return Response.json({ error: 'Connect YouTube first (dashboard → Connect YouTube).', reconnect: true }, { status: 400 })
-  if (!(await canUpload(token))) return Response.json({ error: 'Please reconnect YouTube once so Word Up can upload videos (dashboard → YouTube → Disconnect, then Connect).', reconnect: true }, { status: 400 })
+  if (!token) return Response.json({ error: 'Your YouTube connection has expired. Tap Reconnect in the YouTube box at the top of this page, then tap Upload again.', reconnect: true }, { status: 400 })
+  if (!(await canUpload(token))) return Response.json({ error: 'Please reconnect YouTube: tap Disconnect in the YouTube box at the top of this page, then Connect, then tap Upload again.', reconnect: true }, { status: 400 })
   return Response.json({ accessToken: token })
 }
