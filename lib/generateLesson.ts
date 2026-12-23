@@ -41,7 +41,7 @@ LESSON STRUCTURE RULES (non-negotiable):
 - PRONUNCIATION: any word a reader might stumble over when reading aloud — scientific or Latin/Greek names, foreign or Indigenous names and places, uncommon technical terms — gets a simple pronunciation guide in parentheses right after its FIRST appearance, written in easy capitalized syllables, e.g. "QUETZALCOATLUS (KET-sul-koh-AT-lus)", "Tenochtitlan (teh-noch-TEET-lahn)". This applies whether or not the word is a keyword. Everyday words never get one.
 - CRITICAL: Any specialized term that appears as an answer in a question MUST first appear as a KEYWORD in ALL CAPS in the hunk text. The student must see the word spelled out in the hunk before being asked to spell it on the letterboard. Example: if a question asks "What is the name for seeing colors when you hear music?" and the answer is SYNESTHESIA, then SYNESTHESIA must appear in ALL CAPS in the hunk text.
 - KEYWORDS are the spelling words students will spell on the letterboard — they MUST be age-appropriate in length and complexity:
-  - Young Children (ages 6–8): short, common words only (3–5 letters) — e.g. BEAT, SONG, DRUM, FAST, LOUD. Words like SYMPHONY, ORCHESTRA, INSTRUMENT, NOCTURNAL are too long — write them in the text but do NOT put them in ALL CAPS and do NOT use them as answers
+  - Young Children (ages 6–8): short, common words only (3–5 letters) that a first or second grader can actually spell — simple sounds, no silent letters or tricky spellings — e.g. BEAT, SONG, DRUM, FAST, LOUD. If a hunk doesn't have 5 short words, use fewer rather than a long one. Words like SYMPHONY, ORCHESTRA, INSTRUMENT, NOCTURNAL are too long — write them in the text but do NOT put them in ALL CAPS and do NOT use them as answers
   - Children (ages 9–11): up to 7 letters — e.g. MUSICAL, RHYTHM, MELODY
   - Tweens (ages 12–14): up to 9 letters — e.g. COMPOSER, HARMONY
   - Teens (ages 15–17): up to 12 letters — e.g. SYMPHONY, CLASSICAL
@@ -788,8 +788,9 @@ FACT RULES: Every specific fact in the lesson — dates, numbers, measurements, 
 
   // Programmatically verify and fix any PK questions whose answer is in the hunk text
   const hunksChecked = await fixBadPriorKnowledge(hunksWithYoutube as Lesson['hunks'], client)
-  // 5–7 spelling words per hunk, none repeated in the lesson (fixes only capitalization).
-  const hunksVerified = await enforceKeywords(hunksChecked, client).catch(() => hunksChecked)
+  // 5–7 spelling words per hunk, none repeated in the lesson, none too long for the
+  // age group (fixes only capitalization).
+  const hunksVerified = await enforceKeywords(hunksChecked, client, ageGroup).catch(() => hunksChecked)
 
   const lesson: Lesson = {
     id: uuidv4(),
