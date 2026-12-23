@@ -5,7 +5,7 @@ import { getSupabase } from './supabase'
 // used by both checkout routes, the Stripe webhook and the two
 // after-checkout pages, so they all apply the same rules.
 
-export type PlanKind = 'family' | 'practitioner'
+export type PlanKind = 'family' | 'practitioner' | 'donation'
 
 /** user_usage.stripe_customer_id may not exist yet (see
  *  sql/2026-12-23_stripe_customer_id.sql). Until it does, work without it. */
@@ -20,17 +20,19 @@ export function isLive(sub: Pick<Stripe.Subscription, 'status'>): boolean {
   return sub.status === 'active' || sub.status === 'trialing'
 }
 
-/** Family ($9.99 lesson plan) or practitioner portal. New subscriptions say so
- *  in their metadata; older ones are told apart by the product name. */
+/** Family ($9.99 lesson plan), practitioner portal, or a monthly donation
+ *  (which never changes anyone's access). New subscriptions say so in their
+ *  metadata; older ones are told apart by the product name. */
 export async function subscriptionKind(stripe: Stripe, sub: Stripe.Subscription): Promise<PlanKind> {
   if (sub.metadata?.practitionerTier) return 'practitioner'
-  if (sub.metadata?.planKind === 'family' || sub.metadata?.planKind === 'practitioner') return sub.metadata.planKind as PlanKind
+  if (sub.metadata?.planKind === 'family' || sub.metadata?.planKind === 'practitioner' || sub.metadata?.planKind === 'donation') return sub.metadata.planKind as PlanKind
   const product = sub.items?.data?.[0]?.price?.product
   let name = ''
   if (product && typeof product === 'object' && 'name' in product) name = String(product.name ?? '')
   else if (typeof product === 'string') {
     try { name = (await stripe.products.retrieve(product)).name } catch { /* unknown → family */ }
   }
+  if (/donation/i.test(name)) return 'donation'
   return /practitioner/i.test(name) ? 'practitioner' : 'family'
 }
 
@@ -130,7 +132,8 @@ export async function verifyCheckoutForUser(
   const sub = session.subscription
   if (!sub || typeof sub === 'string') return { ok: false, reason: 'no subscription on checkout' }
   if (!isLive(sub)) return { ok: false, reason: `subscription is ${sub.status}` }
-  const kind = session.metadata.practitionerTier ? 'practitioner' : await subscriptionKind(stripe, sub)
+  const kind: PlanKind = session.metadata.practitionerTier ? 'practitioner' : await subscriptionKind(stripe, sub)
+  if (kind === 'donation') return { ok: false, reason: 'a donation, not a plan' }
   const customerId = typeof session.customer === 'string' ? session.customer : session.customer?.id ?? null
   return { ok: true, kind, subscription: sub, customerId }
 }

@@ -42,6 +42,8 @@ export default async function TrafficPage() {
     { label: 'Reached checkout', value: d => people(d, 'checkout_open') },
     { label: 'Checkout problem', value: d => times(d, 'checkout_problem') },
     { label: 'Paid', value: d => times(d, 'paid') },
+    { label: 'Tapped Donate', value: d => people(d, 'donate_tap') },
+    { label: 'Donated', value: d => times(d, 'donated') },
     { label: 'Read a flip book', value: d => people(d, 'book_open') },
     { label: 'Played a game', value: d => people(d, 'game') },
     { label: 'Colored', value: d => people(d, 'coloring') },
@@ -105,6 +107,7 @@ export default async function TrafficPage() {
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <List title="Donations" note="Last 7 days, amounts" items={top(r => r.detail, 'donated')} />
         <List title="Where they came from" note="Last 7 days, visitors" items={top(r => r.referrer, 'page')} />
         <List title="Most visited pages" note="Last 7 days, visitors" items={top(r => r.path, 'page')} />
         <List title="Flip books read" note="Last 7 days, readers" items={top(r => r.detail?.replace(/^signed-in · /, '') ?? null, 'book_open')} />

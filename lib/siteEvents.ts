@@ -3,7 +3,7 @@ import { getSupabase } from './supabase'
 // Events counted on the Traffic page. Anything else is ignored.
 export const SITE_EVENTS = [
   'page', 'free_lesson', 'lesson_limit', 'subscribe_tap', 'checkout_open', 'checkout_problem',
-  'paid', 'book_open', 'book_read', 'game', 'coloring',
+  'paid', 'donate_tap', 'donated', 'book_open', 'book_read', 'game', 'coloring',
 ] as const
 export type SiteEvent = typeof SITE_EVENTS[number]
 

@@ -9,6 +9,8 @@ export async function applySubscription(stripe: Stripe, sub: Stripe.Subscription
   const clerkUserId = await resolveClerkUserId(stripe, sub)
   if (!clerkUserId) return `no Word Up user found for ${sub.id}`
   const kind = await subscriptionKind(stripe, sub)
+  // Monthly donations are a gift: they never turn access on or off.
+  if (kind === 'donation') return 'donation ' + sub.id + ' (' + (ended ? 'ended' : sub.status) + ') - no access change'
   const live = !ended && isLive(sub)
 
   if (live) {
@@ -40,6 +42,7 @@ export async function applySubscription(stripe: Stripe, sub: Stripe.Subscription
  *  the new subscription. Throws on a failed save. */
 export async function handleCheckoutCompleted(stripe: Stripe, session: Stripe.Checkout.Session): Promise<string> {
   const clerkUserId = session.metadata?.clerkUserId
+  if (session.metadata?.planKind === 'donation') return handleDonation(stripe, session)
   if (!clerkUserId || session.status !== 'complete') return 'skipped: no user or not complete'
   // Save the customer first, so later subscription events can find this user.
   if (session.customer) await saveCustomerId(clerkUserId, session.customer as string, session.metadata?.referralSource)
@@ -55,4 +58,21 @@ export async function handleCheckoutCompleted(stripe: Stripe, session: Stripe.Ch
     if (error) throw new Error(`saving practitioner source failed: ${error.message}`)
   }
   return result
+}
+
+/** A finished donation. Gives no access (everything it covers is free). If a
+ *  family subscriber chose to switch their $9.99 to this monthly donation,
+ *  their old subscription stops at the end of the month they've paid for. */
+async function handleDonation(stripe: Stripe, session: Stripe.Checkout.Session): Promise<string> {
+  if (session.status !== 'complete') return 'donation checkout not complete'
+  const clerkUserId = session.metadata?.clerkUserId
+  if (clerkUserId && session.customer) await saveCustomerId(clerkUserId, session.customer as string)
+  const replaces = session.metadata?.replacesSubscription
+  if (!replaces || !clerkUserId) return 'donation received'
+  const old = await stripe.subscriptions.retrieve(replaces, { expand: ['items.data.price.product'] })
+  // Only their own, still-running family subscription.
+  if ((await resolveClerkUserId(stripe, old)) !== clerkUserId) return 'donation received; ' + replaces + ' is not this donor\'s - left alone'
+  if ((await subscriptionKind(stripe, old)) !== 'family' || !isLive(old)) return 'donation received; ' + replaces + ' is not a running family plan - left alone'
+  if (!old.cancel_at_period_end) await stripe.subscriptions.update(replaces, { cancel_at_period_end: true, metadata: { ...old.metadata, switchedToDonation: session.id } })
+  return 'donation received; ' + replaces + ' will stop at the end of its paid month'
 }

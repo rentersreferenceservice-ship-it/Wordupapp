@@ -1,4 +1,5 @@
 ﻿import { notFound } from 'next/navigation'
+import { PAY_WHAT_YOU_CAN } from '@/lib/payWhatYouCan'
 import ColoringPageCard from '@/app/components/ColoringPageCard'
 import SendPictureButton from '@/app/components/SendPictureButton'
 import MakeBookButton from '@/app/practitioner/lessons/[id]/MakeBookButton'
@@ -53,8 +54,8 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
 
   const isAdmin = userId === ADMIN_USER_ID
 
-  let isSubscribed = isAdmin
-  if (userId && !isAdmin) {
+  let isSubscribed: boolean = isAdmin || PAY_WHAT_YOU_CAN
+  if (userId && !isSubscribed) {
     try {
       const [usage, practSub] = await Promise.all([
         getUserUsage(userId).catch(() => null),
@@ -92,8 +93,8 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           </div>
           <div className="flex gap-3">
             <SuggestEditButton lessonId={id} lessonTitle={lesson.title} variant="button" />
-            <a href="/subscribe" className="bg-[#fdf9f4] text-gray-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-[#f0ede8] transition-colors">
-              Subscribe $9.99/mo
+            <a href="/donate" className="bg-[#fdf9f4] text-gray-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-[#f0ede8] transition-colors">
+              💛 Donate
             </a>
           </div>
         </nav></OmbreRow>
@@ -216,7 +217,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         {lesson.author && <p className="text-center text-[9pt] text-gray-500 mb-1">By {lesson.author}</p>}
         <LessonFlipBooks lessonId={id} />
         {isAdmin && userId && <DraftFlipBooks lessonId={id} practitionerId={userId} />}
-        <ColoringPageCard lessonId={id} title={lesson.title} initialUrl={lesson.hunks[lesson.hunks.length - 1]?.coloringPage?.imageUrl} canMake={isSubscribed} />
+        <ColoringPageCard lessonId={id} title={lesson.title} initialUrl={lesson.hunks[lesson.hunks.length - 1]?.coloringPage?.imageUrl} canMake={isSubscribed && !!userId} />
 
         {lesson.hashtags?.length > 0 && (
           <p className="text-center text-sm text-[#8a7060] mb-4">

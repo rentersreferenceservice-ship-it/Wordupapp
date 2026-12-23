@@ -1,5 +1,6 @@
 import { getSupabase } from './supabase'
 import { hasActiveRedemption } from './accessCodeStore'
+import { PAY_WHAT_YOU_CAN } from './payWhatYouCan'
 
 interface UserUsage {
   lessonsThisMonth: number
@@ -30,7 +31,7 @@ export async function getUserUsage(userId: string): Promise<UserUsage> {
     return { lessonsThisMonth: 0, printsThisMonth: 0, monthKey, isSubscribed }
   }
   // Only reset monthly counts for subscribers; free users keep lifetime totals
-  if (isSubscribed && data.month_key !== monthKey) {
+  if ((isSubscribed || PAY_WHAT_YOU_CAN) && data.month_key !== monthKey) {
     return { lessonsThisMonth: 0, printsThisMonth: 0, monthKey, isSubscribed }
   }
   return {
@@ -45,7 +46,7 @@ export async function incrementLessons(userId: string): Promise<void> {
   const monthKey = getMonthKey()
   const { data } = await getSupabase().from('user_usage').select('*').eq('user_id', userId).single()
   const isSubscribed = data?.is_subscribed ?? false
-  const isNewMonth = isSubscribed && (!data || data.month_key !== monthKey)
+  const isNewMonth = (isSubscribed || PAY_WHAT_YOU_CAN) && (!data || data.month_key !== monthKey)
   await getSupabase().from('user_usage').upsert({
     user_id: userId,
     lessons_this_month: isNewMonth ? 1 : (data?.lessons_this_month ?? 0) + 1,
@@ -59,7 +60,7 @@ export async function incrementPrints(userId: string): Promise<void> {
   const monthKey = getMonthKey()
   const { data } = await getSupabase().from('user_usage').select('*').eq('user_id', userId).single()
   const isSubscribed = data?.is_subscribed ?? false
-  const isNewMonth = isSubscribed && (!data || data.month_key !== monthKey)
+  const isNewMonth = (isSubscribed || PAY_WHAT_YOU_CAN) && (!data || data.month_key !== monthKey)
   await getSupabase().from('user_usage').upsert({
     user_id: userId,
     lessons_this_month: isNewMonth ? 0 : (data?.lessons_this_month ?? 0),

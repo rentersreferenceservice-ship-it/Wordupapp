@@ -6,7 +6,6 @@ import { STORY_CHOICES } from '@/app/components/storyChoices'
 import { ombre } from '@/lib/brandOmbre'
 import { useRouter } from 'next/navigation'
 import { useUser, SignUpButton } from '@clerk/nextjs'
-import SubscribeButton from '../SubscribeButton'
 import ManageSubscriptionButton from '../ManageSubscriptionButton'
 import type { Lesson } from '@/lib/types'
 
@@ -143,6 +142,11 @@ export default function GeneratePage() {
 
       if (!res.ok) {
         const data = await res.json()
+        if (data.error === 'SIGNUP_REQUIRED') {
+          // Pay what you can: more lessons with a free account.
+          setShowSubscribe(true)
+          return
+        }
         if (data.error === 'SUBSCRIBE_REQUIRED') {
           router.push('/subscribe')
           return
@@ -196,8 +200,8 @@ export default function GeneratePage() {
 
         {!isSignedIn && (
           <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl px-5 py-4 text-center mb-3">
-            <p className="text-sm font-semibold text-[#5a4a3a]">2 free lessons — no account needed</p>
-            <p className="text-xs text-[#8a7060] mt-0.5">Try 1 month free — no risk. Your card won&apos;t be charged until after your 30-day trial. Just $9.99/month after that, cancel anytime.</p>
+            <p className="text-sm font-semibold text-[#5a4a3a]">Make 2 lessons with just your email. Create a free account to make more.</p>
+            <p className="text-xs text-[#8a7060] mt-0.5">Word Up is free for families. If it helps you, <a href="/donate" className="underline font-semibold">give what you can</a> 💛</p>
           </div>
         )}
         <div className="text-center mb-5">
@@ -212,8 +216,8 @@ export default function GeneratePage() {
 
         {showSubscribe && (
           <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-5 mb-4">
-            <p className="font-semibold text-gray-800 mb-1 text-center">Try 1 month free</p>
-            <p className="text-sm text-gray-600 mb-4 text-center">Try 1 month free — no risk. Your card won&apos;t be charged until after your 30-day trial. Just $9.99/month after that, cancel anytime.</p>
+            <p className="font-semibold text-gray-800 mb-1 text-center">Create a free account to keep making lessons</p>
+            <p className="text-sm text-gray-600 mb-4 text-center">It&apos;s free, with up to 20 lessons a month. Word Up runs on donations, so if it helps you, <a href="/donate" className="underline font-semibold">give what you can</a> 💛</p>
             <div className="mb-4">
               <label className="block text-xs font-medium text-gray-600 mb-1">How did you hear about us? <span className="text-gray-400">(optional)</span></label>
               <input
@@ -226,11 +230,11 @@ export default function GeneratePage() {
             </div>
             <div className="text-center">
               {isSignedIn ? (
-                <SubscribeButton referral={referral} buttonStyle={ombre(1, 2)} />
+                <a href="/donate" style={ombre(1, 2)} className="inline-block border-2 px-5 py-2 rounded-lg text-sm font-bold hover:brightness-110 transition">💛 Donate what you can</a>
               ) : (
                 <SignUpButton>
                   <button style={ombre(1, 2)} className="border-2 px-5 py-2 rounded-lg text-sm font-bold hover:brightness-110 transition">
-                    Create Account to Subscribe
+                    Create a Free Account
                   </button>
                 </SignUpButton>
               )}
@@ -241,7 +245,7 @@ export default function GeneratePage() {
         {showLimitReached && (
           <div className="bg-red-50 border border-red-300 rounded-xl p-5 text-center mb-4">
             <p className="font-semibold text-gray-800 mb-1">Monthly limit reached</p>
-            <p className="text-sm text-gray-600">You&apos;ve reached your 20 lesson limit this month. Your limit resets next month.</p>
+            <p className="text-sm text-gray-600">You&apos;ve made 20 lessons this month, the free monthly limit. It resets next month. Need more? Email wordups2c@gmail.com.</p>
           </div>
         )}
 

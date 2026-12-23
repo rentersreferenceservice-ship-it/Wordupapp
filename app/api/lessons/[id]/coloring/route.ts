@@ -20,6 +20,8 @@ export async function POST(_req: NextRequest, { params }: { params: Promise<{ id
   if (existing) return Response.json({ imageUrl: existing })
 
   const { userId } = await auth()
+  // Drawing costs money per picture, so it needs an account (free).
+  if (!userId) return Response.json({ error: 'Please create a free account (or log in) to make coloring pages.' }, { status: 401 })
   if (!(await hasFullAccess()) && !(userId && userId === lesson.practitioner_id)) {
     return Response.json({ error: 'Please sign in with a subscription to make coloring pages.' }, { status: 403 })
   }

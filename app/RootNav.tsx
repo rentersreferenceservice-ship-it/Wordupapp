@@ -33,6 +33,12 @@ export default function RootNav() {
     <div className="relative z-20 flex flex-wrap justify-end items-center gap-2 px-4 py-3 print:hidden">
       {!isSignedIn && (
         <>
+          <a
+            href="/donate"
+            className="bg-[#C9A435] text-gray-900 px-4 py-2 rounded-lg text-sm font-bold border-2 border-[#a08060] hover:bg-yellow-400 transition-colors"
+          >
+            💛 Donate
+          </a>
           <button
             onClick={() => openSignIn()}
             className="bg-white text-gray-900 px-4 py-2 rounded-lg text-sm font-medium border-2 border-gray-900 hover:bg-gray-100 transition-colors"
@@ -50,11 +56,11 @@ export default function RootNav() {
 
       {isSignedIn && (
         <>
-          <a
-            href="/subscribe"
+<a
+            href="/donate"
             className="bg-[#C9A435] text-gray-900 px-4 py-2 rounded-lg text-sm font-bold border-2 border-[#a08060] hover:bg-yellow-400 transition-colors"
           >
-            Subscribe
+            💛 Donate
           </a>
           <div className="flex items-center gap-2 bg-white text-gray-900 px-4 py-2 rounded-lg border-2 border-gray-900">
             <span className="text-sm font-medium">My Account</span>

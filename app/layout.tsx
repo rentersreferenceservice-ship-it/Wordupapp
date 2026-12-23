@@ -31,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider signInForceRedirectUrl="/" signUpForceRedirectUrl="/subscribe">
+    <ClerkProvider signInForceRedirectUrl="/" signUpForceRedirectUrl="/">
       <html lang="en" className="h-full">
         <body className="min-h-full flex flex-col bg-white overflow-x-hidden">
           <BackgroundText />

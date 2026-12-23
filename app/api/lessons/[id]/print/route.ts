@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { PAY_WHAT_YOU_CAN } from '@/lib/payWhatYouCan'
 import { getLesson } from '@/lib/lessonStore'
 import fs from 'fs'
 import path from 'path'
@@ -29,9 +30,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     // Allow print — no restrictions for free users
   } else {
     const usage = await getUserUsage(userId)
+    const full = usage.isSubscribed || PAY_WHAT_YOU_CAN
     const isAdmin = userId === ADMIN_USER_ID
-    if (!isAdmin && !usage.isSubscribed && getFreeActionsUsed(usage.lessonsThisMonth, usage.printsThisMonth) >= FREE_LESSON_LIMIT) return new Response('Subscription required', { status: 403 })
-    if (!isAdmin && usage.isSubscribed && usage.lessonsThisMonth + usage.printsThisMonth >= MONTHLY_LIMIT) return new Response('Monthly print limit reached', { status: 403 })
+    if (!isAdmin && !full && getFreeActionsUsed(usage.lessonsThisMonth, usage.printsThisMonth) >= FREE_LESSON_LIMIT) return new Response('Subscription required', { status: 403 })
+    if (!isAdmin && full && usage.lessonsThisMonth + usage.printsThisMonth >= MONTHLY_LIMIT) return new Response('Monthly print limit reached', { status: 403 })
     if (!isAdmin) await incrementPrints(userId)
   }
 

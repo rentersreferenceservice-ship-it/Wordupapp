@@ -285,11 +285,9 @@ export default function LessonBrowser({ lessons, isSubscribed = false, bookLesso
       <div className="flex flex-wrap gap-2 mb-4 justify-end">
         {isSignedIn ? (
           <>
-            {!isSubscribed && (
-              <a href="/subscribe" style={ombre(1, 2)} className="px-4 py-2 rounded-lg text-sm font-bold border-2 hover:brightness-110 transition">
-                Subscribe
-              </a>
-            )}
+            <a href="/donate" style={ombre(1, 2)} className="px-4 py-2 rounded-lg text-sm font-bold border-2 hover:brightness-110 transition">
+              💛 Donate
+            </a>
             <div style={ombre(0, 2)} className="flex items-center gap-2 px-4 py-2 rounded-lg border-2">
               <span className="text-sm font-medium">My Account</span>
               <UserButton />

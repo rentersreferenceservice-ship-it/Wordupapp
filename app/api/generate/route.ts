@@ -10,6 +10,7 @@ import {
   getFreeActionsUsed,
 } from '@/lib/usageStore'
 import { getSupabase } from '@/lib/supabase'
+import { PAY_WHAT_YOU_CAN } from '@/lib/payWhatYouCan'
 
 // Research + writing can take a couple of minutes.
 export const maxDuration = 300
@@ -43,7 +44,8 @@ export async function POST(request: NextRequest) {
 
       const lessonsUsed = freeUser?.lessons_used ?? 0
       if (lessonsUsed >= 2) {
-        return Response.json({ error: 'SUBSCRIBE_REQUIRED' }, { status: 403 })
+        // Pay what you can: more lessons with a free account.
+        return Response.json({ error: PAY_WHAT_YOU_CAN ? 'SIGNUP_REQUIRED' : 'SUBSCRIBE_REQUIRED' }, { status: 403 })
       }
 
       const lesson = await generateLesson(topic, ageGroup, style, genre, storyOpts)
@@ -60,13 +62,15 @@ export async function POST(request: NextRequest) {
     const ADMIN_USER_ID = 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p'
     const isAdmin = userId === ADMIN_USER_ID
     const usage = await getUserUsage(userId)
+    // Pay what you can: every account gets the monthly fair-use allowance.
+    const full = usage.isSubscribed || PAY_WHAT_YOU_CAN
 
-    if (!isAdmin && !usage.isSubscribed) {
+    if (!isAdmin && !full) {
       if (getFreeActionsUsed(usage.lessonsThisMonth, usage.printsThisMonth) >= FREE_LESSON_LIMIT) {
         return Response.json({ error: 'SUBSCRIBE_REQUIRED' }, { status: 403 })
       }
     }
-    if (!isAdmin && usage.isSubscribed && usage.lessonsThisMonth + usage.printsThisMonth >= MONTHLY_LIMIT) {
+    if (!isAdmin && full && usage.lessonsThisMonth + usage.printsThisMonth >= MONTHLY_LIMIT) {
       return Response.json({ error: 'LESSON_LIMIT_REACHED' }, { status: 403 })
     }
 

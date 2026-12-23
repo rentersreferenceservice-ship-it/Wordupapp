@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
   if (userId === OWNER) return Response.json({ owner: true })
   if (BOT.test(req.headers.get('user-agent') ?? '')) return Response.json({ ok: true })
   const b = await req.json().catch(() => ({}))
-  if (!SITE_EVENTS.includes(b.event as SiteEvent) || b.event === 'paid') return Response.json({ ok: false })
+  if (!SITE_EVENTS.includes(b.event as SiteEvent) || b.event === 'paid' || b.event === 'donated') return Response.json({ ok: false })
   await logSiteEvent({
     event: b.event, visitor: b.visitor, path: b.path, referrer: b.referrer,
     detail: [userId ? 'signed-in' : '', b.detail ?? ''].filter(Boolean).join(' · ') || null,

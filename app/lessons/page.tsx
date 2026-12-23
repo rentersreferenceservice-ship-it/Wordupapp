@@ -3,6 +3,7 @@ import LessonBrowser from './LessonBrowser'
 import { auth } from '@clerk/nextjs/server'
 import { getUserUsage } from '@/lib/usageStore'
 import { getSupabase } from '@/lib/supabase'
+import { PAY_WHAT_YOU_CAN } from '@/lib/payWhatYouCan'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,12 +11,12 @@ const ADMIN_USER_ID = 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p'
 
 export default async function LessonsPage() {
   // Determine subscription status — guests and non-subscribers get preview mode
-  let isSubscribed = false
+  let isSubscribed: boolean = PAY_WHAT_YOU_CAN
   try {
     const { userId } = await auth()
     if (userId === ADMIN_USER_ID) {
       isSubscribed = true
-    } else if (userId) {
+    } else if (userId && !isSubscribed) {
       const usage = await getUserUsage(userId)
       isSubscribed = usage.isSubscribed
     }

@@ -1,6 +1,7 @@
 import { auth } from '@clerk/nextjs/server'
 import { getUserUsage } from './usageStore'
 import { getPractitionerSubscription } from './practitionerStore'
+import { PAY_WHAT_YOU_CAN } from './payWhatYouCan'
 
 const ADMIN_USER_ID = 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p'
 
@@ -8,6 +9,7 @@ const ADMIN_USER_ID = 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p'
  *  practitioners with an active subscription. Everyone else gets the free
  *  sample (e.g. one game per category on the game pages). */
 export async function hasFullAccess(): Promise<boolean> {
+  if (PAY_WHAT_YOU_CAN) return true
   const { userId } = await auth()
   if (!userId) return false
   if (userId === ADMIN_USER_ID) return true

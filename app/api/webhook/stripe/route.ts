@@ -40,7 +40,9 @@ export async function POST(req: NextRequest) {
     switch (event.type) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session
-        await logSiteEvent({ event: 'paid', detail: session.metadata?.practitionerTier ? 'practitioner' : 'family' }).catch(() => {})
+        await logSiteEvent(session.metadata?.planKind === 'donation'
+          ? { event: 'donated', detail: (session.mode === 'subscription' ? 'monthly ' : 'one-time ') + '$' + ((session.amount_total ?? 0) / 100).toFixed(2) }
+          : { event: 'paid', detail: session.metadata?.practitionerTier ? 'practitioner' : 'family' }).catch(() => {})
         console.log('Checkout completed:', await handleCheckoutCompleted(stripe, session))
         break
       }

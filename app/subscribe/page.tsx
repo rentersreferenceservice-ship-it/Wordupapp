@@ -1,7 +1,8 @@
 'use client'
 
 import { Suspense } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useSearchParams, redirect } from 'next/navigation'
+import { PAY_WHAT_YOU_CAN } from '@/lib/payWhatYouCan'
 import { useUser, SignUpButton, SignInButton } from '@clerk/nextjs'
 import { useState } from 'react'
 import SubscribeButton from '@/app/SubscribeButton'
@@ -101,6 +102,8 @@ function SubscribeContent() {
 }
 
 export default function SubscribePage() {
+  // Pay what you can: the family subscription is replaced by donations.
+  if (PAY_WHAT_YOU_CAN) redirect('/donate')
   return (
     <Suspense>
       <SubscribeContent />
