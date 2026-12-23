@@ -7,6 +7,13 @@ import { getSupabase } from './supabase'
 
 export type PlanKind = 'family' | 'practitioner'
 
+/** user_usage.stripe_customer_id may not exist yet (see
+ *  sql/2026-12-23_stripe_customer_id.sql). Until it does, work without it. */
+function missingColumn(error: { code?: string; message?: string } | null): boolean {
+  if (!error) return false
+  return error.code === '42703' || error.code === 'PGRST204' || /stripe_customer_id/.test(error.message ?? '')
+}
+
 /** Only these statuses give access. A subscription that's scheduled to cancel
  *  stays "active" until its paid time runs out, so access lasts until then. */
 export function isLive(sub: Pick<Stripe.Subscription, 'status'>): boolean {
@@ -40,7 +47,7 @@ export async function resolveClerkUserId(stripe: Stripe, sub: Stripe.Subscriptio
   const customerId = typeof sub.customer === 'string' ? sub.customer : sub.customer?.id
   if (customerId) {
     const { data, error } = await getSupabase().from('user_usage').select('user_id').eq('stripe_customer_id', customerId).limit(1)
-    if (error) throw new Error(`user_usage lookup failed: ${error.message}`)
+    if (error && !missingColumn(error)) throw new Error(`user_usage lookup failed: ${error.message}`)
     if (data?.[0]?.user_id) return data[0].user_id as string
   }
   try {
@@ -80,6 +87,7 @@ export async function findLiveSubscription(
 /** The Stripe customer saved for this user (if it still exists in Stripe). */
 export async function storedCustomerId(userId: string): Promise<string | null> {
   const { data, error } = await getSupabase().from('user_usage').select('stripe_customer_id').eq('user_id', userId).maybeSingle()
+  if (missingColumn(error)) return null
   if (error) throw new Error(`user_usage lookup failed: ${error.message}`)
   return (data?.stripe_customer_id as string | null) ?? null
 }
@@ -132,10 +140,14 @@ export async function verifyCheckoutForUser(
 export async function saveCustomerId(userId: string, customerId: string, referralSource?: string | null): Promise<void> {
   const { data, error: readErr } = await getSupabase().from('user_usage').select('user_id').eq('user_id', userId).maybeSingle()
   if (readErr) throw new Error(`user_usage read failed: ${readErr.message}`)
-  const fields: Record<string, unknown> = { stripe_customer_id: customerId }
-  if (referralSource?.trim()) fields.referral_source = referralSource.trim()
-  const { error } = data
-    ? await getSupabase().from('user_usage').update(fields).eq('user_id', userId)
-    : await getSupabase().from('user_usage').upsert({ user_id: userId, ...fields }, { onConflict: 'user_id' })
+  const write = (fields: Record<string, unknown>) => data
+    ? getSupabase().from('user_usage').update(fields).eq('user_id', userId)
+    : getSupabase().from('user_usage').upsert({ user_id: userId, ...fields }, { onConflict: 'user_id' })
+  const referral = referralSource?.trim() ? { referral_source: referralSource.trim() } : {}
+  let { error } = await write({ stripe_customer_id: customerId, ...referral })
+  if (missingColumn(error)) {
+    console.warn('user_usage.stripe_customer_id column missing — run sql/2026-12-23_stripe_customer_id.sql')
+    error = Object.keys(referral).length ? (await write(referral)).error : null
+  }
   if (error) throw new Error(`saving Stripe customer failed: ${error.message}`)
 }

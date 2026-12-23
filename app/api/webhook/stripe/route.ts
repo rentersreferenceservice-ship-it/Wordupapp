@@ -2,8 +2,7 @@ import { NextRequest } from 'next/server'
 import { logSiteEvent } from '@/lib/siteEvents'
 import Stripe from 'stripe'
 import { getSupabase } from '@/lib/supabase'
-import { saveCustomerId } from '@/lib/stripeAccess'
-import { applySubscription } from '@/lib/stripeWebhook'
+import { applySubscription, handleCheckoutCompleted } from '@/lib/stripeWebhook'
 
 async function getConfig(key: string): Promise<string | null> {
   if (key === 'stripe_secret_key' && process.env.STRIPE_SECRET_KEY) return process.env.STRIPE_SECRET_KEY
@@ -42,20 +41,7 @@ export async function POST(req: NextRequest) {
       case 'checkout.session.completed': {
         const session = event.data.object as Stripe.Checkout.Session
         await logSiteEvent({ event: 'paid', detail: session.metadata?.practitionerTier ? 'practitioner' : 'family' }).catch(() => {})
-        const clerkUserId = session.metadata?.clerkUserId
-        if (!clerkUserId || session.status !== 'complete') break
-        // Save the customer first, so later subscription events can find this user.
-        if (session.customer) await saveCustomerId(clerkUserId, session.customer as string, session.metadata?.referralSource)
-        const subId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id
-        if (subId) {
-          const sub = await stripe.subscriptions.retrieve(subId, { expand: ['items.data.price.product'] })
-          console.log('Checkout completed:', await applySubscription(stripe, sub, false))
-        }
-        if (session.metadata?.practitionerTier && session.metadata?.source) {
-          const { error } = await getSupabase().from('practitioner_subscriptions')
-            .update({ source: session.metadata.source }).eq('user_id', clerkUserId).or('source.is.null,source.neq.access_code')
-          if (error) throw new Error(`saving practitioner source failed: ${error.message}`)
-        }
+        console.log('Checkout completed:', await handleCheckoutCompleted(stripe, session))
         break
       }
       case 'customer.subscription.created':
