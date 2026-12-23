@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
+import DonateBanner from '@/app/components/DonateBanner'
 import TabletConnectionProvider from '@/app/components/TabletConnectionProvider'
 import MotorPlanningLibrary from './MotorPlanningLibrary'
 import { hasFullAccess } from '@/lib/access'
-import { SubscribeBanner } from '@/app/components/SubscribeNudge'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,7 +22,7 @@ export default async function MotorPlanningPage() {
           Upper-body exercises for pointing to letters, working from the middle out: a steady torso and shoulder let the arm reach
           with control, so the wrist stays steady and the pointer finger can work on its own. Almost everything can be done seated.
         </p>
-        {!fullAccess && <SubscribeBanner freeName="Chase It" />}
+        <DonateBanner className="mb-5" />
         <TabletConnectionProvider>
           <MotorPlanningLibrary fullAccess={fullAccess} />
         </TabletConnectionProvider>

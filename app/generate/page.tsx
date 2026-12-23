@@ -1,6 +1,7 @@
 'use client'
 
 import { track } from '@/lib/track'
+import DonateBanner from '@/app/components/DonateBanner'
 import { useState, useEffect } from 'react'
 import { STORY_CHOICES } from '@/app/components/storyChoices'
 import { ombre } from '@/lib/brandOmbre'
@@ -198,6 +199,7 @@ export default function GeneratePage() {
           <p className="text-gray-500 text-sm font-medium">wordups2c@gmail.com</p>
         </div>
 
+        <DonateBanner className="mb-3" />
         {!isSignedIn && (
           <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl px-5 py-4 text-center mb-3">
             <p className="text-sm font-semibold text-[#5a4a3a]">Make 2 lessons with just your email. Create a free account to make more.</p>

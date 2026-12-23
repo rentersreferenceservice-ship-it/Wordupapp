@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import DonateBanner from '@/app/components/DonateBanner'
 import { getPublicBooks } from '@/lib/bookStore'
 
 export const dynamic = 'force-dynamic'
@@ -10,7 +11,8 @@ export default async function PublicBookLibraryPage() {
     <main className="min-h-screen bg-white px-6 py-10">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-2xl font-bold text-gray-900 mb-2">Book Library</h1>
-        <p className="text-sm text-gray-500 mb-8">Simple visual storybooks — tap a cover to start reading.</p>
+        <p className="text-sm text-gray-500 mb-5">Simple visual storybooks — tap a cover to start reading.</p>
+        <DonateBanner className="mb-8" />
 
         {books.length === 0 ? (
           <p className="text-sm text-gray-400 text-center py-10">No books here yet.</p>

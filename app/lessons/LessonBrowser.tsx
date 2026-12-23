@@ -1,6 +1,7 @@
 ﻿'use client'
 
 import { useState, useMemo } from 'react'
+import DonateBanner from '@/app/components/DonateBanner'
 import { ombre } from '@/lib/brandOmbre'
 import Link from 'next/link'
 import { useUser, UserButton, useClerk } from '@clerk/nextjs'
@@ -272,6 +273,8 @@ export default function LessonBrowser({ lessons, isSubscribed = false, bookLesso
   return (
     <main className="relative z-10 min-h-screen px-4 py-6 max-w-3xl mx-auto">
       {showSuggest && <SuggestEditModal lessons={lessons} onClose={() => setShowSuggest(false)} />}
+
+      <DonateBanner className="mb-4" />
 
       {/* Practitioner callout */}
       <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-lg px-4 py-2.5 mb-4 flex items-center justify-between gap-4">

@@ -44,6 +44,16 @@ export default function PublicNav() {
         </button>
       </div>
 
+      {/* Donate strip — every public page */}
+      <div className="flex items-center justify-center gap-3 flex-wrap px-4 py-2.5 text-center"
+        style={{ background: 'linear-gradient(90deg, #2a1f17, #5a4a3a)', color: '#fdf9f4' }}>
+        <p className="text-sm">Word Up is free for families. Donations help pay for the cost of running the site and storing the lessons you create.</p>
+        <Link href="/donate" className="text-sm font-black px-5 py-1.5 rounded-full border-2 hover:brightness-110 whitespace-nowrap"
+          style={{ background: '#C9A435', color: '#2a1f17', borderColor: '#ab8b2d' }}>
+          💛 Donate
+        </Link>
+      </div>
+
       {/* Nav links row — desktop */}
       <nav className="hidden xl:flex items-center justify-center gap-7 py-3.5" style={{ background: '#fdf9f4' }}>
         {NAV_LINKS.map(l => (

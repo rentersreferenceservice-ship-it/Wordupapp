@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
+import DonateBanner from '@/app/components/DonateBanner'
 import TabletConnectionProvider from '@/app/components/TabletConnectionProvider'
 import OcularMotorLibrary from './OcularMotorLibrary'
 import { hasFullAccess } from '@/lib/access'
-import { SubscribeBanner } from '@/app/components/SubscribeNudge'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,7 +22,7 @@ export default async function OcularMotorGamesPage() {
           Short activities to practice eye movement (ocular motor skills) and hand-eye coordination. Everything is tap-only with big targets and no timers.
           Pick the settings for your speller, then play here or send it to their tablet.
         </p>
-        {!fullAccess && <SubscribeBanner freeName="Pop the Bubbles" />}
+        <DonateBanner className="mb-5" />
         <TabletConnectionProvider>
           <OcularMotorLibrary fullAccess={fullAccess} />
         </TabletConnectionProvider>

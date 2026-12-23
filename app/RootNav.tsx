@@ -35,7 +35,7 @@ export default function RootNav() {
         <>
           <a
             href="/donate"
-            className="bg-[#C9A435] text-gray-900 px-4 py-2 rounded-lg text-sm font-bold border-2 border-[#a08060] hover:bg-yellow-400 transition-colors"
+            className="bg-[#C9A435] text-gray-900 px-5 py-2 rounded-lg text-base font-black border-2 border-[#ab8b2d] shadow-md hover:brightness-110 transition"
           >
             💛 Donate
           </a>
@@ -58,7 +58,7 @@ export default function RootNav() {
         <>
 <a
             href="/donate"
-            className="bg-[#C9A435] text-gray-900 px-4 py-2 rounded-lg text-sm font-bold border-2 border-[#a08060] hover:bg-yellow-400 transition-colors"
+            className="bg-[#C9A435] text-gray-900 px-5 py-2 rounded-lg text-base font-black border-2 border-[#ab8b2d] shadow-md hover:brightness-110 transition"
           >
             💛 Donate
           </a>

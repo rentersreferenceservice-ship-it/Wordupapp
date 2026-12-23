@@ -1,4 +1,5 @@
 ﻿import { notFound } from 'next/navigation'
+import DonateBanner from '@/app/components/DonateBanner'
 import { PAY_WHAT_YOU_CAN } from '@/lib/payWhatYouCan'
 import ColoringPageCard from '@/app/components/ColoringPageCard'
 import SendPictureButton from '@/app/components/SendPictureButton'
@@ -93,11 +94,12 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           </div>
           <div className="flex gap-3">
             <SuggestEditButton lessonId={id} lessonTitle={lesson.title} variant="button" />
-            <a href="/donate" className="bg-[#fdf9f4] text-gray-800 px-4 py-2 rounded-lg text-sm font-bold hover:bg-[#f0ede8] transition-colors">
+            <a href="/donate" className="bg-[#C9A435] text-[#2a1f17] border-2 border-[#ab8b2d] px-5 py-2 rounded-lg text-sm font-black shadow-md hover:brightness-110 transition">
               💛 Donate
             </a>
           </div>
         </nav></OmbreRow>
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-0 mt-3"><DonateBanner /></div>
 
         <TabletConnectionProvider>
         <article className="relative z-10 max-w-4xl mx-auto px-8 py-8 my-4 bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg font-[Arial,sans-serif] text-[14pt] leading-snug">
@@ -205,6 +207,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           {isAdmin && <DeleteButton />}
         </div>
       </nav></OmbreRow>
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-0 mt-3"><DonateBanner /></div>
 
       <TabletConnectionProvider>
       <article className="relative z-10 max-w-4xl mx-auto px-8 py-8 my-4 bg-white/95 backdrop-blur-sm rounded-2xl shadow-lg font-[Arial,sans-serif] text-[14pt] leading-snug">

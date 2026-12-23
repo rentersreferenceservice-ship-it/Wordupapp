@@ -49,7 +49,7 @@ export default function DonateClient({ currentPlan }: { currentPlan: { amount: n
         <h1 className="text-2xl font-bold text-gray-900 text-center">Give what you can</h1>
         <p className="text-gray-600 text-center mt-2">
           Word Up&apos;s lesson library, flip books, games, coloring pages and lesson maker are <b>free for every family</b>.
-          Your gift, of any size, helps cover the cost of running Word Up, so it can stay free for spellers everywhere.
+          Your gift, of any size, helps pay for the cost of running the site and storing the lessons you create, so Word Up can stay free for spellers everywhere.
         </p>
 
         {currentPlan && (
