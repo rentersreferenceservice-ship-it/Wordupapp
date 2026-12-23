@@ -1,4 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk'
+import { findSimilarLessons, newDirectionInstruction } from './similarLessons'
 import { enforceKeywords } from './enforceKeywords'
 import { OVERUSED_NAMES, pickNames } from './storyNames'
 import type { Lesson, Hunk } from './types'
@@ -18,6 +19,12 @@ CONTENT RULES (non-negotiable):
 - Avoid stiff or textbook-style language. Use natural sentences a student would enjoy reading aloud.
 - The practitioner reads each hunk ALOUD; the speller often cannot see the screen. So every sentence must be clear and make sense when heard, and the lesson's first sentence must state the topic plainly (e.g. "Frogs start their lives as tiny eggs.").
 - NEVER open the lesson or a hunk with "Meet …" or by introducing a named character ("Meet Sammy the Squirrel", "Say hello to …"). No invented characters, mascots, or narrators anywhere in the lesson.
+- NO REPEATING INSIDE THE LESSON: every hunk must bring NEW information — a new fact, example, idea or step forward. Never restate a fact, example, explanation or point that an earlier hunk already made (not even in different words), and don't circle back to the same theme. Each hunk moves the lesson somewhere it hasn't been yet. The questions follow the same rule: no two questions in the lesson ask about the same fact.
+- CONTENT MUST SUIT THE AGE GROUP, not just the words. Choose what to include, and how much detail, for the reader's age:
+  - Young Children (6–8) and Children (9–11): no violence or injury detail, no gore, no frightening or disturbing images, nothing sexual, no drugs or alcohol, no cruelty to animals. Hard subjects (war, slavery, disasters, illness, death) are handled briefly, gently and factually — say what happened and why it matters, never how gruesome it was. Nothing that would scare a child or need a grown-up to explain afterwards.
+  - Tweens (12–14): hard history and science may be named honestly but without graphic or disturbing detail; nothing sexual; no glamorizing drugs, alcohol, crime or danger.
+  - Teens (15–17) and Adults: mature subjects can be discussed respectfully and factually, without graphic or sensational detail.
+  - If a topic is mostly about something unsuitable for the age group, teach the suitable side of it (e.g. for young children, "sharks" focuses on how sharks live, not attacks).
 - The ENTIRE lesson — vocabulary, sentence length, concept complexity, examples, and tone — must be fully age-appropriate for the selected age group:
   - Young Children (ages 6–8): Words a first or second grader knows. Very short sentences (5–8 words). Simple concrete concepts only. Explain any topic words immediately in plain language. Write in a warm, story-like narrative style — not a list of facts. Each hunk should feel like a page from a picture book, following real things from the topic (an animal, an object, an event) as the facts unfold — no invented, named characters. Use "imagine," "picture this," and gentle storytelling language. Relatable examples (animals, family, toys, food). Example: "Frogs start their lives as tiny eggs floating in a pond. When the eggs hatch, out come little tadpoles that look nothing like frogs at all!"
   - Children (ages 9–11): 3rd–5th grade reading level. Sentences up to 12 words. Topic words explained in context. Write in an engaging, story-driven style — weave facts into a narrative rather than listing them. Use a curious, adventurous tone, as if the student is discovering something exciting. Relatable examples from school and everyday life.
@@ -493,13 +500,15 @@ const GENRE_INSTRUCTIONS: Record<string, string> = {
 // Step 1 of lesson generation: research the topic on the web and return a
 // compact fact sheet with sources. Uses a low-cost model because reading
 // search results is most of the tokens.
-async function researchFacts(client: Anthropic, topic: string, ageGroup: string): Promise<string> {
+async function researchFacts(client: Anthropic, topic: string, ageGroup: string, avoid = ''): Promise<string> {
   const messages: Anthropic.MessageParam[] = [
     {
       role: 'user',
       content: `You are researching facts for an educational lesson about "${topic}" for ${ageGroup}.
 
-Use web search to find the key facts a lesson on this topic would state — especially dates, numbers, measurements, names, records, and how/why things work. Prefer authoritative sources: government agencies, universities, museums, encyclopedias, established science or history organizations.
+${avoid ? `Word Up already has lessons on this topic: ${avoid}. Research facts for a DIFFERENT angle than those lessons, so the new lesson isn't a repeat.
+
+` : ''}Use web search to find the key facts a lesson on this topic would state — especially dates, numbers, measurements, names, records, and how/why things work. Prefer authoritative sources: government agencies, universities, museums, encyclopedias, established science or history organizations.
 
 STATISTICS: numbers like spending, populations, percentages and records change from year to year, and different pages give different years' figures. For every such number, write the exact year it applies to and whether it is an actual result or a forecast/estimate, e.g. "Americans spent $12.2 billion on Halloween in 2023 (actual, NRF)". Prefer the most recent year you can confirm, and never list two different years' figures for the same statistic unless both are clearly labeled with their year.
 
@@ -631,7 +640,11 @@ Do not repeat the same opener, catchphrase, or phrasing from hunk to hunk — va
   // 2. The writer uses only that fact sheet for specific facts, and its
   //    citations are the pages actually found.
   // Stories are make-believe: no web research.
-  const factSheet = story ? '' : await researchFacts(client, topic, ageGroup)
+  // Lessons already in the library on this topic: the new one takes a different direction.
+  const similar = await findSimilarLessons(story ? `${topic} ${story.idea ?? ''}` : topic).catch(() => [])
+  if (similar.length) console.log('similar lessons:', similar.map(s => s.title).join(' | '))
+  const newDirection = newDirectionInstruction(similar)
+  const factSheet = story ? '' : await researchFacts(client, topic, ageGroup, similar.map(s => `"${s.title}"`).join(', '))
 
   const message = await client.messages
     .stream({
@@ -649,7 +662,7 @@ Do not repeat the same opener, catchphrase, or phrasing from hunk to hunk — va
           role: 'user',
           content: story ? `Generate a complete letterboard lesson written for ${ageGroup}.
 
-${storyInstruction(topic, ageGroup, story)}` : `Generate a complete letterboard lesson about "${topic}" written for ${ageGroup}.${styleInstruction}${genreInstruction}
+${storyInstruction(topic, ageGroup, story)}${newDirection}` : `Generate a complete letterboard lesson about "${topic}" written for ${ageGroup}.${styleInstruction}${genreInstruction}${newDirection}
 
 VERIFIED FACT SHEET (researched from the web just now):
 ${factSheet}
