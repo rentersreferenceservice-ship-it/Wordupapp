@@ -11,22 +11,26 @@ import type { Lesson } from './types'
 
 const MIN = 5, MAX = 7
 
-/** Longest spelling word for an age group (letters). Matches the writer's rules. */
-export function maxKeywordLength(ageGroup?: string): number {
+/** Spelling-word length (letters) for an age group, set by Word Up:
+ *  ages 6–8: 4–5 letters, ages 9–11: 5–6 letters, 12 and up: no limit. */
+export function keywordLengthRange(ageGroup?: string): { min: number; max: number } {
   const a = (ageGroup ?? '').toLowerCase()
-  if (/young children|6.8/.test(a)) return 5
-  if (/tween|12.14/.test(a)) return 9
-  if (/teen|15.17/.test(a)) return 12
-  if (/children|9.11/.test(a)) return 7
-  return 99
+  if (/young children|6.8/.test(a)) return { min: 4, max: 5 }
+  if (/tween|teen|adult|12.14|15.17|18/.test(a)) return { min: 3, max: 99 }
+  if (/children|9.11/.test(a)) return { min: 5, max: 6 }
+  return { min: 3, max: 99 }
+}
+const fits = (word: string, r: { min: number; max: number }) => {
+  const n = word.replace(/[^A-Za-z]/g, '').length
+  return n >= r.min && n <= r.max
 }
 
 /** Plain-language spelling guidance for the top-up step. */
 function ageSpellingHint(ageGroup?: string): string {
-  const max = maxKeywordLength(ageGroup)
-  if (max >= 99) return ''
-  if (max <= 5) return ` The readers are ${ageGroup}: pick ONLY short, common words a first or second grader can spell (3 to ${max} letters, simple sounds, like FROG, JUMP, POND, GREEN). Never long or tricky words.`
-  return ` The readers are ${ageGroup}: pick only words of ${max} letters or fewer that this age can spell.`
+  const r = keywordLengthRange(ageGroup)
+  if (r.max >= 99) return ''
+  const eg = r.max <= 5 ? 'FROG, JUMP, POND, GREEN' : 'PLANET, FOREST, BRIDGE, SHADOW'
+  return ` The readers are ${ageGroup}: pick ONLY common words this age can spell, ${r.min} to ${r.max} letters long (like ${eg}). Never longer or shorter words, and nothing tricky.`
 }
 
 import { keywordsIn } from './keywords'
@@ -50,13 +54,13 @@ function replaceFirstOutsideParens(text: string, word: string, to: (w: string, a
 export async function enforceKeywords(hunks: Lesson['hunks'], client: Anthropic, ageGroup?: string): Promise<Lesson['hunks']> {
   const out = hunks.map(h => ({ ...h }))
   const used = new Set<string>()
-  const maxLen = maxKeywordLength(ageGroup)
+  const range = keywordLengthRange(ageGroup)
 
-  // 0. Too long for the age group: the word stays in the text, just not as a spelling word.
-  if (maxLen < 99) {
+  // 0. Wrong length for the age group: the word stays in the text, just not as a spelling word.
+  if (range.max < 99) {
     for (const h of out) {
       for (const kw of keywordsIn(h.text)) {
-        if (kw.replace(/[^A-Z]/g, '').length <= maxLen) continue
+        if (fits(kw, range)) continue
         h.text = h.text.replace(new RegExp(`\\b${esc(kw)}\\b(?![^(]*\\))`, 'g'), (w, offset: number, all: string) => {
           const lower = w.toLowerCase()
           return /(^|[.!?]\s+)$/.test(all.slice(0, offset)) ? lower[0].toUpperCase() + lower.slice(1) : lower
@@ -104,7 +108,7 @@ Reply with ONLY JSON like {"${short[0].i + 1}":["word","word"]}.`,
       for (const raw of picks[String(x.i + 1)] ?? []) {
         if (have >= MAX) break
         const word = String(raw).trim()
-        if (!/^[A-Za-z']{3,}$/.test(word) || word.length > maxLen || used.has(word.toUpperCase())) continue
+        if (!/^[A-Za-z']{3,}$/.test(word) || !fits(word, range) || used.has(word.toUpperCase())) continue
         const next = replaceFirstOutsideParens(out[x.i].text, word, w => w.toUpperCase())
         if (next !== out[x.i].text) { out[x.i].text = next; used.add(word.toUpperCase()); have++ }
       }

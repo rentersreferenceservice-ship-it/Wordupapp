@@ -41,11 +41,9 @@ LESSON STRUCTURE RULES (non-negotiable):
 - PRONUNCIATION: any word a reader might stumble over when reading aloud — scientific or Latin/Greek names, foreign or Indigenous names and places, uncommon technical terms — gets a simple pronunciation guide in parentheses right after its FIRST appearance, written in easy capitalized syllables, e.g. "QUETZALCOATLUS (KET-sul-koh-AT-lus)", "Tenochtitlan (teh-noch-TEET-lahn)". This applies whether or not the word is a keyword. Everyday words never get one.
 - CRITICAL: Any specialized term that appears as an answer in a question MUST first appear as a KEYWORD in ALL CAPS in the hunk text. The student must see the word spelled out in the hunk before being asked to spell it on the letterboard. Example: if a question asks "What is the name for seeing colors when you hear music?" and the answer is SYNESTHESIA, then SYNESTHESIA must appear in ALL CAPS in the hunk text.
 - KEYWORDS are the spelling words students will spell on the letterboard — they MUST be age-appropriate in length and complexity:
-  - Young Children (ages 6–8): short, common words only (3–5 letters) that a first or second grader can actually spell — simple sounds, no silent letters or tricky spellings — e.g. BEAT, SONG, DRUM, FAST, LOUD. If a hunk doesn't have 5 short words, use fewer rather than a long one. Words like SYMPHONY, ORCHESTRA, INSTRUMENT, NOCTURNAL are too long — write them in the text but do NOT put them in ALL CAPS and do NOT use them as answers
-  - Children (ages 9–11): up to 7 letters — e.g. MUSICAL, RHYTHM, MELODY
-  - Tweens (ages 12–14): up to 9 letters — e.g. COMPOSER, HARMONY
-  - Teens (ages 15–17): up to 12 letters — e.g. SYMPHONY, CLASSICAL
-  - Adults (18+): any length appropriate to the topic
+  - Young Children (ages 6–8): 4 or 5 letters ONLY — short, common words a first or second grader can actually spell, with simple sounds and no tricky spellings — e.g. BEAT, SONG, DRUM, FAST, LOUD, FROG. Longer words (SYMPHONY, ORCHESTRA, BEAUTIFUL, SPECIAL) may appear in the text but must NOT be in ALL CAPS. If a hunk doesn't have 5 good 4–5 letter words, use fewer rather than a wrong-length one.
+  - Children (ages 9–11): 5 or 6 letters ONLY — e.g. RHYTHM, MELODY, PLANET, FOREST. Longer words may appear in the text but must NOT be in ALL CAPS.
+  - Tweens (12–14), Teens (15–17) and Adults (18+): any length appropriate to the topic and age.
 - NO "Questions" header
 - ABSOLUTELY NO yes/no questions of any kind, under any question type, ever. This is non-negotiable. If the answer is YES or NO, rewrite the question entirely by putting the yes/no into the question and making the answer a word.
 - Bad: "Are daddy long legs the same as spiders?" → NO
