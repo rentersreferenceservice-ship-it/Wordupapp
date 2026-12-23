@@ -15,6 +15,13 @@ export default function WelcomePage() {
   useEffect(() => {
     // Poll until subscription is active, then send to dashboard
     let attempts = 0
+    // Backup to the Stripe webhook: confirm this checkout directly (verified on the server).
+    const sessionId = new URLSearchParams(window.location.search).get('session_id')
+    if (sessionId) {
+      fetch('/api/practitioner/activate-checkout', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sessionId }),
+      }).catch(() => {})
+    }
     const check = async () => {
       attempts++
       try {

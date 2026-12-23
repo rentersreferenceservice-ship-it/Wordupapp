@@ -69,17 +69,22 @@ export async function incrementPrints(userId: string): Promise<void> {
   })
 }
 
+/** Turns a family subscription on or off. Throws if the database save fails,
+ *  so callers (e.g. the Stripe webhook) can report it and be retried.
+ *  Access-code access is stored separately and isn't touched. */
 export async function setSubscribed(userId: string, subscribed: boolean): Promise<void> {
   const monthKey = getMonthKey()
-  const { data } = await getSupabase().from('user_usage').select('*').eq('user_id', userId).single()
+  const { data, error: readErr } = await getSupabase().from('user_usage').select('*').eq('user_id', userId).maybeSingle()
+  if (readErr) throw new Error(`user_usage read failed: ${readErr.message}`)
   const isNewMonth = !data || data.month_key !== monthKey
-  await getSupabase().from('user_usage').upsert({
+  const { error } = await getSupabase().from('user_usage').upsert({
     user_id: userId,
     lessons_this_month: isNewMonth ? 0 : data.lessons_this_month,
     prints_this_month: isNewMonth ? 0 : data.prints_this_month,
     month_key: monthKey,
     is_subscribed: subscribed,
   })
+  if (error) throw new Error(`user_usage save failed: ${error.message}`)
 }
 
 export async function storePendingVerification(email: string, code: string): Promise<void> {

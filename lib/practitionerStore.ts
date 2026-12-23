@@ -96,15 +96,31 @@ export async function getPractitionerSubscription(userId: string): Promise<Pract
 export async function setPractitionerSubscription(
   userId: string,
   billingPeriod: BillingPeriod,
-  active: boolean
+  active: boolean,
+  source?: string,
 ): Promise<void> {
-  await getSupabase().from('practitioner_subscriptions').upsert({
+  const { error } = await getSupabase().from('practitioner_subscriptions').upsert({
     user_id: userId,
     tier: 'standard',
     student_limit: 999,
     is_active: active,
     billing_period: billingPeriod,
+    ...(source ? { source } : {}),
   })
+  if (error) throw new Error(`practitioner_subscriptions save failed: ${error.message}`)
+}
+
+/** Ends a practitioner's paid access when their Stripe subscription ends —
+ *  but not access that came from the practitioner access code. Throws if the
+ *  database save fails. */
+export async function endPractitionerSubscription(userId: string): Promise<'ended' | 'kept-access-code' | 'none'> {
+  const { data, error: readErr } = await getSupabase().from('practitioner_subscriptions').select('source, is_active').eq('user_id', userId).maybeSingle()
+  if (readErr) throw new Error(`practitioner_subscriptions read failed: ${readErr.message}`)
+  if (!data) return 'none'
+  if (data.source === 'access_code') return 'kept-access-code'
+  const { error } = await getSupabase().from('practitioner_subscriptions').update({ is_active: false }).eq('user_id', userId)
+  if (error) throw new Error(`practitioner_subscriptions save failed: ${error.message}`)
+  return 'ended'
 }
 
 export async function getStudents(practitionerId: string): Promise<Student[]> {

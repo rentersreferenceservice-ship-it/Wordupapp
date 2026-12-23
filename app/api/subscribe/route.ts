@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
 import Stripe from 'stripe'
 import { getSupabase } from '@/lib/supabase'
+import { prepareCheckout } from '@/lib/stripeAccess'
 
 export const dynamic = 'force-dynamic'
 
@@ -35,9 +36,14 @@ export async function POST(req: NextRequest) {
 
   const { origin, referral, skipTrial } = await req.json()
 
+  // Already subscribed? Send them to manage it instead of paying twice.
+  const prep = await prepareCheckout(stripe, userId, 'family', `${origin}/`)
+  if ('portalUrl' in prep) return Response.json({ url: prep.portalUrl, alreadySubscribed: true })
+
   // Create a Stripe checkout session with clerkUserId in metadata
   const session = await stripe.checkout.sessions.create({
     mode: 'subscription',
+    ...(prep.customerId ? { customer: prep.customerId } : {}),
     payment_method_types: ['card'],
     line_items: [
       {
@@ -50,7 +56,12 @@ export async function POST(req: NextRequest) {
         quantity: 1,
       },
     ],
-    ...(skipTrial ? {} : { subscription_data: { trial_period_days: 30 } }),
+    // The user id also goes on the subscription itself, so cancellations and
+    // renewals can be matched to this person.
+    subscription_data: {
+      metadata: { clerkUserId: userId, planKind: 'family' },
+      ...(skipTrial ? {} : { trial_period_days: 30 }),
+    },
     payment_method_collection: 'always',
     metadata: {
       clerkUserId: userId,

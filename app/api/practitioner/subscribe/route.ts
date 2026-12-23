@@ -3,6 +3,7 @@ import { auth } from '@clerk/nextjs/server'
 import Stripe from 'stripe'
 import { getSupabase } from '@/lib/supabase'
 import { PLAN_PRICE, BillingPeriod } from '@/lib/practitionerStore'
+import { prepareCheckout } from '@/lib/stripeAccess'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,8 +32,13 @@ export async function POST(req: NextRequest) {
   const interval = billingPeriod === 'annual' ? 'year' : 'month'
 
   const stripe = new Stripe(stripeKey)
+  // Already subscribed? Send them to manage it instead of paying twice.
+  const prep = await prepareCheckout(stripe, userId, 'practitioner', `${origin}/practitioner/dashboard`)
+  if ('portalUrl' in prep) return Response.json({ url: prep.portalUrl, alreadySubscribed: true })
+
   const session = await stripe.checkout.sessions.create({
     mode: 'subscription',
+    ...(prep.customerId ? { customer: prep.customerId } : {}),
     payment_method_types: ['card'],
     line_items: [{
       price_data: {
@@ -43,10 +49,15 @@ export async function POST(req: NextRequest) {
       },
       quantity: 1,
     }],
-    ...(skipTrial ? {} : { subscription_data: { trial_period_days: 30 } }),
+    // The user id also goes on the subscription itself, so cancellations and
+    // renewals can be matched to this person.
+    subscription_data: {
+      metadata: { clerkUserId: userId, planKind: 'practitioner', practitionerTier: 'standard', billingPeriod: billing },
+      ...(skipTrial ? {} : { trial_period_days: 30 }),
+    },
     payment_method_collection: 'always',
     metadata: { clerkUserId: userId, practitionerTier: 'standard', billingPeriod: billing, source: source ?? 'direct' },
-    success_url: `${origin}/practitioner/welcome`,
+    success_url: `${origin}/practitioner/welcome?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/practitioner/subscribe`,
   })
 

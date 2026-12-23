@@ -14,6 +14,7 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: 'Invalid access code' }, { status: 400 })
   }
 
-  await setPractitionerSubscription(userId, 'monthly', true)
+  // Marked so a later Stripe cancellation doesn't take code access away.
+  await setPractitionerSubscription(userId, 'monthly', true, 'access_code')
   return Response.json({ ok: true })
 }
