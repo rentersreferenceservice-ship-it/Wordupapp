@@ -20,6 +20,11 @@ export function keywordLengthRange(ageGroup?: string): { min: number; max: numbe
   if (/children|9.11/.test(a)) return { min: 5, max: 6 }
   return { min: 3, max: 99 }
 }
+// Little everyday words are never spelling words: spelling words are nouns,
+// names and key words of the lesson.
+export const COMMON_WORDS = new Set('the and for but nor yet are was were been being has have had having does did done doing his her hers him she they them their theirs there here this that these those then than thus with from into onto upon over under about above below after before again also each every some many much more most just like will would could should shall might must can cannot what when where which while who whom whose why how your yours ours our its you we very really only even still such same other another both either neither all any few own make made makes said says say get got gets go goes went come came take took give gave one two three four five six seven eight nine ten first last next way ways thing things lot lots kind sort part yes not now too off out down'.split(' ').map(w => w.toUpperCase()))
+export const isMeaningful = (word: string) => !COMMON_WORDS.has(word.toUpperCase())
+
 const fits = (word: string, r: { min: number; max: number }) => {
   const n = word.replace(/[^A-Za-z]/g, '').length
   return n >= r.min && n <= r.max
@@ -56,11 +61,12 @@ export async function enforceKeywords(hunks: Lesson['hunks'], client: Anthropic,
   const used = new Set<string>()
   const range = keywordLengthRange(ageGroup)
 
-  // 0. Wrong length for the age group: the word stays in the text, just not as a spelling word.
-  if (range.max < 99) {
+  // 0. Wrong length for the age group, or a little everyday word: the word
+  //    stays in the text, just not as a spelling word.
+  {
     for (const h of out) {
       for (const kw of keywordsIn(h.text)) {
-        if (fits(kw, range)) continue
+        if (fits(kw, range) && isMeaningful(kw)) continue
         h.text = h.text.replace(new RegExp(`\\b${esc(kw)}\\b(?![^(]*\\))`, 'g'), (w, offset: number, all: string) => {
           const lower = w.toLowerCase()
           return /(^|[.!?]\s+)$/.test(all.slice(0, offset)) ? lower[0].toUpperCase() + lower.slice(1) : lower
@@ -94,7 +100,7 @@ export async function enforceKeywords(hunks: Lesson['hunks'], client: Anthropic,
       messages: [{
         role: 'user',
         content: `These letterboard lesson passages need more spelling words. For each one, pick words that ALREADY APPEAR in that passage to become spelling words, so the passage has ${MIN} to ${MAX} in total.
-Rules:${ageSpellingHint(ageGroup)} Each pick is ONE whole word exactly as it appears in the passage (no phrases, hyphenated words, abbreviations, numbers or possessives); a meaningful topic word (nouns, strong verbs, describing words — not "the", "and", "very"); 3+ letters; and NOT any of these words already used in the lesson: ${all.join(', ') || '(none)'}. Never pick the same word for two passages.
+Rules:${ageSpellingHint(ageGroup)} Each pick is ONE whole word exactly as it appears in the passage (no phrases, hyphenated words, abbreviations, numbers or possessives); a meaningful word of this lesson — a noun, name or key topic word (never a little everyday word like his, hers, they, this, with, very); 3+ letters; and NOT any of these words already used in the lesson: ${all.join(', ') || '(none)'}. Never pick the same word for two passages.
 
 ${short.map(x => `Passage ${x.i + 1} (already has ${x.have.length}: ${x.have.join(', ') || 'none'}; needs ${MIN - x.have.length} to ${MAX - x.have.length} more):\n${out[x.i].text}`).join('\n\n')}
 
@@ -108,7 +114,7 @@ Reply with ONLY JSON like {"${short[0].i + 1}":["word","word"]}.`,
       for (const raw of picks[String(x.i + 1)] ?? []) {
         if (have >= MAX) break
         const word = String(raw).trim()
-        if (!/^[A-Za-z']{3,}$/.test(word) || !fits(word, range) || used.has(word.toUpperCase())) continue
+        if (!/^[A-Za-z']{3,}$/.test(word) || !fits(word, range) || !isMeaningful(word) || used.has(word.toUpperCase())) continue
         const next = replaceFirstOutsideParens(out[x.i].text, word, w => w.toUpperCase())
         if (next !== out[x.i].text) { out[x.i].text = next; used.add(word.toUpperCase()); have++ }
       }
