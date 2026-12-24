@@ -1,7 +1,8 @@
 'use client'
 
 // Anonymous activity counts for the Traffic page. A random id per device
-// (no names or emails). Devices where the owner is signed in stop counting.
+// (no names or emails). Once the owner signs in on a device, that device's
+// visits are counted as "me" (even when signed out, e.g. with a speller).
 function visitorId(): string {
   try {
     let id = localStorage.getItem('wu-vid')
@@ -12,7 +13,8 @@ function visitorId(): string {
 
 export function track(event: string, detail?: string) {
   try {
-    if (typeof window === 'undefined' || localStorage.getItem('wu-no-track')) return
+    if (typeof window === 'undefined') return
+    const me = !!(localStorage.getItem('wu-me') || localStorage.getItem('wu-no-track'))
     let referrer: string | undefined
     // Where they came from: only on the first page of a visit.
     if (event === 'page' && !sessionStorage.getItem('wu-ref')) {
@@ -25,7 +27,7 @@ export function track(event: string, detail?: string) {
     }
     fetch('/api/track', {
       method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ event, detail, visitor: visitorId(), path: location.pathname, referrer }),
-    }).then(r => r.json()).then(d => { if (d?.owner) localStorage.setItem('wu-no-track', '1') }).catch(() => {})
+      body: JSON.stringify({ event, detail, visitor: visitorId(), path: location.pathname, referrer, me }),
+    }).then(r => r.json()).then(d => { if (d?.owner) localStorage.setItem('wu-me', '1') }).catch(() => {})
   } catch {}
 }

@@ -27,6 +27,12 @@ export default async function TrafficPage() {
     if (!data || data.length < 1000) break
   }
 
+  // Your own devices are marked "me"; everything else is someone else.
+  const isMe = (r: Row) => r.detail === 'me' || !!r.detail?.startsWith('me · ')
+  const mine = rows.filter(isMe)
+  const others = rows.filter(r => !isMe(r))
+  rows.length = 0
+  rows.push(...others)
   const days: string[] = []
   for (let i = 0; i < DAYS; i++) days.push(nhDay(new Date(Date.now() - i * 86400000)))
   const people = (day: string | null, event: string) =>
@@ -34,7 +40,8 @@ export default async function TrafficPage() {
   const times = (day: string | null, event: string) => rows.filter(r => (!day || r.day === day) && r.event === event).length
 
   const cols: { label: string; value: (d: string | null) => number }[] = [
-    { label: 'Visitors', value: d => people(d, 'page') },
+    { label: 'Me: pages opened', value: d => mine.filter(r => (!d || r.day === d) && r.event === 'page').length },
+    { label: 'Other visitors', value: d => people(d, 'page') },
     { label: 'Pages viewed', value: d => times(d, 'page') },
     { label: 'Lessons made', value: d => times(d, 'free_lesson') },
     { label: 'Hit lesson limit', value: d => people(d, 'lesson_limit') },
@@ -79,7 +86,7 @@ export default async function TrafficPage() {
     <main className="min-h-screen px-4 sm:px-6 py-8 max-w-6xl mx-auto">
       <Link href="/practitioner/dashboard" className="text-sm text-[#8a7060] hover:underline mb-1 block">← Dashboard</Link>
       <h1 className="text-2xl font-bold text-gray-900">📈 Traffic</h1>
-      <p className="text-sm text-gray-500 mb-5">Anonymous counts (no names). Your own visits while signed in aren&apos;t counted. &quot;Visitors&quot; = different devices.</p>
+      <p className="text-sm text-gray-500 mb-5">Anonymous counts (no names). &quot;Me&quot; = your own devices (any phone, tablet or computer you&apos;ve signed in on once). &quot;Other visitors&quot; = everyone else, counted by device.</p>
 
       {tableMissing && <p className="mb-5 p-3 rounded-xl bg-red-50 text-red-700 text-sm">The tracking table isn&apos;t set up yet. Run the SQL from sql/2026-12-18_site_events.sql in Supabase.</p>}
 
@@ -107,12 +114,13 @@ export default async function TrafficPage() {
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <List title="My most opened pages" note="Last 7 days, times opened" items={(() => { const m = new Map<string, number>(); for (const r of mine) if (r.event === 'page' && last7.has(r.day) && r.path) m.set(r.path, (m.get(r.path) ?? 0) + 1); return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12) })()} />
         <List title="Donations" note="Last 7 days, amounts" items={top(r => r.detail, 'donated')} />
         <List title="Where they came from" note="Last 7 days, visitors" items={top(r => r.referrer, 'page')} />
         <List title="Most visited pages" note="Last 7 days, visitors" items={top(r => r.path, 'page')} />
-        <List title="Flip books read" note="Last 7 days, readers" items={top(r => r.detail?.replace(/^signed-in · /, '') ?? null, 'book_open')} />
-        <List title="Games played" note="Last 7 days, players" items={top(r => r.detail?.replace(/^signed-in · /, '') ?? null, 'game')} />
-        <List title="Coloring pages" note="Last 7 days, people" items={top(r => r.detail?.replace(/^signed-in · /, '') ?? null, 'coloring')} />
+        <List title="Flip books read" note="Last 7 days, readers" items={top(r => r.detail?.replace(/^(me · )?(signed-in · )?/, '') ?? null, 'book_open')} />
+        <List title="Games played" note="Last 7 days, players" items={top(r => r.detail?.replace(/^(me · )?(signed-in · )?/, '') ?? null, 'game')} />
+        <List title="Coloring pages" note="Last 7 days, people" items={top(r => r.detail?.replace(/^(me · )?(signed-in · )?/, '') ?? null, 'coloring')} />
         <section className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
           <h2 className="font-bold text-[#5a4a3a]">Checkout problems</h2>
           <p className="text-xs text-gray-500 mb-2">Errors people saw after tapping Subscribe</p>
