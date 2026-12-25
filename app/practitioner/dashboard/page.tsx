@@ -14,9 +14,10 @@ import InvoiceLookup from './InvoiceLookup'
 import GettingStarted from './GettingStarted'
 import CopyLinkButton from '@/app/components/CopyLinkButton'
 import { getBooks } from '@/lib/bookStore'
-import { getBookMaker, lessonsWithoutBooks } from '@/lib/bookMakerSetting'
+import { getBookMaker, lessonsWithoutBooks, familyBooksThisMonth, familyCapFor, nhMonth } from '@/lib/bookMakerSetting'
 import { nhDay } from '@/lib/siteEvents'
 import BookMakerNotice from './BookMakerNotice'
+import BookCapNotice from './BookCapNotice'
 
 export const dynamic = 'force-dynamic'
 
@@ -47,6 +48,9 @@ export default async function PractitionerDashboard() {
   const bookMaker = isAdmin ? await getBookMaker() : null
   const askBookMaker = !!(bookMaker?.paused && bookMaker.askAfter && nhDay() >= bookMaker.askAfter)
   const booksRemaining = askBookMaker ? await lessonsWithoutBooks(userId!) : 0
+  // Families' lesson pictures hit this month's cap: ask whether to raise it.
+  const capHit = !!(bookMaker && bookMaker.capNotified === nhMonth() && bookMaker.capDismissed !== nhMonth())
+  const capBooks = capHit ? (await familyBooksThisMonth(userId!)).books : 0
 
   const [students, sessions, { data: rawUnpaid }] = await Promise.all([
     getStudents(userId),
@@ -88,6 +92,7 @@ export default async function PractitionerDashboard() {
   return (
     <main className="min-h-screen px-6 py-8 max-w-5xl mx-auto">
       {askBookMaker && booksRemaining > 0 && <BookMakerNotice remaining={booksRemaining} />}
+      {capHit && bookMaker && <BookCapNotice cap={familyCapFor(bookMaker)} books={capBooks} />}
       <div className="flex flex-col gap-3 mb-8">
         <div className="flex items-center gap-4">
           <img src="/word_up_clean.jpeg" alt="Word Up" style={{ width: 100 }} />

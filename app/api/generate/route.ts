@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { generateLesson } from '@/lib/generateLesson'
 import { saveLesson } from '@/lib/lessonStore'
+import { kickBookMaker } from '@/lib/kickBookMaker'
 import { auth } from '@clerk/nextjs/server'
 import {
   getUserUsage,
@@ -50,6 +51,7 @@ export async function POST(request: NextRequest) {
 
       const lesson = await generateLesson(topic, ageGroup, style, genre, storyOpts)
       await saveLesson(lesson)
+    kickBookMaker(request.nextUrl.origin) // drawn pictures + flip book, in the background
 
       await supabase.from('free_users').upsert(
         { email: cleanEmail, lessons_used: lessonsUsed + 1 },
@@ -76,6 +78,7 @@ export async function POST(request: NextRequest) {
 
     const lesson = await generateLesson(topic, ageGroup, style, genre, storyOpts)
     await saveLesson(lesson)
+    kickBookMaker(request.nextUrl.origin) // drawn pictures + flip book, in the background
     await incrementLessons(userId)
     return Response.json(lesson)
 

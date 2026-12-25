@@ -9,7 +9,7 @@ import { getSupabase } from './supabase'
 const STOP = new Set('the a an and or of to in on at is are was were it its for with as by from that this these those be has have had but not they their them he she his her you your we our'.split(' '))
 const words = (t: string) => new Set((t.toLowerCase().match(/[a-z]{3,}/g) ?? []).filter(w => !STOP.has(w)))
 
-type Page = { imageUrl?: string; caption?: string; scene?: string }
+type Page = { imageUrl?: string; caption?: string; scene?: string; tries?: number }
 type Hunk = { text: string; imageUrl?: string; imageAlt?: string; stockImageUrl?: string; [k: string]: unknown }
 
 export function matchPagesToHunks(hunks: Hunk[], pages: Page[]): number[] {
@@ -38,7 +38,8 @@ export async function applyBookPicturesToLesson(bookId: string): Promise<number>
   const supabase = getSupabase()
   const { data: book } = await supabase.from('books').select('lesson_id, pages, visibility').eq('id', bookId).single()
   const pages = (book?.pages ?? []) as Page[]
-  if (!book?.lesson_id || !pages.length || pages.some(p => !p.imageUrl)) return 0
+  // Done = every page drawn, or given up on after 2 tries (those hunks keep their photo).
+  if (!book?.lesson_id || !pages.length || !pages[0].imageUrl || pages.some(p => !p.imageUrl && (p.tries ?? 0) < 2)) return 0
   const { data: lesson } = await supabase.from('lessons').select('hunks, practitioner_id').eq('id', book.lesson_id).single()
   // Public-library lessons only switch once the book is approved (shared), so
   // families never see pictures that haven't been checked.

@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { auth } from '@clerk/nextjs/server'
 import { generateLesson } from '@/lib/generateLesson'
 import { saveLesson } from '@/lib/lessonStore'
+import { kickBookMaker } from '@/lib/kickBookMaker'
 
 // Research + writing can take a couple of minutes.
 export const maxDuration = 300
@@ -22,6 +23,7 @@ export async function POST(request: NextRequest) {
     const lesson = await generateLesson(topic, ageGroup, style, genre, storyOpts)
     lesson.practitionerId = userId
     await saveLesson(lesson)
+    kickBookMaker(request.nextUrl.origin) // drawn pictures + flip book, in the background
 
     return Response.json(lesson)
   } catch (e: unknown) {

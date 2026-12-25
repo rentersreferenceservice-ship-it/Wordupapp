@@ -3,6 +3,8 @@ import { getLesson } from './lessonStore'
 import { createBook, getBook, updateBook, updatePages, type BookPage } from './bookStore'
 import { applyBookPicturesToLesson } from './bookToLesson'
 import { CharacterLessonError, SKIPPED_SUBTITLE, drawBookPage, writeBookFromLesson } from './bookPictures'
+import { COST_PER_BOOK, NEW_LESSONS_SINCE, familyBooksThisMonth, familyCapFor, getBookMaker, nhMonth, setBookMaker } from './bookMakerSetting'
+import { notifyFamilyCapReached } from './bookCapNotice'
 
 // The flip-book maker: each call makes (or finishes) ONE book for the next
 // lesson without one — practitioner lessons first, then public ones. Books
@@ -12,6 +14,7 @@ import { CharacterLessonError, SKIPPED_SUBTITLE, drawBookPage, writeBookFromLess
 
 export const OWNER = 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p' // books belong to Word Up's account
 const MAX_TRIES = 2 // per page; a page that fails twice is left for Redraw
+const FAILS = 'book_maker_failures' // config: { lessonId: times its book couldn't be written }
 
 type AutoPage = BookPage & { tries?: number }
 
@@ -49,8 +52,9 @@ async function drawMissing(bookId: string): Promise<{ drawn: number; left: numbe
   }
   await updatePages(bookId, book.practitionerId, pages)
   // Book finished: its pictures become the lesson's pictures too.
-  if (pages.every(p => p.imageUrl)) await applyBookPicturesToLesson(bookId).catch(() => 0)
-  return { drawn, left: pages.filter(p => !p.imageUrl && (p.tries ?? 0) < MAX_TRIES).length }
+  const left = pages.filter(p => !p.imageUrl && (p.tries ?? 0) < MAX_TRIES).length
+  if (!left) await applyBookPicturesToLesson(bookId).catch(() => 0)
+  return { drawn, left }
 }
 
 
@@ -71,17 +75,42 @@ export async function makeNextBook(): Promise<Record<string, unknown>> {
     return ({ finished: unfinished.id, ...r })
   }
 
-  // 2. Otherwise start the next lesson without a book (practitioner lessons first, oldest first).
+  // 2. New lessons (made since NEW_LESSONS_SINCE, newest first) always get a
+  // book — and so drawn pictures — even while the maker is paused: the
+  // owner's first, then families' up to this month's cap.
   const has = new Set((books ?? []).map(b => b.lesson_id as string))
-  const { data: own } = await supabase.from('lessons').select('id').eq('practitioner_id', OWNER).order('created_at', { ascending: true }).limit(2000)
-  const { data: pub } = await supabase.from('lessons').select('id').is('practitioner_id', null).order('created_at', { ascending: true }).limit(2000)
-  // New public-library lessons (made in the last 30 days, newest first) come
-  // first, so a book is ready for approval within about an hour of someone
-  // creating one. Then the practitioner's lessons, then older public ones.
-  const since = new Date(Date.now() - 30 * 864e5).toISOString()
-  const { data: fresh } = await supabase.from('lessons').select('id').is('practitioner_id', null).gte('created_at', since).order('created_at', { ascending: false }).limit(200)
-  const nextId = [...(fresh ?? []), ...(own ?? []), ...(pub ?? [])].map(l => l.id as string).find(id => !has.has(id))
-  if (!nextId) return ({ done: true, message: 'Every lesson has a flip book.' })
+  const setting = await getBookMaker()
+  const { data: recent } = await supabase.from('lessons').select('id, practitioner_id').gte('created_at', NEW_LESSONS_SINCE).order('created_at', { ascending: false }).limit(1000)
+  // A lesson whose book couldn't be written twice is left alone (so it can't block the others).
+  const { data: failRow } = await supabase.from('config').select('value').eq('key', FAILS).maybeSingle()
+  const fails: Record<string, number> = (() => { try { return JSON.parse(String(failRow?.value ?? '{}')) } catch { return {} } })()
+  const waiting = (recent ?? []).filter(l => !has.has(l.id as string) && (fails[l.id as string] ?? 0) < 2)
+  let nextId: string | undefined = waiting.find(l => l.practitioner_id === OWNER)?.id as string | undefined
+  let capReached = false
+  if (!nextId) {
+    const family = waiting.find(l => l.practitioner_id !== OWNER)
+    if (family) {
+      const spent = await familyBooksThisMonth(OWNER)
+      if (spent.dollars + COST_PER_BOOK <= familyCapFor(setting) + 0.001) nextId = family.id as string
+      else {
+        capReached = true
+        if (setting.capNotified !== nhMonth()) {
+          await setBookMaker({ capNotified: nhMonth() })
+          await notifyFamilyCapReached(familyCapFor(setting), spent.books).catch(e => console.error('cap notice failed:', e))
+        }
+      }
+    }
+  }
+
+  // 3. Older lessons, only when the maker isn't paused (practitioner lessons first, oldest first).
+  if (!nextId && !setting.paused) {
+    const { data: own } = await supabase.from('lessons').select('id').eq('practitioner_id', OWNER).order('created_at', { ascending: true }).limit(2000)
+    const { data: pub } = await supabase.from('lessons').select('id').is('practitioner_id', null).order('created_at', { ascending: true }).limit(2000)
+    nextId = [...(own ?? []), ...(pub ?? [])].map(l => l.id as string).find(id => !has.has(id))
+  }
+  if (!nextId) return capReached
+    ? { done: true, capReached: true, message: "This month's cap for families' lessons is reached." }
+    : { done: true, message: setting.paused ? 'Every new lesson has a flip book (older ones are paused).' : 'Every lesson has a flip book.' }
 
   const lesson = await getLesson(nextId)
   if (!lesson) return ({ skipped: nextId })
@@ -100,6 +129,10 @@ export async function makeNextBook(): Promise<Record<string, unknown>> {
       return { skipped: lesson.title, reason: e.character }
     }
     console.error('make-books: could not make a book for', lesson.title, e)
+    fails[lesson.id] = (fails[lesson.id] ?? 0) + 1
+    const value = JSON.stringify(fails)
+    if (failRow) await supabase.from('config').update({ value }).eq('key', FAILS)
+    else await supabase.from('config').insert({ key: FAILS, value })
     return { error: e instanceof Error ? e.message : String(e), lesson: lesson.title }
   }
 }
