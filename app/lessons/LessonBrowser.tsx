@@ -326,15 +326,15 @@ export default function LessonBrowser({ lessons, isSubscribed = false, bookLesso
         </div>
       )}
 
-      <div className="flex items-center justify-between mb-6 bg-white border-4 border-gray-300 rounded-xl px-5 py-4">
-        <div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 bg-white border-4 border-gray-300 rounded-xl px-5 py-4">
+        <div className="min-w-0">
           <Link href="/generate" style={ombre(0, 7)} className="inline-block border-2 px-4 py-2 rounded-lg text-sm font-semibold hover:brightness-110 transition mb-3">← Generate Lesson</Link>
           <h1 className="text-2xl font-bold text-gray-900">Saved Lessons</h1>
           <p className="text-sm text-gray-500 mt-0.5">{lessons.length} lesson{lessons.length !== 1 ? 's' : ''} saved</p>
-          <p className="text-sm text-gray-500 font-medium mt-1">worduplessongenerator.com &nbsp;·&nbsp; wordups2c@gmail.com</p>
+          <p className="text-sm text-gray-500 font-medium mt-1 break-words">worduplessongenerator.com &nbsp;·&nbsp; wordups2c@gmail.com</p>
         </div>
         {/* Buttons flow in the website's colors, espresso → gold (lib/brandOmbre.ts). */}
-        <div className="flex flex-col gap-2 shrink-0">
+        <div className="flex flex-col gap-2 w-full sm:w-auto sm:shrink-0">
           {[
             { href: '/generate', label: '+ New Lesson' },
             { href: '/submit', label: 'Submit a Lesson' },
@@ -415,7 +415,7 @@ export default function LessonBrowser({ lessons, isSubscribed = false, bookLesso
                   <span>·</span>
                   <span>{detectSubject(lesson)}</span>
                   <span>·</span>
-                  <span>{new Date(lesson.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+                  <span>{new Date(lesson.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' })}</span>
                 </div>
               </Link>
             </li>

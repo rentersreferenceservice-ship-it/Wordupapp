@@ -274,11 +274,11 @@ export default function PracticeToolsPage() {
 
       {/* Product 1: Lesson Generator — with mockup screenshot */}
       <section className="py-20 bg-white">
-        <div className="max-w-5xl mx-auto px-8">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
           <div className="grid md:grid-cols-2 gap-14 items-start">
 
             {/* Left: description */}
-            <div>
+            <div className="min-w-0">
               <p className="text-xs uppercase tracking-[0.3em] font-medium mb-4" style={{ color: '#C9A435' }}>Product One</p>
               <h2 className="text-3xl font-bold mb-2" style={{ color: '#2a1f17' }}>Word Up Lesson Generator</h2>
               <p className="text-sm font-medium mb-6" style={{ color: '#a08060' }}>Subscription service · Sold separately</p>
@@ -345,7 +345,7 @@ export default function PracticeToolsPage() {
                 This is not another lesson generator. The Practitioner Dashboard covers every step of your workflow — from the moment you plan a session to the moment you send a family their progress report.
               </p>
 
-              <div className="grid grid-cols-2 gap-4 mb-10">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-10">
                 {[
                   { phase: 'Prepare', items: ['Choose or generate lessons', 'Share lessons with spellers, CRPs & families', 'Build your session plan'] },
                   { phase: 'Teach', items: ['Run session timer', 'Record pokes in real time'] },
@@ -354,8 +354,8 @@ export default function PracticeToolsPage() {
                   { phase: 'Communicate', items: ['Email families', 'Share progress reports'] },
                   { phase: 'Manage', items: ['Mileage', 'Income & Expenses', 'Calendar'] },
                 ].map(s => (
-                  <div key={s.phase} className="bg-white rounded-xl p-4 border shadow-sm" style={{ borderColor: '#ecdcc8' }}>
-                    <p className="text-[10px] uppercase tracking-[0.2em] font-bold mb-2" style={{ color: '#C9A435' }}>{s.phase}</p>
+                  <div key={s.phase} className="min-w-0 bg-white rounded-xl p-3 sm:p-4 border shadow-sm" style={{ borderColor: '#ecdcc8' }}>
+                    <p className="text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.2em] font-bold mb-2" style={{ color: '#C9A435' }}>{s.phase}</p>
                     <ul className="space-y-1.5">
                       {s.items.map(item => (
                         <li key={item} className="flex items-start gap-2 text-xs" style={{ color: '#5a4a3a' }}>
