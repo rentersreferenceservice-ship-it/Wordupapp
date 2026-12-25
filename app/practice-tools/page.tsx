@@ -333,11 +333,11 @@ export default function PracticeToolsPage() {
 
       {/* Product 2: Practitioner Dashboard */}
       <section className="py-20" style={{ background: '#fdf9f4' }}>
-        <div className="max-w-5xl mx-auto px-8">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
           <div className="grid md:grid-cols-2 gap-14 items-start">
 
             {/* Left: description */}
-            <div>
+            <div className="min-w-0">
               <p className="text-xs uppercase tracking-[0.3em] font-medium mb-4" style={{ color: '#C9A435' }}>Product Two</p>
               <h2 className="text-3xl font-bold mb-2" style={{ color: '#2a1f17' }}>Practitioner Dashboard</h2>
               <p className="text-sm font-medium mb-6" style={{ color: '#a08060' }}>Complete practice management system</p>

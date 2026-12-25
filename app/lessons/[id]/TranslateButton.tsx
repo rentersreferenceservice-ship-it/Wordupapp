@@ -184,7 +184,7 @@ export default function TranslateButton({ lessonId }: { lessonId: string }) {
               <section className="mt-10 pt-6 border-t border-gray-200">
                 <h2 className="font-bold text-sm mb-2">References</h2>
                 <ol className="list-decimal list-inside text-sm text-gray-700 space-y-1">
-                  {translatedLesson.citations.map((c, i) => <li key={i}>{c}</li>)}
+                  {translatedLesson.citations.map((c, i) => <li key={i} className="[overflow-wrap:anywhere]">{c}</li>)}
                 </ol>
               </section>
 
