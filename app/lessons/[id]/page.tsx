@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!lesson) return {}
   // Practitioners' own lessons stay out of search results.
   if (lesson.practitionerId) return { title: `${lesson.title} | Word Up`, robots: { index: false, follow: false } }
-  const age = lesson.ageGroup ? ` (${lesson.ageGroup})` : ''
+  const age = lesson.ageGroup ? ` for ${lesson.ageGroup}` : ''
   const first = (lesson.hunks[0]?.text ?? '').replace(/\([^)]*\)/g, '').replace(/\b[A-Z]{2,}\b/g, w => w.toLowerCase()).replace(/\s+/g, ' ').trim()
   const description = `Free letterboard lesson${age}: ${first}`.slice(0, 157).replace(/\s+\S*$/, '') + '…'
   const image = lesson.hunks.find(h => h.imageUrl)?.imageUrl
