@@ -4,6 +4,12 @@ import { getPublicBooks } from '@/lib/bookStore'
 
 export const dynamic = 'force-dynamic'
 
+export const metadata = {
+  title: 'Free Picture Flip Books for Spellers | Word Up',
+  description: 'Free picture flip books for nonspeaking and autistic readers: simple, clear sentences with a picture on every page.',
+  alternates: { canonical: '/books' },
+}
+
 export default async function PublicBookLibraryPage() {
   const books = await getPublicBooks()
 

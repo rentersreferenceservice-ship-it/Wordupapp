@@ -9,6 +9,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Motor Planning Exercises | Word Up',
   description: 'Upper-body motor planning exercises for spellers — torso, shoulder, arm, wrist and pointer finger — plus a pre-session warm-up and Reach & Poke.',
+  alternates: { canonical: '/motor-planning' },
 }
 
 export default async function MotorPlanningPage() {

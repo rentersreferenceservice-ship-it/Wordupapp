@@ -9,6 +9,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Ocular Motor Games | Word Up',
   description: 'Short ocular motor and eye-hand coordination activities for spellers — tap-only, big targets, no timers.',
+  alternates: { canonical: '/ocular-motor-games' },
 }
 
 export default async function OcularMotorGamesPage() {

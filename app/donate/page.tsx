@@ -8,6 +8,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Donate what you can | Word Up',
   description: 'Word Up’s lesson library, games, coloring pages and lesson maker are free. Give what you can to keep them going.',
+  alternates: { canonical: '/donate' },
 }
 
 export default async function DonatePage() {

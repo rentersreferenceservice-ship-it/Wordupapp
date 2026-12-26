@@ -14,6 +14,7 @@ const PAGE_DESCRIPTION = "A free real-time spelling and communication practice t
 
 export const metadata: Metadata = {
   title: 'Type to Talk — Free Spelling & Communication Tool | Word Up',
+  alternates: { canonical: '/type-to-talk' },
   description: PAGE_DESCRIPTION,
   openGraph: {
     title: 'Type to Talk — Free for Every Speller',

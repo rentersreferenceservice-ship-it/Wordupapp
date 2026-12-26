@@ -17,9 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     appleWebApp: { capable: true, title: book.title, statusBarStyle: 'default' },
     icons: { icon: `/books/${id}/icon?size=192`, apple: `/books/${id}/icon?size=192` },
   }
-  if (!book.coverImageUrl) return { title: book.title, ...homeScreen }
+  const canonical = { alternates: { canonical: `/books/${id}` } }
+  if (book.visibility === 'private') return { title: book.title, robots: { index: false, follow: false } }
+  if (!book.coverImageUrl) return { title: book.title, ...canonical, ...homeScreen }
   return {
     title: book.title,
+    ...canonical,
     icons: { icon: book.coverImageUrl, apple: book.coverImageUrl },
     ...homeScreen,
     openGraph: {

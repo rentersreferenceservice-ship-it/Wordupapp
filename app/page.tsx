@@ -3,7 +3,8 @@ import PublicNav from './components/PublicNav'
 import PublicFooter from './components/PublicFooter'
 
 export const metadata = {
-  title: 'Word Up',
+  title: 'Word Up — Free Letterboard Lessons & S2C Support',
+  alternates: { canonical: '/' },
   description: 'A practice rooted in presence, connection, and the belief that every student has something to say.',
 }
 

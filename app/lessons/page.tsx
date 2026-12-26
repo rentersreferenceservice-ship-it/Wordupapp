@@ -7,6 +7,12 @@ import { PAY_WHAT_YOU_CAN } from '@/lib/payWhatYouCan'
 
 export const dynamic = 'force-dynamic'
 
+export const metadata = {
+  title: 'Free Letterboard Lessons for Spellers | Word Up',
+  description: 'Hundreds of free letterboard lessons for nonspeaking and minimally speaking spellers, by age group: science, history, stories and more, with questions, spelling words and pictures.',
+  alternates: { canonical: '/lessons' },
+}
+
 const ADMIN_USER_ID = 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p'
 
 export default async function LessonsPage() {
