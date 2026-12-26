@@ -281,7 +281,7 @@ export default function PracticeToolsPage() {
             <div className="min-w-0">
               <p className="text-xs uppercase tracking-[0.3em] font-medium mb-4" style={{ color: '#C9A435' }}>Product One</p>
               <h2 className="text-3xl font-bold mb-2" style={{ color: '#2a1f17' }}>Word Up Lesson Generator</h2>
-              <p className="text-sm font-medium mb-6" style={{ color: '#a08060' }}>Subscription service · Sold separately</p>
+              <p className="text-sm font-medium mb-6" style={{ color: '#a08060' }}>Free for everyone · Donations welcome</p>
               <div className="space-y-4 leading-relaxed mb-8" style={{ color: '#5a4a3a' }}>
                 <p>
                   Generate professional, Gold Standard lessons in minutes. Each lesson is fully scaffolded, age-appropriate, and print-ready.

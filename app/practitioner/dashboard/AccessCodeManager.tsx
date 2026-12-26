@@ -84,7 +84,7 @@ export default function AccessCodeManager() {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
       <h2 className="text-lg font-semibold text-gray-900 mb-1">Client Access Code</h2>
-      <p className="text-xs text-gray-400 mb-4">Share this link with families so they can create a free account with subscriber access.</p>
+      <p className="text-xs text-gray-400 mb-4">Share this link with families so they can create a free account linked to your practice.</p>
 
       {!codeData ? (
         <button
