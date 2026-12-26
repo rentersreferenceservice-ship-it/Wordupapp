@@ -111,7 +111,7 @@ export default function PicturesClient({ book, auto }: { book: Book; auto: boole
     setSharing(true)
     await saveChain.current
     const res = await fetch(`/api/practitioner/books/${book.id}`, {
-      method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visibility: 'link' }),
+      method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visibility: 'public' }),
     }).catch(() => null)
     if (res?.ok) setShared(true)
     setSharing(false)
@@ -136,7 +136,7 @@ export default function PicturesClient({ book, auto }: { book: Book; auto: boole
             {sharing ? 'Sharing…' : '✓ Looks good — share with families'}
           </button>
         )}
-        {shared && <span className="text-sm font-semibold text-[#5a4a3a] self-center">✓ Shared — families see it on the lesson and in its transcripts.</span>}
+        {shared && <span className="text-sm font-semibold text-[#5a4a3a] self-center">✓ Shared — it's in the Book Library, on its lesson and in its transcripts.</span>}
         <a href={`/books/${book.id}`} target="_blank" rel="noopener noreferrer" className="border-2 border-[#a08060] bg-[#fdf9f4] text-[#2a1f17] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#f0ede8]">👀 Preview the book</a>
         {!running && (
           <button type="button" onClick={redoRealistic} disabled={redoing}
