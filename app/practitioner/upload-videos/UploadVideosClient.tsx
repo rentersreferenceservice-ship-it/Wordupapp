@@ -31,11 +31,60 @@ type Row = {
   invoiceId?: string
 }
 
-// Camcorders stamp a clip with the time it STOPPED recording. Subtract the
-// clip's length to get when it started — that's what matches the session.
-// If the device can't read the length (e.g. some .MTS clips), assume a
-// typical session.
+// When was the clip recorded? Phones hand the browser the time a clip was
+// PICKED (not recorded), so the real time is read from the clip itself:
+// 1. the camera's file name (Pixel "PXL_20261227_141205123.mp4" is UTC;
+//    other Android phones use local time: "VID_20261227_091205.mp4"),
+// 2. the creation time stored inside MP4/MOV files (phones, iPhones),
+// 3. camcorders: the time stamp is when it STOPPED, so subtract the clip's
+//    length (or a typical session if the length can't be read).
 const TYPICAL_MINUTES = 45
+const plausible = (ms: number) => ms > Date.UTC(2015, 0, 1) && ms < Date.now() + 86_400_000
+
+function timeFromName(name: string): number | null {
+  const m = /(PXL_|VID_|IMG_|^)(\d{4})(\d{2})(\d{2})[_-](\d{2})(\d{2})(\d{2})/.exec(name)
+  if (!m) return null
+  const [, prefix, y, mo, d, h, mi, se] = m
+  const t = prefix === 'PXL_'
+    ? Date.UTC(+y, +mo - 1, +d, +h, +mi, +se)
+    : new Date(+y, +mo - 1, +d, +h, +mi, +se).getTime()
+  return plausible(t) ? t : null
+}
+
+// MP4/MOV: walk the top-level boxes to "moov", then read "mvhd" creation time.
+async function timeFromMp4(file: File): Promise<number | null> {
+  try {
+    const read = async (at: number, len: number) => new DataView(await file.slice(at, Math.min(file.size, at + len)).arrayBuffer())
+    let at = 0
+    for (let n = 0; n < 50 && at + 8 <= file.size; n++) {
+      const h = await read(at, 16)
+      let size = h.getUint32(0)
+      const type = String.fromCharCode(h.getUint8(4), h.getUint8(5), h.getUint8(6), h.getUint8(7))
+      let header = 8
+      if (size === 1) { size = Number(h.getBigUint64(8)); header = 16 } else if (size === 0) size = file.size - at
+      if (size < header) return null
+      if (type === 'moov') {
+        const box = await read(at + header, Math.min(size - header, 1 << 20))
+        for (let p = 0; p + 8 <= box.byteLength;) {
+          const s = box.getUint32(p)
+          const t = String.fromCharCode(box.getUint8(p + 4), box.getUint8(p + 5), box.getUint8(p + 6), box.getUint8(p + 7))
+          if (t === 'mvhd') {
+            const version = box.getUint8(p + 8)
+            const secs = version === 1 ? Number(box.getBigUint64(p + 12)) : box.getUint32(p + 12)
+            const ms = (secs - 2_082_844_800) * 1000 // seconds since 1904 → since 1970
+            return plausible(ms) ? ms : null
+          }
+          if (s < 8) return null
+          p += s
+        }
+        return null
+      }
+      at += size
+    }
+  } catch { /* not an MP4/MOV, or unreadable */ }
+  return null
+}
+
 function clipLengthSeconds(file: File): Promise<number | null> {
   return new Promise(resolve => {
     const url = URL.createObjectURL(file)
@@ -50,6 +99,10 @@ function clipLengthSeconds(file: File): Promise<number | null> {
   })
 }
 async function recordingStart(file: File): Promise<{ start: number; measured: boolean }> {
+  const named = timeFromName(file.name)
+  if (named) return { start: named, measured: true }
+  const inside = await timeFromMp4(file)
+  if (inside) return { start: inside, measured: true }
   const secs = await clipLengthSeconds(file)
   return secs != null
     ? { start: file.lastModified - secs * 1000, measured: true }
@@ -77,10 +130,14 @@ export default function UploadVideosClient() {
     // Keep only videos (the Files screen lets any file be picked). Camcorder
     // clips (.MTS/.M2TS) often have no video type set, so check the name too.
     const isVideo = (f: File) => f.type.startsWith('video/') || /\.(mp4|mov|m4v|mts|m2ts|avi|mkv|3gp|webm)$/i.test(f.name)
-    const list = [...files].filter(isVideo).sort((a, b) => a.lastModified - b.lastModified)
-    if (!list.length) { setError('None of those were video files — please choose the video clips.'); return }
+    const picked = [...files].filter(isVideo)
+    if (!picked.length) { setError('None of those were video files — please choose the video clips.'); return }
     setError(''); setMatching(true)
-    const starts = await Promise.all(list.map(recordingStart))
+    // Listed in the order they were recorded.
+    const found = await Promise.all(picked.map(recordingStart))
+    const order = picked.map((_, i) => i).sort((x, y) => found[x].start - found[y].start)
+    const list = order.map(i => picked[i])
+    const starts = order.map(i => found[i])
     try {
       const res = await fetch('/api/practitioner/video-uploads/match', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
