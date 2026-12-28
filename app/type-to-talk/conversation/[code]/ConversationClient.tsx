@@ -99,6 +99,27 @@ export default function ConversationClient({ code }: { code: string }) {
     try { localStorage.setItem(storageKey, JSON.stringify(messages)) } catch { /* ignore */ }
   }, [messages, storageKey])
 
+  // Signed-in practitioner: keep the conversation in Word Up too (a few
+  // seconds after each new message), so it can't be lost and shows up in
+  // the portal's Tablet to Tablet conversations list.
+  const [cloud, setCloud] = useState<{ savedTo: string | null; ok: boolean } | null>(null)
+  const cloudOffRef = useRef(false)
+  useEffect(() => {
+    if (cloudOffRef.current || !messages.length) return
+    const t = setTimeout(async () => {
+      try {
+        const res = await fetch('/api/practitioner/conversations', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+          body: JSON.stringify({ code, messages: messages.map(m => ({ id: m.id, name: m.name, text: m.text, at: m.at })) }),
+        })
+        if (res.status === 401) { cloudOffRef.current = true; setCloud(null); return } // not signed in on this device
+        const d = await res.json().catch(() => ({}))
+        setCloud({ savedTo: d.savedTo ?? null, ok: res.ok })
+      } catch { setCloud(c => ({ savedTo: c?.savedTo ?? null, ok: false })) }
+    }, 3000)
+    return () => clearTimeout(t)
+  }, [messages, code])
+
   useEffect(() => {
     threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
   }, [messages.length])
@@ -301,7 +322,7 @@ export default function ConversationClient({ code }: { code: string }) {
           <button type="button" onClick={handleSave} disabled={messages.length === 0} className="text-sm bg-gray-100 text-gray-700 border-2 border-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-200 disabled:opacity-50">
             {saved ? '✓ Downloaded' : '⬇ Download'}
           </button>
-          <SaveToRecord messages={messages} />
+          <SaveToRecord messages={messages} code={code} cloud={cloud} />
         </div>
       </div>
 

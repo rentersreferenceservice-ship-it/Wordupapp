@@ -18,6 +18,7 @@ import { getBookMaker, lessonsWithoutBooks, familyBooksThisMonth, familyCapFor, 
 import { nhDay } from '@/lib/siteEvents'
 import BookMakerNotice from './BookMakerNotice'
 import BookCapNotice from './BookCapNotice'
+import { listConversations } from '@/lib/conversationStore'
 
 export const dynamic = 'force-dynamic'
 
@@ -51,6 +52,8 @@ export default async function PractitionerDashboard() {
   // Families' lesson pictures hit this month's cap: ask whether to raise it.
   const capHit = !!(bookMaker && bookMaker.capNotified === nhMonth() && bookMaker.capDismissed !== nhMonth())
   const capBooks = capHit ? (await familyBooksThisMonth(userId!)).books : 0
+  // Tablet to Tablet conversations from the last 2 weeks not yet saved to a speller.
+  const unsavedConversations = (await listConversations(userId!).catch(() => [])).filter(c => !c.sessionId && c.count > 0 && Date.now() - c.updatedAt < 14 * 864e5).length
 
   const [students, sessions, { data: rawUnpaid }] = await Promise.all([
     getStudents(userId),
@@ -110,6 +113,7 @@ export default async function PractitionerDashboard() {
             { href: '/practitioner/no-lesson-session', label: 'No Lesson Session' },
             { href: '/practitioner/upload-videos', label: '🎬 Upload session videos' },
             { href: '/type-to-talk/conversation', label: 'Tablet to Tablet' },
+            { href: '/practitioner/conversations', label: <>💬 Conversations{unsavedConversations > 0 && <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none">{unsavedConversations} not saved</span>}</> },
             { href: '/practitioner/books', label: <>📖 My Flip Books{booksToReview > 0 && <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none">{booksToReview} to review</span>}{publicToApprove > 0 && <span className="bg-red-600 text-white rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none">{publicToApprove} public {publicToApprove === 1 ? 'book' : 'books'} to approve</span>}</> },
             { href: '/ocular-motor-games', label: '👀 Ocular Motor Games' },
             { href: '/motor-planning', label: '🖐️ Motor Planning Exercises' },

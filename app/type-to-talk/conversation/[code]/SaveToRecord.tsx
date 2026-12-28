@@ -8,7 +8,7 @@ type Msg = { name: string; text: string; at: number }
 // their history, with the whole conversation in the transcript). Shown only
 // to a signed-in practitioner. A speller whose name matches someone in the
 // chat is picked automatically.
-export default function SaveToRecord({ messages }: { messages: Msg[] }) {
+export default function SaveToRecord({ messages, code, cloud }: { messages: Msg[]; code?: string; cloud?: { savedTo: string | null; ok: boolean } | null }) {
   const [students, setStudents] = useState<{ id: string; name: string }[] | null>(null)
   const [open, setOpen] = useState(false)
   const [studentId, setStudentId] = useState('')
@@ -35,7 +35,7 @@ export default function SaveToRecord({ messages }: { messages: Msg[] }) {
     try {
       const res = await fetch('/api/practitioner/conversation-save', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ studentId, messages, sessionDate: new Date(messages[0]?.at ?? Date.now()).toLocaleDateString('en-CA') }),
+        body: JSON.stringify({ studentId, messages, code, sessionDate: new Date(messages[0]?.at ?? Date.now()).toLocaleDateString('en-CA') }),
       })
       const d = await res.json().catch(() => ({}))
       if (!res.ok || !d.sessionId) throw new Error(d.error || 'Could not save — please try again.')
@@ -47,8 +47,15 @@ export default function SaveToRecord({ messages }: { messages: Msg[] }) {
     }
   }
 
+  const savedTo = result?.studentName ?? cloud?.savedTo ?? null
   return (
     <>
+      {/* Signed in: the conversation saves itself to Word Up; this says where it stands. */}
+      {cloud && messages.length > 0 && (
+        <span className={`text-xs px-2 py-1 rounded-lg ${savedTo ? 'bg-green-50 text-green-800' : 'bg-[#fbf5e3] text-[#5a4a3a] border border-[#e8d79f]'}`}>
+          {savedTo ? `✓ Saved to ${savedTo}'s record` : cloud.ok ? '☁ Kept in Word Up · not saved to a speller yet' : '⚠ Not kept yet — check the internet'}
+        </span>
+      )}
       <button type="button" onClick={openPicker} disabled={messages.length === 0}
         className="text-sm bg-[#2a1f17] text-[#fdf9f4] border-2 border-[#2a1f17] px-3 py-1.5 rounded-lg hover:bg-[#5a4a3a] disabled:opacity-50">
         💾 Save to a speller&apos;s record
