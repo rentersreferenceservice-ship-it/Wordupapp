@@ -80,6 +80,21 @@ function speak(text: string) {
 }
 
 const btn = 'px-4 py-2 rounded-xl text-sm font-semibold border-2'
+
+/** Settings tucked into a small "⚙ Options" button so the picture fills the screen. */
+function Options({ children, startOpen = false }: { children: React.ReactNode; startOpen?: boolean }) {
+  const [open, setOpen] = useState(startOpen)
+  return (
+    <div className="absolute left-3 bottom-3 right-3 z-20 flex justify-start pointer-events-none">
+      {open
+        ? <div className="pointer-events-auto bg-white/95 rounded-2xl p-3 shadow-xl space-y-2 max-w-full">
+            {children}
+            <div className="text-right"><button type="button" onClick={() => setOpen(false)} className="text-sm font-semibold text-[#5a4a3a] underline">Hide options</button></div>
+          </div>
+        : <button type="button" onClick={() => setOpen(true)} className="pointer-events-auto bg-white/70 backdrop-blur rounded-full px-4 py-2 text-sm font-semibold text-[#2a1f17] shadow">⚙ Options</button>}
+    </div>
+  )
+}
 const chip = (on: boolean) => `px-3 py-1.5 rounded-lg text-sm border-2 ${on ? 'bg-[#2a1f17] text-white border-[#a08060]' : 'bg-white border-gray-200 text-gray-700'}`
 
 // ── I need… ──────────────────────────────────────────────────────────────
@@ -156,30 +171,31 @@ function BreathingBuddy() {
   const words = mode === 'flower' ? (phase === 'in' ? 'Smell the flower…' : 'Blow out the candle…') : mode === 'balloon' ? (phase === 'in' ? 'Breathe in… fill the balloon' : 'Breathe out… let it go') : (phase === 'in' ? 'Breathe in…' : 'Breathe out…')
   const icon = mode === 'flower' ? (phase === 'in' ? '🌸' : '🕯️') : mode === 'balloon' ? '🎈' : ''
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap justify-center gap-2">
-        <button type="button" className={chip(mode === 'flower')} onClick={() => setMode('flower')}>🌸 Flower &amp; candle</button>
-        <button type="button" className={chip(mode === 'balloon')} onClick={() => setMode('balloon')}>🎈 Balloon</button>
-        <button type="button" className={chip(mode === 'circle')} onClick={() => setMode('circle')}>⚪ Just a circle</button>
+    <div className="relative w-full h-full bg-gradient-to-b from-indigo-50 to-sky-100 flex items-center justify-center overflow-hidden"
+      onClick={() => { if (!running) { setCount(0); setRunning(true) } }}>
+      <div className="absolute rounded-full bg-gradient-to-br from-sky-200 to-indigo-200 shadow-inner"
+        style={{ width: 'min(80vw, 70vh)', aspectRatio: '1', transform: `scale(${big ? 1 : 0.45})`, transition: `transform ${phase === 'in' ? inS : outS}s ease-in-out` }} />
+      <div className="relative text-center px-4">
+        {icon && <p className="text-[120px] leading-none mb-3" style={{ transform: `scale(${mode === 'balloon' && big ? 1.4 : 1})`, transition: `transform ${phase === 'in' ? inS : outS}s ease-in-out` }}>
+          {mode === 'flower' && phase === 'out' && running ? <span className="inline-block animate-pulse">🕯️</span> : icon}</p>}
+        <p className="text-4xl font-semibold text-indigo-900">{running ? words : 'Tap anywhere to start'}</p>
+        {running && <p className="text-indigo-700 mt-2 text-lg">Breaths: {count}</p>}
       </div>
-      <div className="flex flex-wrap justify-center gap-2">
-        <button type="button" className={chip(pace === 'slow')} onClick={() => setPace('slow')}>Slow</button>
-        <button type="button" className={chip(pace === 'gentle')} onClick={() => setPace('gentle')}>A little quicker</button>
-        <button type="button" className={chip(soundOn)} onClick={() => setSoundOn(v => !v)}>{soundOn ? '🔈 Breath sounds on' : '🔇 Breath sounds off'}</button>
-        <button type="button" className={chip(bowlsOn)} onClick={() => setBowlsOn(v => !v)}>{bowlsOn ? '🔔 Singing bowls on' : '🔕 Singing bowls off'}</button>
-      </div>
-      <div className="relative h-[52vh] min-h-[320px] rounded-3xl bg-gradient-to-b from-indigo-50 to-sky-100 flex items-center justify-center overflow-hidden">
-        <div className="absolute rounded-full bg-gradient-to-br from-sky-200 to-indigo-200 shadow-inner"
-          style={{ width: '60%', aspectRatio: '1', transform: `scale(${big ? 1 : 0.45})`, transition: `transform ${phase === 'in' ? inS : outS}s ease-in-out`, maxWidth: 380 }} />
-        <div className="relative text-center">
-          {icon && <p className="text-8xl leading-none mb-2" style={{ transform: `scale(${mode === 'balloon' && big ? 1.4 : 1})`, transition: `transform ${phase === 'in' ? inS : outS}s ease-in-out` }}>
-            {mode === 'flower' && phase === 'out' && running ? <span className="inline-block animate-pulse">🕯️</span> : icon}</p>}
-          <p className="text-3xl font-semibold text-indigo-900">{running ? words : 'Ready when you are'}</p>
-          {running && <p className="text-indigo-700 mt-1">Breaths: {count}</p>}
-        </div>
-      </div>
-      <div className="text-center">
-        <button type="button" onClick={() => { setCount(0); setRunning(r => !r) }} className={`${btn} bg-[#2a1f17] text-white border-[#2a1f17] text-lg px-8 py-3`}>{running ? '⏸ Pause' : '▶ Start breathing'}</button>
+      <div onClick={e => e.stopPropagation()}>
+        <Options>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={chip(mode === 'flower')} onClick={() => setMode('flower')}>🌸 Flower &amp; candle</button>
+            <button type="button" className={chip(mode === 'balloon')} onClick={() => setMode('balloon')}>🎈 Balloon</button>
+            <button type="button" className={chip(mode === 'circle')} onClick={() => setMode('circle')}>⚪ Just a circle</button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={chip(pace === 'slow')} onClick={() => setPace('slow')}>Slow</button>
+            <button type="button" className={chip(pace === 'gentle')} onClick={() => setPace('gentle')}>A little quicker</button>
+            <button type="button" className={chip(soundOn)} onClick={() => setSoundOn(v => !v)}>{soundOn ? '🔈 Breath sounds on' : '🔇 Breath sounds off'}</button>
+            <button type="button" className={chip(bowlsOn)} onClick={() => setBowlsOn(v => !v)}>{bowlsOn ? '🔔 Singing bowls on' : '🔕 Singing bowls off'}</button>
+          </div>
+          {running && <button type="button" onClick={() => setRunning(false)} className={`${btn} bg-[#2a1f17] text-white border-[#2a1f17]`}>⏸ Pause</button>}
+        </Options>
       </div>
     </div>
   )
@@ -257,24 +273,25 @@ function CalmingSounds() {
   }, [on]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const ac = audio(); if (ac && out.current) out.current.node.gain.setTargetAtTime(vol, ac.currentTime, 0.2) }, [vol])
   return (
-    <div className="space-y-4">
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {SOUNDS.map(s => (
-          <button key={s.key} type="button" onClick={() => setOn(o => (o === s.key ? null : s.key))}
-            className={`rounded-2xl border-4 py-4 flex flex-col items-center gap-1 ${on === s.key ? 'bg-[#2a1f17] text-white border-[#2a1f17]' : 'bg-white border-[#e8d79f] text-[#2a1f17]'}`}>
-            <span className="text-5xl">{s.e}</span><span className="font-bold">{s.label}</span>
-            <span className="text-xs opacity-80">{on === s.key ? 'Playing — tap to stop' : 'Tap to play'}</span>
-          </button>
-        ))}
-      </div>
-      <label className="flex items-center gap-3 justify-center text-sm text-gray-600">🔈 <input type="range" min={0.1} max={1} step={0.05} value={vol} onChange={e => setVol(Number(e.target.value))} className="w-56" /> 🔊</label>
-      <div className="relative h-[46vh] min-h-[280px] rounded-3xl overflow-hidden">
-        {on === 'rain' ? <RainCanvas />
-          : on === 'ocean' ? <div className="absolute inset-0 calm-waves" style={{ background: 'linear-gradient(180deg,#bae6fd 0%,#7dd3fc 40%,#0ea5e9 41%,#0369a1 100%)' }}><div className="absolute left-0 right-0 top-[38%] h-10 rounded-[50%] bg-white/40 calm-swell" /></div>
-          : on === 'white' ? <div className="absolute inset-0 calm-drift" style={{ background: 'radial-gradient(circle at 30% 40%,#f8fafc,#e2e8f0 40%,#cbd5e1)' }} />
-          : on === 'brown' ? <div className="absolute inset-0 calm-drift" style={{ background: 'radial-gradient(circle at 60% 50%,#d6b48c,#a47148 45%,#6b4423)' }} />
-          : <div className="absolute inset-0 flex items-center justify-center bg-[#fbf5e3] text-[#8a7060] text-xl">Pick a sound above</div>}
-      </div>
+    <div className="relative w-full h-full overflow-hidden">
+      {on === 'rain' ? <RainCanvas />
+        : on === 'ocean' ? <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,#bae6fd 0%,#7dd3fc 40%,#0ea5e9 41%,#0369a1 100%)' }}><div className="absolute left-0 right-0 top-[38%] h-12 rounded-[50%] bg-white/40 calm-swell" /></div>
+        : on === 'white' ? <div className="absolute inset-0 calm-drift" style={{ background: 'radial-gradient(circle at 30% 40%,#f8fafc,#e2e8f0 40%,#cbd5e1)' }} />
+        : on === 'brown' ? <div className="absolute inset-0 calm-drift" style={{ background: 'radial-gradient(circle at 60% 50%,#d6b48c,#a47148 45%,#6b4423)' }} />
+        : <div className="absolute inset-0 bg-[#fbf5e3]" />}
+      {/* Pick a sound first; once one is playing, the choices tuck away. */}
+      <Options key={on ?? 'none'} startOpen={!on}>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {SOUNDS.map(s => (
+            <button key={s.key} type="button" onClick={() => setOn(o => (o === s.key ? null : s.key))}
+              className={`rounded-2xl border-4 py-3 px-2 flex flex-col items-center gap-1 ${on === s.key ? 'bg-[#2a1f17] text-white border-[#2a1f17]' : 'bg-white border-[#e8d79f] text-[#2a1f17]'}`}>
+              <span className="text-4xl">{s.e}</span><span className="font-bold text-sm">{s.label}</span>
+              <span className="text-xs opacity-80">{on === s.key ? 'Playing — tap to stop' : 'Tap to play'}</span>
+            </button>
+          ))}
+        </div>
+        <label className="flex items-center gap-3 justify-center text-sm text-gray-600">🔈 <input type="range" min={0.1} max={1} step={0.05} value={vol} onChange={e => setVol(Number(e.target.value))} className="w-48" /> 🔊</label>
+      </Options>
     </div>
   )
 }
@@ -297,17 +314,19 @@ function LavaLamp() {
   const c = LAVA_COLORS[color]
   const blobs = [0, 1, 2, 3, 4].map(i => ({ x: 50 + 18 * Math.sin(t * 0.13 + i * 1.7), y: 50 + 40 * Math.sin(t * (0.07 + i * 0.012) + i * 2.1), r: 9 + 4 * Math.sin(t * 0.2 + i) }))
   return (
-    <div className="space-y-3">
-      <div className="flex justify-center gap-2 flex-wrap">
-        {LAVA_COLORS.map((l, i) => <button key={i} type="button" onClick={() => setColor(i)} aria-label={`color ${i + 1}`} className={`w-10 h-10 rounded-full border-4 ${color === i ? 'border-[#2a1f17]' : 'border-white'}`} style={{ background: l.a }} />)}
-        <button type="button" className={chip(soundOn)} onClick={() => setSoundOn(v => !v)}>{soundOn ? '🔈 Bloops on' : '🔇 Bloops off'}</button>
-      </div>
-      <div className="mx-auto h-[58vh] min-h-[340px] max-w-sm rounded-[40%_40%_30%_30%/20%_20%_10%_10%] overflow-hidden border-8 border-gray-500" style={{ background: c.b }}>
+    <div className="relative w-full h-full bg-black flex items-center justify-center">
+      <div className="h-[92%] aspect-[1/2] max-w-[92%] rounded-[40%_40%_30%_30%/20%_20%_10%_10%] overflow-hidden border-8 border-gray-600" style={{ background: c.b }}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-full h-full">
           <defs><filter id="goo"><feGaussianBlur stdDeviation="3" /><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" /></filter></defs>
           <g filter="url(#goo)" fill={c.a}>{blobs.map((b, i) => <ellipse key={i} cx={b.x} cy={b.y} rx={b.r} ry={b.r * 1.3} />)}<ellipse cx="50" cy="104" rx="60" ry="10" /></g>
         </svg>
       </div>
+      <Options>
+        <div className="flex gap-2 flex-wrap items-center">
+          {LAVA_COLORS.map((l, i) => <button key={i} type="button" onClick={() => setColor(i)} aria-label={`color ${i + 1}`} className={`w-10 h-10 rounded-full border-4 ${color === i ? 'border-[#2a1f17]' : 'border-white'}`} style={{ background: l.a }} />)}
+          <button type="button" className={chip(soundOn)} onClick={() => setSoundOn(v => !v)}>{soundOn ? '🔈 Bloops on' : '🔇 Bloops off'}</button>
+        </div>
+      </Options>
     </div>
   )
 }
@@ -344,11 +363,11 @@ function SnowGlobe() {
     const ac = audio(); if (ac) { const m = master(ac, 1); chime(ac, m.node); setTimeout(m.stop, 2000) }
   }
   return (
-    <div className="text-center space-y-3">
-      <p className="text-lg font-semibold text-gray-800">Tap the globe to swirl the snow. Then watch it settle.</p>
-      <button type="button" onClick={shake} aria-label="shake the snow globe" className="mx-auto block w-[min(80vw,52vh)] aspect-square rounded-full overflow-hidden border-8 border-sky-200 shadow-xl">
+    <div className="relative w-full h-full bg-[#0b1530] flex items-center justify-center" onClick={shake}>
+      <button type="button" aria-label="shake the snow globe" onClick={e => { e.stopPropagation(); shake() }} className="block w-[min(92vw,86vh)] aspect-square rounded-full overflow-hidden border-8 border-sky-200/70 shadow-2xl">
         <canvas ref={ref} className="w-full h-full" />
       </button>
+      <p className="absolute bottom-4 left-0 right-0 text-center text-sky-100/80 text-lg pointer-events-none">Tap to swirl the snow ❄️</p>
     </div>
   )
 }
@@ -422,24 +441,32 @@ function Lazy8() {
   }, [x, y])
   const path = Array.from({ length: 121 }, (_, i) => { const b = (i / 120) * Math.PI * 2; return `${i ? 'L' : 'M'} ${50 + 40 * Math.sin(b)} ${50 + 22 * Math.sin(2 * b)}` }).join(' ')
   return (
-    <div className="space-y-3">
-      <div className="flex justify-center gap-2 flex-wrap">
-        {(['slow', 'slower', 'slowest'] as const).map(s => <button key={s} type="button" className={chip(speed === s)} onClick={() => setSpeed(s)}>{s[0].toUpperCase() + s.slice(1)}</button>)}
-        <button type="button" className={chip(soundOn)} onClick={() => setSoundOn(v => !v)}>{soundOn ? '🔈 Tone on' : '🔇 Tone off'}</button>
-        <button type="button" className={chip(scarf)} onClick={() => setScarf(v => !v)}>🧣 Scarf mode (extra big)</button>
-      </div>
-      <p className="text-center text-lg font-semibold text-gray-800">{scarf ? 'Wave your scarves along with the star.' : 'Follow the star with your finger, round and round.'}</p>
-      <div className={`relative ${scarf ? 'h-[72vh]' : 'h-[56vh]'} min-h-[300px] rounded-3xl bg-gradient-to-b from-violet-50 to-pink-50 border-2 border-violet-100 overflow-hidden`}>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
-          <path d={path} fill="none" stroke="#ddd6fe" vectorEffect="non-scaling-stroke" style={{ strokeWidth: scarf ? 22 : 30 }} strokeLinecap="round" />
-        </svg>
-        <span className="absolute pointer-events-none leading-none" style={{ left: `${x}%`, top: `${y}%`, transform: 'translate(-50%, -50%)', fontSize: scarf ? 84 : 60 }}>⭐</span>
-      </div>
+    <div className="relative w-full h-full bg-gradient-to-b from-violet-50 to-pink-50 overflow-hidden">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+        <path d={path} fill="none" stroke="#ddd6fe" vectorEffect="non-scaling-stroke" style={{ strokeWidth: scarf ? 40 : 30 }} strokeLinecap="round" />
+      </svg>
+      <span className="absolute pointer-events-none leading-none" style={{ left: `${x}%`, top: `${y}%`, transform: 'translate(-50%, -50%)', fontSize: scarf ? 110 : 64 }}>⭐</span>
+      <p className="absolute top-3 left-0 right-0 text-center text-lg font-semibold text-violet-900/80 pointer-events-none">{scarf ? 'Wave your scarves along with the star.' : 'Follow the star with your finger, round and round.'}</p>
+      <Options>
+        <div className="flex gap-2 flex-wrap">
+          {(['slow', 'slower', 'slowest'] as const).map(sp => <button key={sp} type="button" className={chip(speed === sp)} onClick={() => setSpeed(sp)}>{sp[0].toUpperCase() + sp.slice(1)}</button>)}
+          <button type="button" className={chip(soundOn)} onClick={() => setSoundOn(v => !v)}>{soundOn ? '🔈 Tone on' : '🔇 Tone off'}</button>
+          <button type="button" className={chip(scarf)} onClick={() => setScarf(v => !v)}>🧣 Scarf mode (extra big)</button>
+        </div>
+      </Options>
     </div>
   )
 }
 
-export default function CalmTool({ tool }: { tool: CalmToolKey }) {
+/** Tools that are a picture to look at — shown full screen with just a Done button. */
+export const FULL_SCREEN_CALM: CalmToolKey[] = ['breathe', 'sounds', 'lava', 'snow', 'lazy8']
+
+export default function CalmTool({ tool, full = false }: { tool: CalmToolKey; full?: boolean }) {
+  if (FULL_SCREEN_CALM.includes(tool)) return <div className={full ? 'w-full h-full' : 'w-full h-[78vh] rounded-3xl overflow-hidden'}><CalmInner tool={tool} /></div>
+  return <CalmInner tool={tool} />
+}
+
+function CalmInner({ tool }: { tool: CalmToolKey }) {
   // Stop any speech when leaving a tool.
   useEffect(() => () => { try { window.speechSynthesis?.cancel() } catch {} }, [])
   switch (tool) {
