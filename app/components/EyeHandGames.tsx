@@ -1,6 +1,7 @@
 'use client'
 
 import { useSignalComplete } from './gameComplete'
+import { AroundTheClock, CatchFish, DragSort, GopherBonk, ShadowMatch, ShootHoop, TracePath, UpDownJump } from './NewGames'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { playCorrect, playPop, playWin, playWrong } from './sounds'
 import ChaseIt from './ChaseIt'
@@ -935,6 +936,14 @@ export default function EyeHandGameView({ game }: { game: EyeHandGame }) {
     case 'coloring': return <ColoringPage page={game.page} />
     case 'findit': return <FindIt scene={game.scene} targets={game.targets} clutter={game.clutter} size={game.size} />
     case 'chase': return <ChaseIt path={game.path} speed={game.speed} size={game.size} trips={game.trips} style={game.style} />
+    case 'updown': return <UpDownJump count={game.count} size={game.size} mode={game.mode} style={game.style} />
+    case 'clock': return <AroundTheClock stops={game.stops} speed={game.speed} size={game.size} shape={game.shape} style={game.style} />
+    case 'shadow': return <ShadowMatch choices={game.choices} rounds={game.rounds} style={game.style} />
+    case 'fish': return <CatchFish count={game.count} speed={game.speed} size={game.size} style={game.style} />
+    case 'hoop': return <ShootHoop shots={game.shots} speed={game.speed} size={game.size} path={game.path} />
+    case 'gopher': return <GopherBonk holes={game.holes} count={game.count} upMs={game.upMs} decoys={game.decoys} />
+    case 'trace': return <TracePath shape={game.shape} width={game.width} />
+    case 'sort': return <DragSort set={game.set} rounds={game.rounds} style={game.style} crossMiddle={game.crossMiddle} size={game.size} />
     case 'puzzle': return <PicturePuzzle levels={game.levels?.length ? game.levels : [{ grid: game.grid ?? 3, imageUrl: game.imageUrl }]} ghost={game.ghost} />
   }
 }

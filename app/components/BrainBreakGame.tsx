@@ -49,6 +49,14 @@ export const BRAIN_BREAK_NAMES: Record<BrainBreak['type'], string> = {
   puzzle: 'Picture Puzzle',
   levels: 'Levels',
   dressup: 'Dress for the Day',
+  updown: 'Up–Down & Diagonal Jump',
+  clock: 'Around the Clock',
+  shadow: 'Shadow Match',
+  fish: 'Catch the Fish',
+  hoop: 'Shoot the Hoop',
+  gopher: 'Gopher Bonk',
+  trace: 'Trace the Path',
+  sort: 'Drag and Sort',
 }
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
@@ -321,7 +329,7 @@ function WordSearch({ words, size }: { words: string[]; size: number }) {
           const isStart = start && start[0] === y && start[1] === x
           return (
             <button key={key} type="button" onClick={() => tap(y, x)}
-              className={`aspect-square rounded-lg font-bold flex items-center justify-center border-2 ${size > 9 ? 'text-base' : 'text-xl'} ${
+              className={`aspect-square rounded-lg font-bold flex items-center justify-center border-2 ${size > 9 ? 'text-base' : size <= 7 ? 'text-3xl sm:text-4xl' : 'text-xl'} ${
                 isStart ? 'bg-blue-500 text-white border-blue-500' : foundCells.has(key) ? 'bg-green-200 border-green-300' : 'bg-white border-gray-200'
               }`}>
               {l}

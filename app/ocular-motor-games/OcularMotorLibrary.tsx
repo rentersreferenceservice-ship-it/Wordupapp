@@ -12,13 +12,20 @@ import { MATCH_SETS, levelsFor } from '@/app/components/gameLevels'
 import { DRESSUP_SCENARIOS } from '@/app/components/DressUp'
 import { savedLevel } from '@/app/components/LevelRunner'
 
-type GameKey = 'cardmatch' | 'bubbles' | 'maze' | 'leftright' | 'dots' | 'findletter' | 'numbergrid' | 'oddone' | 'cups' | 'findall' | 'pattern' | 'spotdiff' | 'puzzle' | 'match' | 'dressup' | 'findit' | 'balloons' | 'fireflies' | 'trackball' | 'lettertrail'
+type GameKey = 'cardmatch' | 'bubbles' | 'maze' | 'leftright' | 'dots' | 'findletter' | 'numbergrid' | 'oddone' | 'cups' | 'findall' | 'pattern' | 'spotdiff' | 'puzzle' | 'match' | 'dressup' | 'findit' | 'balloons' | 'fireflies' | 'trackball' | 'lettertrail' | 'updown' | 'clock' | 'shadow' | 'bigwordsearch' | 'fish' | 'hoop' | 'gopher'
 
-const LEVELS_ONLY: GameKey[] = ['findit', 'balloons', 'fireflies', 'trackball', 'lettertrail']
+const LEVELS_ONLY: GameKey[] = ['findit', 'balloons', 'fireflies', 'trackball', 'lettertrail', 'updown', 'clock', 'shadow', 'bigwordsearch', 'fish', 'hoop', 'gopher']
 
 const GROWNUP_ICON: Partial<Record<GameKey, string>> = { cardmatch: '♠️', bubbles: '🔵', maze: '🔵', leftright: '🟠', cups: '⚪', balloons: '🔵', trackball: '🔴', findall: '🔠', spotdiff: '♦️' }
 
 const GAMES: { key: GameKey; emoji: string; name: string; skill: string; ages: string; how: string }[] = [
+  { key: 'gopher', emoji: '🐹', name: 'Gopher Bonk', skill: 'Quick eye jumps', ages: 'All ages', how: 'A gopher pops up out of one of the holes. Tap it to bonk it! At first it waits for you; later it hides again, and flowers pop up too (leave those alone).' },
+  { key: 'fish', emoji: '🐟', name: 'Catch the Fish', skill: 'Smooth tracking', ages: 'All ages', how: 'Fish swim across the water, left to right or right to left. Tap each one to catch it in the net.' },
+  { key: 'hoop', emoji: '🏀', name: 'Shoot the Hoop', skill: 'Tracking & timing', ages: 'All ages', how: 'The hoop slides side to side (later up and down, then around). Tap the hoop and the ball shoots right into it.' },
+  { key: 'clock', emoji: '🐞', name: 'Around the Clock', skill: 'Following in a circle', ages: 'All ages', how: 'A ladybug walks around a circle. Follow it with your eyes — when it stops and glows, tap it. It changes direction now and then.' },
+  { key: 'updown', emoji: '↕️', name: 'Up–Down & Diagonal Jump', skill: 'Eye jumps up, down & across', ages: 'All ages', how: 'Like Left–Right Jump, but the target jumps from top to bottom, then corner to corner. Tap each one.' },
+  { key: 'shadow', emoji: '👤', name: 'Shadow Match', skill: 'Shape matching', ages: 'All ages', how: 'A picture at the top — tap the dark shadow below that matches its shape. More shadows to choose from as the levels go up.' },
+  { key: 'bigwordsearch', emoji: '🔠', name: 'Big Word Search', skill: 'Scanning like reading', ages: 'All ages', how: 'A small grid of BIG letters with 2 to 5 words. Tap a word’s first letter, then its last letter.' },
   { key: 'findit', emoji: '🔎', name: 'Find It', skill: 'Reading & visual scanning', ages: 'All ages', how: 'A busy picture: garden, kitchen, beach and more. Read each word, find that thing in the picture and tap it. Found words get crossed out.' },
   { key: 'balloons', emoji: '🎈', name: 'Balloon Float', skill: 'Smooth tracking', ages: 'All ages', how: 'Balloons drift slowly up the screen. Tap each one before it floats away.' },
   { key: 'fireflies', emoji: '✨', name: 'Fireflies', skill: 'Visual memory', ages: 'All ages', how: 'Fireflies light up one at a time in the dark. Then tap where they lit up, in the same order.' },
@@ -133,7 +140,8 @@ function GameRow({ meta, style, shade }: { meta: typeof GAMES[number]; style: Ga
       case 'pattern': return { type: 'pattern', grid: patGrid, squares: patSquares, rounds }
       case 'spotdiff': return { type: 'spotdiff', grid: spotGrid, rounds, style }
       // Three levels, a new picture each: 4, 4, 9 pieces — or 9, 9, 9.
-      case 'findit': case 'balloons': case 'fireflies': case 'trackball': case 'lettertrail': return levelsGame
+      case 'findit': case 'balloons': case 'fireflies': case 'trackball': case 'lettertrail':
+      case 'updown': case 'clock': case 'shadow': case 'bigwordsearch': case 'fish': case 'hoop': case 'gopher': return levelsGame
       case 'puzzle': return {
         type: 'puzzle', ghost: true,
         levels: PUZZLE_SETS[puzzleSet].emoji.map((e, i) => ({ grid: startPieces === 2 ? [2, 2, 3][i] : 3, scene: simpleScene(e, i) })),

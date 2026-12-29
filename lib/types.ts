@@ -76,6 +76,15 @@ export type EyeHandGame =
   | { type: 'paint'; imageUrl: string; title?: string }
   | { type: 'chase'; path: 'straight' | 'wave' | 'zigzag' | 'loop'; speed: GameSpeed; size: TargetSize; trips: number; style?: GameStyle }
   | { type: 'dressup'; scenario: string; distractors: number }
+  // Newer games (app/components/NewGames.tsx)
+  | { type: 'updown'; count: number; size: TargetSize; mode: 'vertical' | 'diagonal' | 'mixed'; style?: GameStyle }
+  | { type: 'clock'; stops: number; speed: GameSpeed; size: TargetSize; shape: 'circle' | 'oval'; style?: GameStyle }
+  | { type: 'shadow'; choices: number; rounds: number; style?: GameStyle }
+  | { type: 'fish'; count: number; speed: GameSpeed; size: TargetSize; style?: GameStyle }
+  | { type: 'hoop'; shots: number; speed: GameSpeed; size: TargetSize; path: 'side' | 'updown' | 'around' }
+  | { type: 'gopher'; holes: number; count: number; upMs: number; decoys: boolean }
+  | { type: 'trace'; shape: string; width: number }
+  | { type: 'sort'; set: number; rounds: number; style?: GameStyle; crossMiddle?: boolean; size?: TargetSize }
   // Picture Puzzle: a series of levels (more pieces each time). Each level is
   // a bright cartoon scene built from emoji — or a photo (older puzzles).
   | { type: 'puzzle'; levels?: PuzzleLevel[]; imageUrl?: string; grid?: number; ghost?: boolean }

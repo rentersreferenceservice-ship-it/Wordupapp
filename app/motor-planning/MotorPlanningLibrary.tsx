@@ -210,6 +210,12 @@ export default function MotorPlanningLibrary({ fullAccess = true }: { fullAccess
       </div>
 
       <ReachPokeCard locked={!fullAccess} />
+      <LevelGameCard gameKey="trace" color="border-[#e8d79f] bg-[#fbf5e3]" title="✏️ Trace the Path"
+        desc="Put a finger on the star and slide it along the path to the flag. 18 levels: straight lines, hills and waves, zigzags, circles, then letters (L, V, C, O, U, Z, N, M, W, S) and a spiral. The path gets narrower as you go." />
+      <LevelGameCard gameKey="sort" color="border-[#e8d79f] bg-[#fbf5e3]" title="🧺 Drag and Sort"
+        desc="Drag each thing into the right basket: fruit or toys, land or water, hot or cold, eat, wear or ride. Practices pick up, move and let go. Can't drag yet? Just tap the basket." />
+      <LevelGameCard gameKey="midline" color="border-[#e8d79f] bg-[#fbf5e3]" title="↔️ Cross the Middle"
+        desc="Something appears on one side of the screen and the basket is on the far side, so the arm reaches across the middle of the body. It switches sides every time." />
       <LevelGameCard gameKey="chase" color="border-[#e8d79f] bg-[#fbf5e3]" title="🐞 Chase It"
         desc="A ladybug crawls along a path. Keep a finger on it to chase it to the leaf. Lift off and it waits. 10 levels: straight, wavy, zigzag and loops, getting smaller and faster." />
       <LevelGameCard locked={!fullAccess} gameKey="copytaps" color="border-[#e8d79f] bg-[#fbf5e3]" title="🎹 Copy My Taps"

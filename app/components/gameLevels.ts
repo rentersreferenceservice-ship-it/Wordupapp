@@ -104,6 +104,44 @@ export function levelsFor(game: string, style: GameStyle = 'playful'): BrainBrea
       return ([['snow', 0], ['summer', 0], ['rain', 0], ['picnic', 0], ['school', 1], ['beach', 1], ['pool', 1], ['party', 1], ['partydress', 1], ['soccer', 1],
         ['baseball', 2], ['fall', 2], ['hiking', 2], ['camping', 2], ['gardening', 2], ['construction', 2], ['doctor', 3], ['skating', 3], ['graduation', 3], ['art', 3]] as const)
         .map(([scenario, distractors]) => ({ type: 'dressup', scenario, distractors }))
+    case 'updown':
+      return ([[6, 'large', 'vertical'], [8, 'large', 'vertical'], [6, 'large', 'diagonal'], [8, 'large', 'diagonal'], [10, 'medium', 'vertical'],
+        [10, 'medium', 'diagonal'], [12, 'medium', 'mixed'], [12, 'small', 'mixed'], [16, 'small', 'mixed']] as const)
+        .map(([count, size, mode]) => ({ type: 'updown', count, size, mode, style }))
+    case 'clock':
+      return ([[4, 'slow', 'large', 'circle'], [5, 'slow', 'large', 'oval'], [6, 'slow', 'medium', 'circle'], [6, 'medium', 'medium', 'oval'],
+        [8, 'medium', 'medium', 'circle'], [8, 'medium', 'small', 'oval'], [10, 'fast', 'medium', 'circle'], [10, 'fast', 'small', 'oval']] as const)
+        .map(([stops, speed, size, shape]) => ({ type: 'clock', stops, speed, size, shape, style }))
+    case 'shadow':
+      return [[2, 4], [3, 5], [3, 6], [4, 6], [4, 8], [5, 8], [6, 8], [6, 10]].map(([choices, rounds]) => ({ type: 'shadow', choices, rounds, style }))
+    case 'fish':
+      return ([[5, 'slow', 'large'], [8, 'slow', 'large'], [8, 'medium', 'large'], [10, 'medium', 'medium'], [12, 'medium', 'medium'], [12, 'fast', 'medium'], [12, 'fast', 'small'], [15, 'fast', 'small']] as const)
+        .map(([count, speed, size]) => ({ type: 'fish', count, speed, size, style }))
+    case 'hoop':
+      return ([[5, 'slow', 'large', 'side'], [6, 'slow', 'large', 'side'], [6, 'medium', 'large', 'side'], [6, 'slow', 'large', 'updown'], [8, 'medium', 'medium', 'updown'],
+        [8, 'slow', 'medium', 'around'], [10, 'medium', 'medium', 'around'], [10, 'fast', 'small', 'around']] as const)
+        .map(([shots, speed, size, path]) => ({ type: 'hoop', shots, speed, size, path }))
+    case 'gopher':
+      // Gophers wait to be tapped at first; later they hide again, and flowers join in.
+      return [[3, 6, 0, 0], [4, 8, 0, 0], [6, 8, 0, 0], [6, 10, 3500, 0], [9, 10, 3000, 0], [9, 12, 2500, 1], [9, 12, 2000, 1], [9, 15, 1600, 1]]
+        .map(([holes, count, upMs, d]) => ({ type: 'gopher', holes, count, upMs, decoys: !!d }))
+    case 'trace':
+      // Straight lines, then curves, then shapes, then letters — the path gets narrower too.
+      return ([['across', 16], ['down', 16], ['diagonal', 15], ['hill', 15], ['wave', 14], ['zigzag', 13], ['circle', 13], ['L', 13], ['V', 12], ['C', 12], ['O', 12],
+        ['U', 12], ['Z', 11], ['N', 11], ['M', 10], ['W', 10], ['S', 10], ['spiral', 10]] as const)
+        .map(([shape, width]) => ({ type: 'trace', shape, width }))
+    case 'sort':
+      return [[0, 4], [1, 6], [2, 6], [3, 6], [0, 8], [1, 8], [2, 8], [3, 9]].map(([set, rounds]) => ({ type: 'sort', set, rounds, style }))
+    case 'midline':
+      return ([[0, 4, 'large'], [1, 6, 'large'], [2, 6, 'large'], [3, 8, 'medium'], [0, 8, 'medium'], [1, 8, 'small']] as const)
+        .map(([set, rounds, size]) => ({ type: 'sort', set, rounds, style, crossMiddle: true, size }))
+    case 'bigwordsearch': {
+      // A few big-letter words from one theme; the grid and word count grow.
+      const themes = grown
+        ? [['DOG', 'CAT'], ['SUN', 'RAIN', 'SNOW'], ['APPLE', 'PEAR', 'PLUM'], ['TRAIN', 'BOAT', 'PLANE', 'BUS'], ['PIANO', 'DRUM', 'FLUTE', 'HORN'], ['TIGER', 'ZEBRA', 'HORSE', 'SHEEP', 'GOAT']]
+        : [['CAT', 'DOG'], ['SUN', 'HAT'], ['FISH', 'FROG', 'BUG'], ['CAKE', 'MILK', 'EGG'], ['BOAT', 'BUS', 'CAR', 'JET'], ['BEAR', 'LION', 'DUCK', 'COW']]
+      return themes.map((words, i) => ({ type: 'wordsearch' as const, words, size: [5, 5, 6, 6, 7, 7][i] }))
+    }
     default:
       return []
   }
