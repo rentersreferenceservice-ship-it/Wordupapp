@@ -14,6 +14,8 @@ export type Conversation = {
   messages: ConvMessage[]
   startedAt: number
   updatedAt: number
+  /** Words typed on a tablet but never sent (latest per person). */
+  drafts?: ConvMessage[]
   /** Set once it's saved to a speller's record. */
   sessionId?: string
   studentId?: string
@@ -42,7 +44,7 @@ async function put(practitionerId: string, c: Conversation) {
 }
 
 /** Merges new messages into the saved conversation (never loses any). */
-export async function saveConversation(practitionerId: string, code: string, messages: ConvMessage[]): Promise<Conversation> {
+export async function saveConversation(practitionerId: string, code: string, messages: ConvMessage[], drafts?: ConvMessage[]): Promise<Conversation> {
   const old = await getConversation(practitionerId, code)
   const key = (m: ConvMessage) => m.id ?? `${m.at}|${m.name}|${m.text}`
   const byKey = new Map<string, ConvMessage>()
@@ -51,7 +53,10 @@ export async function saveConversation(practitionerId: string, code: string, mes
     byKey.set(key(m), { id: m.id, name: String(m.name ?? '').slice(0, 60), text: m.text.slice(0, 5000), at: Number(m.at) || Date.now() })
   }
   const all = [...byKey.values()].sort((a, b) => a.at - b.at).slice(-3000)
-  const c: Conversation = { ...(old ?? {}), code, messages: all, startedAt: old?.startedAt ?? all[0]?.at ?? Date.now(), updatedAt: Date.now() }
+  const cleanDrafts = drafts === undefined ? old?.drafts
+    : drafts.filter(d => typeof d?.text === 'string' && d.text.trim()).slice(0, 10).map(d => ({ name: String(d.name ?? '').slice(0, 60), text: d.text.slice(0, 5000), at: Number(d.at) || Date.now() }))
+  const first = all[0]?.at ?? cleanDrafts?.[0]?.at
+  const c: Conversation = { ...(old ?? {}), code, messages: all, drafts: cleanDrafts, startedAt: old?.startedAt ?? first ?? Date.now(), updatedAt: Date.now() }
   await put(practitionerId, c)
   return c
 }
@@ -69,7 +74,8 @@ export async function listConversations(practitionerId: string): Promise<(Omit<C
     const c = await getConversation(practitionerId, f.name.replace(/\.json$/, ''))
     if (!c) return null
     const { messages, ...rest } = c
-    return { ...rest, count: messages.length, names: [...new Set(messages.map(m => m.name).filter(Boolean))], preview: messages[0]?.text.slice(0, 80) ?? '' }
+    const every = [...messages, ...(c.drafts ?? [])]
+    return { ...rest, count: messages.length, names: [...new Set(every.map(m => m.name).filter(Boolean))], preview: every[0]?.text.slice(0, 80) ?? '' }
   }))
   return out.filter((x): x is NonNullable<typeof x> => !!x).sort((a, b) => b.updatedAt - a.updatedAt)
 }

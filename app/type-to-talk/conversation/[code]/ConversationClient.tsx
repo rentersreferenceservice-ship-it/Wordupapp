@@ -103,14 +103,22 @@ export default function ConversationClient({ code }: { code: string }) {
   // seconds after each new message), so it can't be lost and shows up in
   // the portal's Tablet to Tablet conversations list.
   const [cloud, setCloud] = useState<{ savedTo: string | null; ok: boolean } | null>(null)
+  // Words typed but not sent yet, per device (shared live between tablets), so
+  // they're saved with the conversation even if nobody taps Send.
+  const [drafts, setDrafts] = useState<Record<string, { name: string; text: string; at: number }>>({})
+  const draftsRef = useRef(drafts)
+  useEffect(() => { draftsRef.current = drafts }, [drafts])
+  const draftList = Object.values(drafts).filter(d => d.text.trim())
+  const draftKey = `tt-draft-${code}`
+  const [leftover, setLeftover] = useState('') // this device's unsent words from before a reload
   const cloudOffRef = useRef(false)
   useEffect(() => {
-    if (cloudOffRef.current || !messages.length) return
+    if (cloudOffRef.current || (!messages.length && !draftList.length)) return
     const t = setTimeout(async () => {
       try {
         const res = await fetch('/api/practitioner/conversations', {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-          body: JSON.stringify({ code, messages: messages.map(m => ({ id: m.id, name: m.name, text: m.text, at: m.at })) }),
+          body: JSON.stringify({ code, messages: messages.map(m => ({ id: m.id, name: m.name, text: m.text, at: m.at })), drafts: draftList }),
         })
         if (res.status === 401) { cloudOffRef.current = true; setCloud(null); return } // not signed in on this device
         const d = await res.json().catch(() => ({}))
@@ -118,7 +126,10 @@ export default function ConversationClient({ code }: { code: string }) {
       } catch { setCloud(c => ({ savedTo: c?.savedTo ?? null, ok: false })) }
     }, 3000)
     return () => clearTimeout(t)
-  }, [messages, code])
+  }, [messages, code, drafts]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Unsent words left on this device (page reloaded before Send).
+  useEffect(() => { try { const d = localStorage.getItem(draftKey); if (d?.trim()) setLeftover(d) } catch {} }, [draftKey])
 
   useEffect(() => {
     threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -150,6 +161,10 @@ export default function ConversationClient({ code }: { code: string }) {
       .on('broadcast', { event: 'video' }, (payload) => {
         const data = payload.payload as { videoId: string; title?: string }
         if (data.videoId) setVideo({ videoId: data.videoId, title: data.title })
+      })
+      .on('broadcast', { event: 'draft' }, (payload) => {
+        const d = payload.payload as { from: string; name: string; text: string; at: number }
+        setDrafts(prev => { const n = { ...prev }; if (d.text?.trim()) n[d.from] = { name: d.name, text: d.text, at: d.at }; else delete n[d.from]; return n })
       })
       .on('broadcast', { event: 'typing' }, (payload) => {
         setTypingName((payload.payload as { name: string }).name)
@@ -214,7 +229,20 @@ export default function ConversationClient({ code }: { code: string }) {
     setName('')
   }
 
+  const draftTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  function shareDraft(text: string) {
+    if (!deviceId || !name) return
+    const d = { from: deviceId, name, text, at: Date.now() }
+    try { if (text.trim()) localStorage.setItem(draftKey, text); else localStorage.removeItem(draftKey) } catch {}
+    setDrafts(prev => { const n = { ...prev }; if (text.trim()) n[deviceId] = { name, text, at: d.at }; else delete n[deviceId]; return n })
+    channelRef.current?.send({ type: 'broadcast', event: 'draft', payload: d })
+  }
   function handleLiveChange(info: { combinedText: string }) {
+    if (draftTimer.current) clearTimeout(draftTimer.current)
+    draftTimer.current = setTimeout(() => {
+      const text = (surfaceRef.current?.getAllParagraphs() ?? []).map(p => p.text).join('\n\n').trim() || info.combinedText.trim()
+      shareDraft(text)
+    }, 900)
     const now = Date.now()
     if (!info.combinedText || !channelRef.current || !name || now - lastTypingSentRef.current < 1500) return
     lastTypingSentRef.current = now
@@ -229,6 +257,17 @@ export default function ConversationClient({ code }: { code: string }) {
     setMessages(prev => mergeMessages(prev, [msg]))
     channelRef.current?.send({ type: 'broadcast', event: 'message', payload: msg })
     setComposeKey(k => k + 1) // fresh, empty box for the next message
+    if (draftTimer.current) clearTimeout(draftTimer.current)
+    shareDraft('') // sent — no longer a draft
+    setLeftover('')
+  }
+
+  function sendLeftover() {
+    if (!name || !deviceId || !leftover.trim()) return
+    const msg: ChatMessage = { id: crypto.randomUUID(), from: deviceId, name, text: leftover.trim(), at: Date.now() }
+    setMessages(prev => mergeMessages(prev, [msg]))
+    channelRef.current?.send({ type: 'broadcast', event: 'message', payload: msg })
+    shareDraft(''); setLeftover('')
   }
 
   function handleShareVideo(e: React.FormEvent) {
@@ -322,7 +361,7 @@ export default function ConversationClient({ code }: { code: string }) {
           <button type="button" onClick={handleSave} disabled={messages.length === 0} className="text-sm bg-gray-100 text-gray-700 border-2 border-gray-300 px-3 py-1.5 rounded-lg hover:bg-gray-200 disabled:opacity-50">
             {saved ? '✓ Downloaded' : '⬇ Download'}
           </button>
-          <SaveToRecord messages={messages} code={code} cloud={cloud} />
+          <SaveToRecord messages={messages} drafts={draftList} code={code} cloud={cloud} />
         </div>
       </div>
 
@@ -389,10 +428,28 @@ export default function ConversationClient({ code }: { code: string }) {
           )
         })}
         {typingName && <p className="text-xs text-gray-400 italic">{typingName} is typing…</p>}
+        {Object.entries(drafts).filter(([from, d]) => from !== deviceId && d.text.trim()).map(([from, d]) => (
+          <div key={from} className="flex justify-start">
+            <div className="max-w-[85%] rounded-2xl px-4 py-2.5 border-2 border-dashed border-gray-300 text-gray-600">
+              <p className="text-xs font-semibold mb-1">{d.name} — typed, not sent yet</p>
+              <p className="text-base leading-relaxed font-serif whitespace-pre-wrap">{d.text}</p>
+            </div>
+          </div>
+        ))}
         <div ref={threadEndRef} />
       </div>
 
       <div className="border-t border-gray-100 pt-4">
+        {leftover && (
+          <div className="mb-3 rounded-xl border-2 border-[#e8d79f] bg-[#fbf5e3] p-3">
+            <p className="text-sm font-semibold text-[#5a4a3a]">You typed this but didn’t send it:</p>
+            <p className="font-serif whitespace-pre-wrap my-1">{leftover}</p>
+            <div className="flex gap-2">
+              <button type="button" onClick={sendLeftover} className="bg-[#2a1f17] text-white px-4 py-1.5 rounded-lg text-sm font-semibold">Send it</button>
+              <button type="button" onClick={() => { shareDraft(''); setLeftover('') }} className="border-2 border-[#a08060] px-4 py-1.5 rounded-lg text-sm font-semibold text-[#5a4a3a]">Throw it away</button>
+            </div>
+          </div>
+        )}
         <TypeToTalkSurface
           key={composeKey}
           ref={surfaceRef}

@@ -8,7 +8,7 @@ type Msg = { name: string; text: string; at: number }
 // their history, with the whole conversation in the transcript). Shown only
 // to a signed-in practitioner. A speller whose name matches someone in the
 // chat is picked automatically.
-export default function SaveToRecord({ messages, code, cloud }: { messages: Msg[]; code?: string; cloud?: { savedTo: string | null; ok: boolean } | null }) {
+export default function SaveToRecord({ messages, drafts = [], code, cloud }: { messages: Msg[]; drafts?: Msg[]; code?: string; cloud?: { savedTo: string | null; ok: boolean } | null }) {
   const [students, setStudents] = useState<{ id: string; name: string }[] | null>(null)
   const [open, setOpen] = useState(false)
   const [studentId, setStudentId] = useState('')
@@ -23,7 +23,7 @@ export default function SaveToRecord({ messages, code, cloud }: { messages: Msg[
 
   function openPicker() {
     setError(''); setResult(null)
-    const names = [...new Set(messages.map(m => m.name.trim().toLowerCase()))]
+    const names = [...new Set([...messages, ...drafts].map(m => m.name.trim().toLowerCase()))]
     const match = students!.find(s => names.some(n => n && s.name.toLowerCase().split(/\s+/)[0] === n.split(/\s+/)[0]))
     setStudentId(match?.id ?? '')
     setOpen(true)
@@ -35,7 +35,7 @@ export default function SaveToRecord({ messages, code, cloud }: { messages: Msg[
     try {
       const res = await fetch('/api/practitioner/conversation-save', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ studentId, messages, code, sessionDate: new Date(messages[0]?.at ?? Date.now()).toLocaleDateString('en-CA') }),
+        body: JSON.stringify({ studentId, messages, drafts, code, sessionDate: new Date(messages[0]?.at ?? drafts[0]?.at ?? Date.now()).toLocaleDateString('en-CA') }),
       })
       const d = await res.json().catch(() => ({}))
       if (!res.ok || !d.sessionId) throw new Error(d.error || 'Could not save — please try again.')
@@ -51,12 +51,12 @@ export default function SaveToRecord({ messages, code, cloud }: { messages: Msg[
   return (
     <>
       {/* Signed in: the conversation saves itself to Word Up; this says where it stands. */}
-      {cloud && messages.length > 0 && (
+      {cloud && (messages.length > 0 || drafts.length > 0) && (
         <span className={`text-xs px-2 py-1 rounded-lg ${savedTo ? 'bg-green-50 text-green-800' : 'bg-[#fbf5e3] text-[#5a4a3a] border border-[#e8d79f]'}`}>
           {savedTo ? `✓ Saved to ${savedTo}'s record` : cloud.ok ? '☁ Kept in Word Up · not saved to a speller yet' : '⚠ Not kept yet — check the internet'}
         </span>
       )}
-      <button type="button" onClick={openPicker} disabled={messages.length === 0}
+      <button type="button" onClick={openPicker} disabled={messages.length === 0 && drafts.length === 0}
         className="text-sm bg-[#2a1f17] text-[#fdf9f4] border-2 border-[#2a1f17] px-3 py-1.5 rounded-lg hover:bg-[#5a4a3a] disabled:opacity-50">
         💾 Save to a speller&apos;s record
       </button>
@@ -75,7 +75,7 @@ export default function SaveToRecord({ messages, code, cloud }: { messages: Msg[
             ) : (
               <>
                 <p className="text-lg font-bold text-[#2a1f17]">💾 Save to a speller&apos;s record</p>
-                <p className="text-sm text-gray-600">{messages.length} message{messages.length === 1 ? '' : 's'} will be saved as a session in the speller&apos;s history.</p>
+                <p className="text-sm text-gray-600">{messages.length} message{messages.length === 1 ? '' : 's'}{drafts.length ? ` plus ${drafts.length} unsent` : ''} will be saved as a session in the speller&apos;s history.</p>
                 <select value={studentId} onChange={e => setStudentId(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-2.5 bg-white">
                   <option value="">— Choose the speller —</option>
                   {students.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}

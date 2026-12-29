@@ -17,12 +17,13 @@ export default async function ConversationPage({ params }: { params: Promise<{ c
   const c = await getConversation(userId, code)
   if (!c) notFound()
   const messages = c.messages.map(m => ({ name: m.name, text: m.text, at: m.at }))
+  const drafts = (c.drafts ?? []).map(m => ({ name: m.name, text: m.text, at: m.at }))
   return (
     <main className="relative z-10 min-h-screen px-4 sm:px-6 py-8 max-w-3xl mx-auto">
       <Link href="/practitioner/conversations" className="text-sm text-[#8a7060] hover:underline mb-1 block">← All conversations</Link>
       <h1 className="text-2xl font-bold text-gray-900">💬 {day(c.startedAt)}</h1>
       <div className="flex items-center gap-2 flex-wrap my-4">
-        <SaveToRecord messages={messages} code={c.code} cloud={{ savedTo: c.studentName ?? null, ok: true }} />
+        <SaveToRecord messages={messages} drafts={drafts} code={c.code} cloud={{ savedTo: c.studentName ?? null, ok: true }} />
         <Link href={`/type-to-talk/conversation/${c.code}`} className="text-sm border-2 border-[#a08060] text-[#5a4a3a] px-3 py-1.5 rounded-lg">Continue this conversation</Link>
         {c.sessionId && <Link href={`/practitioner/transcript/${c.sessionId}`} className="text-sm border-2 border-[#a08060] text-[#5a4a3a] px-3 py-1.5 rounded-lg">Open the transcript</Link>}
       </div>
@@ -30,6 +31,12 @@ export default async function ConversationPage({ params }: { params: Promise<{ c
         {messages.map((m, i) => (
           <div key={i}>
             <p className="text-xs text-gray-500"><b className="text-[#5a4a3a]">{m.name || 'Speller'}</b> · {time(m.at)}</p>
+            <p className="text-gray-900 whitespace-pre-wrap">{m.text}</p>
+          </div>
+        ))}
+        {drafts.map((m, i) => (
+          <div key={`d${i}`} className="border-2 border-dashed border-gray-300 rounded-xl p-2">
+            <p className="text-xs text-gray-500"><b className="text-[#5a4a3a]">{m.name || 'Speller'}</b> · typed, not sent</p>
             <p className="text-gray-900 whitespace-pre-wrap">{m.text}</p>
           </div>
         ))}

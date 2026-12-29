@@ -15,9 +15,9 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const { userId } = await auth()
   if (!userId) return Response.json({ signedIn: false }, { status: 401 })
-  const { code, messages } = await req.json().catch(() => ({}))
+  const { code, messages, drafts } = await req.json().catch(() => ({}))
   if (typeof code !== 'string' || !/^[A-Za-z0-9]{4,20}$/.test(code) || !Array.isArray(messages)) return Response.json({ error: 'Bad request' }, { status: 400 })
-  if (!messages.length) return Response.json({ ok: true, empty: true })
-  const c = await saveConversation(userId, code, messages)
+  if (!messages.length && !(Array.isArray(drafts) && drafts.length)) return Response.json({ ok: true, empty: true })
+  const c = await saveConversation(userId, code, messages, Array.isArray(drafts) ? drafts : undefined)
   return Response.json({ ok: true, count: c.messages.length, savedTo: c.studentName ?? null })
 }

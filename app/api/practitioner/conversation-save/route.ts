@@ -27,12 +27,13 @@ export async function POST(req: NextRequest) {
   const code: string | null = typeof body.code === 'string' && /^[A-Za-z0-9]{4,20}$/.test(body.code) ? body.code : null
   // Use the automatically saved copy too, so nothing typed is left out.
   let messages: Msg[] = Array.isArray(body.messages) ? body.messages : []
+  let drafts: Msg[] = Array.isArray(body.drafts) ? body.drafts : []
   let already: { sessionId?: string; studentId?: string } | null = null
   if (code) {
-    const c = messages.length ? await saveConversation(userId, code, messages as never) : await getConversation(userId, code)
-    if (c) { messages = c.messages; already = c }
+    const c = messages.length || drafts.length ? await saveConversation(userId, code, messages as never, Array.isArray(body.drafts) ? body.drafts : undefined) : await getConversation(userId, code)
+    if (c) { messages = c.messages; drafts = c.drafts ?? []; already = c }
   }
-  if (typeof studentId !== 'string' || !messages.length) {
+  if (typeof studentId !== 'string' || (!messages.length && !drafts.length)) {
     return Response.json({ error: 'Choose a speller and make sure the conversation has messages.' }, { status: 400 })
   }
   const supabase = getSupabase()
@@ -41,7 +42,12 @@ export async function POST(req: NextRequest) {
 
   const msgs = (messages as Msg[]).filter(m => typeof m.text === 'string' && m.text.trim()).slice(0, 2000)
   const time = (ms?: number) => (ms ? new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) : '')
-  const transcript = msgs.map(m => `${m.name || 'Speller'}${m.at ? ` (${time(m.at)})` : ''}: ${m.text!.trim()}`).join('\n\n')
+  const unsent = drafts.filter(m => typeof m.text === 'string' && m.text.trim())
+  const transcript = [
+    ...msgs.map(m => `${m.name || 'Speller'}${m.at ? ` (${time(m.at)})` : ''}: ${m.text!.trim()}`),
+    // Typed but never sent — kept so nothing a speller wrote is lost.
+    ...unsent.map(m => `${m.name || 'Speller'} (typed, not sent): ${m.text!.trim()}`),
+  ].join('\n\n')
   const date = typeof sessionDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(sessionDate)
     ? sessionDate
     : new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
