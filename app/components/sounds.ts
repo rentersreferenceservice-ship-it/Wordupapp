@@ -11,7 +11,7 @@
 
 let ctx: AudioContext | null = null
 
-function audio(): AudioContext | null {
+export function audio(): AudioContext | null {
   try {
     if (!ctx) {
       const nav = navigator as unknown as { audioSession?: { type: string } }

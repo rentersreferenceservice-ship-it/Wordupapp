@@ -111,3 +111,10 @@ body {
 /* Every button and link reacts to a single tap on tablets (no waiting to
    see if it's a double-tap zoom). */
 a, button, [role="button"], select, label { touch-action: manipulation; }
+
+/* Calm Corner: slow, gentle motion for the calming-sound pictures. */
+@keyframes calm-drift { 0%, 100% { filter: hue-rotate(0deg) brightness(1); transform: scale(1); } 50% { filter: hue-rotate(12deg) brightness(1.06); transform: scale(1.06); } }
+.calm-drift { animation: calm-drift 14s ease-in-out infinite; }
+@keyframes calm-swell { 0%, 100% { transform: translateY(0) scaleX(1); opacity: .35; } 50% { transform: translateY(28px) scaleX(1.1); opacity: .6; } }
+.calm-swell { animation: calm-swell 11s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .calm-drift, .calm-swell { animation: none; } }

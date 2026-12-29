@@ -342,6 +342,7 @@ export default function LessonBrowser({ lessons, isSubscribed = false, bookLesso
             { href: '/ocular-motor-games', label: '👀 Ocular Motor Games' },
             { href: '/motor-planning', label: '🖐️ Motor Planning Exercises' },
             { href: '/at-home', label: '🏠 At-Home Activities' },
+            { href: '/calm', label: '🌿 Calm Corner' },
           ].map((b, i) => (
             <Link key={b.href} href={b.href} style={ombre(i, 7)}
               className="border-2 px-4 py-2 rounded-lg text-sm font-semibold hover:brightness-110 transition text-center">

@@ -167,7 +167,7 @@ export async function addBrainBreaks(lesson: Lesson): Promise<Lesson> {
     ? pickOne(ocularMotorOptions(lesson.ageGroup))
     : roll < 0.6 && puzzle ? puzzle
       : match && (!ttt || Math.random() < 0.7) ? match : ttt
-  const picks = [wordGame, playGame].filter((o): o is BrainBreak => !!o)
+  const picks = [wordGame, playGame].filter(Boolean) as BrainBreak[]
 
   return {
     ...lesson,

@@ -7,6 +7,7 @@ import { playCorrect, playWin, playWrong } from './sounds'
 import type { BrainBreak } from '@/lib/types'
 import EyeHandGameView from './EyeHandGames'
 import DressUp from './DressUp'
+import CalmTool from './CalmTools'
 import FingerPaint from './FingerPaint'
 import dynamic from 'next/dynamic'
 
@@ -22,6 +23,7 @@ export const BRAIN_BREAK_NAMES: Record<BrainBreak['type'], string> = {
   match: 'Picture Match',
   wordsearch: 'Word Search',
   tictactoe: 'Tic-Tac-Toe',
+  calm: 'Calm Corner',
   bubbles: 'Pop the Bubbles',
   followstar: 'Follow the Star',
   leftright: 'Left–Right Jump',
@@ -418,6 +420,7 @@ function GameView({ game }: { game: BrainBreak }) {
     case 'match': return <PictureMatch pairs={game.pairs} />
     case 'wordsearch': return <WordSearch words={game.words} size={game.size} />
     case 'tictactoe': return <TicTacToe x={game.x} o={game.o} />
+    case 'calm': return <CalmTool tool={game.tool} />
     case 'dressup': return <DressUp scenario={game.scenario} distractors={game.distractors} />
     case 'levels': return <LevelRunnerLazy game={game.game} style={game.style} start={game.start} />
     default: return <EyeHandGameView game={game} />

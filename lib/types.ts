@@ -38,6 +38,8 @@ export type BrainBreak =
   | { type: 'match'; pairs: { a: string; aLabel: string; b: string; bLabel: string }[] }
   | { type: 'wordsearch'; words: string[]; size: number }
   | { type: 'tictactoe'; x: string; o: string }
+  // Calm Corner tools (app/components/CalmTools.tsx)
+  | { type: 'calm'; tool: 'ineed' | 'breathe' | 'sounds' | 'lava' | 'snow' | 'heavy' | 'lazy8' }
   // Eye-hand (oculomotor) practice — the Ocular Motor Games library
   | EyeHandGame
 

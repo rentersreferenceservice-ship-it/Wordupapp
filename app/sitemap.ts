@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/books`,                   lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/type-to-talk`,            lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/ocular-motor-games`,      lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/calm`,                    lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/motor-planning`,          lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/about`,                   lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/our-practice`,            lastModified: now, changeFrequency: 'monthly', priority: 0.8 },

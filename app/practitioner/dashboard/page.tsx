@@ -118,6 +118,7 @@ export default async function PractitionerDashboard() {
             { href: '/ocular-motor-games', label: '👀 Ocular Motor Games' },
             { href: '/motor-planning', label: '🖐️ Motor Planning Exercises' },
             { href: '/at-home', label: '🏠 At-Home Activities' },
+            { href: '/calm', label: '🌿 Calm Corner' },
             { href: '/practitioner/tools-assessments', label: 'Tools & Assessments' },
             { href: '/practitioner/finances', label: 'Finances' },
             { href: '/practitioner/settings', label: 'Business Settings' },
