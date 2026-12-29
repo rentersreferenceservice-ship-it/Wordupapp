@@ -54,11 +54,12 @@ function breath(ac: AudioContext, out: AudioNode, seconds: number, inhale: boole
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.09, t + seconds * 0.35); g.gain.linearRampToValueAtTime(0, t + seconds)
   src.connect(f); f.connect(g); g.connect(out); src.start(t); src.stop(t + seconds + 0.1)
 }
-function bloop(ac: AudioContext, out: AudioNode) {
-  const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain()
-  o.type = 'sine'; o.frequency.setValueAtTime(260 + Math.random() * 120, t); o.frequency.exponentialRampToValueAtTime(110, t + 0.28)
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35)
-  o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.4)
+function bloop(ac: AudioContext, out: AudioNode, delay = 0) {
+  const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain()
+  // A rising "bloop", like a bubble breaking the surface.
+  o.type = 'sine'; o.frequency.setValueAtTime(140 + Math.random() * 60, t); o.frequency.exponentialRampToValueAtTime(380 + Math.random() * 160, t + 0.16)
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.4, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3)
+  o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.35)
 }
 function chime(ac: AudioContext, out: AudioNode) {
   const notes = [1046, 1318, 1568, 1760, 2093]
@@ -301,16 +302,31 @@ const LAVA_COLORS = [{ a: '#fb923c', b: '#7c2d12' }, { a: '#f472b6', b: '#4c1d95
 function LavaLamp() {
   const [color, setColor] = useState(0)
   const [soundOn, setSoundOn] = useState(true)
+  const [vol, setVol] = useState(0.8)
   const [t, setT] = useState(0)
+  const mRef = useRef<{ node: GainNode; stop: Stop } | null>(null)
   useEffect(() => { let raf = 0; const s = performance.now(); const f = (n: number) => { setT((n - s) / 1000); raf = requestAnimationFrame(f) }; raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf) }, [])
   useEffect(() => {
     if (!soundOn) return
     const ac = audio(); if (!ac) return
-    const m = master(ac, 1); let alive = true, timer = 0
-    const go = () => { if (!alive) return; bloop(ac, m.node); timer = window.setTimeout(go, 2500 + Math.random() * 4000) }
-    timer = window.setTimeout(go, 1200)
-    return () => { alive = false; clearTimeout(timer); m.stop() }
-  }, [soundOn])
+    const m = master(ac, vol); mRef.current = m
+    // A soft, low bubbling underneath, so there's always a gentle sound.
+    const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 320
+    const bed = ac.createGain(); bed.gain.value = 0.18
+    lp.connect(bed); bed.connect(m.node)
+    const src = loopNoise(ac, 'brown', lp)
+    // Bloops every second or two — sometimes a quick double.
+    let alive = true, timer = 0
+    const go = () => {
+      if (!alive) return
+      bloop(ac, m.node)
+      if (Math.random() < 0.35) bloop(ac, m.node, 0.18 + Math.random() * 0.12)
+      timer = window.setTimeout(go, 900 + Math.random() * 1600)
+    }
+    timer = window.setTimeout(go, 600)
+    return () => { alive = false; clearTimeout(timer); m.stop(); setTimeout(() => { try { src.stop() } catch {} }, 800); mRef.current = null }
+  }, [soundOn]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const ac = audio(); if (ac && mRef.current) mRef.current.node.gain.setTargetAtTime(vol, ac.currentTime, 0.2) }, [vol])
   const c = LAVA_COLORS[color]
   const blobs = [0, 1, 2, 3, 4].map(i => ({ x: 50 + 18 * Math.sin(t * 0.13 + i * 1.7), y: 50 + 40 * Math.sin(t * (0.07 + i * 0.012) + i * 2.1), r: 9 + 4 * Math.sin(t * 0.2 + i) }))
   return (
@@ -326,6 +342,7 @@ function LavaLamp() {
           {LAVA_COLORS.map((l, i) => <button key={i} type="button" onClick={() => setColor(i)} aria-label={`color ${i + 1}`} className={`w-10 h-10 rounded-full border-4 ${color === i ? 'border-[#2a1f17]' : 'border-white'}`} style={{ background: l.a }} />)}
           <button type="button" className={chip(soundOn)} onClick={() => setSoundOn(v => !v)}>{soundOn ? '🔈 Bloops on' : '🔇 Bloops off'}</button>
         </div>
+        <label className="flex items-center gap-3 text-sm text-gray-600">🔈 <input type="range" min={0.1} max={1} step={0.05} value={vol} onChange={e => setVol(Number(e.target.value))} className="w-48" /> 🔊</label>
       </Options>
     </div>
   )
