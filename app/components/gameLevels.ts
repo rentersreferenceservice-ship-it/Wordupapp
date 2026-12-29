@@ -135,6 +135,16 @@ export function levelsFor(game: string, style: GameStyle = 'playful'): BrainBrea
     case 'midline':
       return ([[0, 4, 'large'], [1, 6, 'large'], [2, 6, 'large'], [3, 8, 'medium'], [0, 8, 'medium'], [1, 8, 'small']] as const)
         .map(([set, rounds, size]) => ({ type: 'sort', set, rounds, style, crossMiddle: true, size }))
+    case 'checkers': case 'chess':
+      // Level 1: the computer (easy). Level 2: a smarter computer. Level 3: two players, one screen.
+      return (['easy', 'smart', 'friend'] as const).map(vs => ({ type: game, vs }))
+    case 'bingo':
+      return ([[3, 'pictures'], [3, 'letters'], [3, 'numbers'], [4, 'pictures'], [4, 'letters'], [4, 'words'], [5, 'letters'], [5, 'numbers'], [5, 'words']] as const)
+        .map(([size, kind]) => ({ type: 'bingo', size, kind }))
+    case 'ispy':
+      return ([[6, ['color'], 84], [8, ['color'], 76], [8, ['letter'], 76], [10, ['color', 'letter'], 70], [10, ['group'], 70], [12, ['color', 'group'], 64],
+        [14, ['letter', 'group'], 58], [16, ['color', 'letter', 'group'], 54]] as const)
+        .map(([items, clues, size]) => ({ type: 'ispy', items, rounds: 5, clues: [...clues], size }))
     case 'bigwordsearch': {
       // A few big-letter words from one theme; the grid and word count grow.
       const themes = grown

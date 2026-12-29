@@ -210,6 +210,16 @@ export default function MotorPlanningLibrary({ fullAccess = true }: { fullAccess
       </div>
 
       <ReachPokeCard locked={!fullAccess} />
+      <h3 className="text-lg font-bold text-[#5a4a3a] pt-2">🎲 Board &amp; table games</h3>
+      <LevelGameCard gameKey="ispy" color="border-[#e8d79f] bg-[#fbf5e3]" title="👀 I Spy"
+        desc="“I spy something RED… something that starts with B… something you can eat.” Find it in the picture and tap it. 8 levels, from 6 big things to 16 smaller ones." />
+      <LevelGameCard gameKey="bingo" color="border-[#e8d79f] bg-[#fbf5e3]" title="🎱 Bingo"
+        desc="The caller shows a picture, letter, number or word — find it on your card and poke it. Get a row and it’s BINGO! Cards grow from 3×3 to 5×5." />
+      <LevelGameCard gameKey="checkers" color="border-[#e8d79f] bg-[#fbf5e3]" title="🔴 Checkers"
+        desc="Tap a piece and its moves light up, then tap where it goes. Level 1: play the computer (easy). Level 2: a smarter computer. Level 3: two players on one screen." />
+      <LevelGameCard gameKey="chess" color="border-[#e8d79f] bg-[#fbf5e3]" title="♞ Chess"
+        desc="Full chess rules, played by tapping: tap a piece, its moves light up, tap where it goes. Level 1: the computer (easy). Level 2: a smarter computer. Level 3: two players on one screen." />
+      <h3 className="text-lg font-bold text-[#5a4a3a] pt-2">✋ Reach, trace &amp; move</h3>
       <LevelGameCard gameKey="trace" color="border-[#e8d79f] bg-[#fbf5e3]" title="✏️ Trace the Path"
         desc="Put a finger on the star and slide it along the path to the flag. 18 levels: straight lines, hills and waves, zigzags, circles, then letters (L, V, C, O, U, Z, N, M, W, S) and a spiral. The path gets narrower as you go." />
       <LevelGameCard gameKey="sort" color="border-[#e8d79f] bg-[#fbf5e3]" title="🧺 Drag and Sort"

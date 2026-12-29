@@ -1,6 +1,7 @@
 'use client'
 
 import { useSignalComplete } from './gameComplete'
+import { Bingo, Checkers, Chess, ISpy } from './BoardGames'
 import { AroundTheClock, CatchFish, DragSort, GopherBonk, ShadowMatch, ShootHoop, TracePath, UpDownJump } from './NewGames'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { playCorrect, playPop, playWin, playWrong } from './sounds'
@@ -944,6 +945,10 @@ export default function EyeHandGameView({ game }: { game: EyeHandGame }) {
     case 'gopher': return <GopherBonk holes={game.holes} count={game.count} upMs={game.upMs} decoys={game.decoys} />
     case 'trace': return <TracePath shape={game.shape} width={game.width} />
     case 'sort': return <DragSort set={game.set} rounds={game.rounds} style={game.style} crossMiddle={game.crossMiddle} size={game.size} />
+    case 'checkers': return <Checkers vs={game.vs} />
+    case 'chess': return <Chess vs={game.vs} />
+    case 'bingo': return <Bingo size={game.size} kind={game.kind} />
+    case 'ispy': return <ISpy items={game.items} rounds={game.rounds} clues={game.clues} size={game.size} />
     case 'puzzle': return <PicturePuzzle levels={game.levels?.length ? game.levels : [{ grid: game.grid ?? 3, imageUrl: game.imageUrl }]} ghost={game.ghost} />
   }
 }

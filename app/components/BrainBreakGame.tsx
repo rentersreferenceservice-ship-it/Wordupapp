@@ -57,6 +57,10 @@ export const BRAIN_BREAK_NAMES: Record<BrainBreak['type'], string> = {
   gopher: 'Gopher Bonk',
   trace: 'Trace the Path',
   sort: 'Drag and Sort',
+  checkers: 'Checkers',
+  chess: 'Chess',
+  bingo: 'Bingo',
+  ispy: 'I Spy',
 }
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')

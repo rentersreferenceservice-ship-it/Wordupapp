@@ -85,6 +85,11 @@ export type EyeHandGame =
   | { type: 'gopher'; holes: number; count: number; upMs: number; decoys: boolean }
   | { type: 'trace'; shape: string; width: number }
   | { type: 'sort'; set: number; rounds: number; style?: GameStyle; crossMiddle?: boolean; size?: TargetSize }
+  // Board & table games (app/components/BoardGames.tsx)
+  | { type: 'checkers'; vs: 'friend' | 'easy' | 'smart' }
+  | { type: 'chess'; vs: 'friend' | 'easy' | 'smart' }
+  | { type: 'bingo'; size: number; kind: 'pictures' | 'letters' | 'numbers' | 'words' }
+  | { type: 'ispy'; items: number; rounds: number; clues: ('color' | 'letter' | 'group')[]; size: number }
   // Picture Puzzle: a series of levels (more pieces each time). Each level is
   // a bright cartoon scene built from emoji — or a photo (older puzzles).
   | { type: 'puzzle'; levels?: PuzzleLevel[]; imageUrl?: string; grid?: number; ghost?: boolean }
