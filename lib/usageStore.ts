@@ -1,6 +1,5 @@
 import { getSupabase } from './supabase'
 import { hasActiveRedemption } from './accessCodeStore'
-import { PAY_WHAT_YOU_CAN } from './payWhatYouCan'
 
 interface UserUsage {
   lessonsThisMonth: number
@@ -30,8 +29,8 @@ export async function getUserUsage(userId: string): Promise<UserUsage> {
   if (!data) {
     return { lessonsThisMonth: 0, printsThisMonth: 0, monthKey, isSubscribed }
   }
-  // Only reset monthly counts for subscribers; free users keep lifetime totals
-  if ((isSubscribed || PAY_WHAT_YOU_CAN) && data.month_key !== monthKey) {
+  // Counts belong to one month: a new month (the 1st) always starts at 0, for every account.
+  if (data.month_key !== monthKey) {
     return { lessonsThisMonth: 0, printsThisMonth: 0, monthKey, isSubscribed }
   }
   return {
@@ -42,11 +41,19 @@ export async function getUserUsage(userId: string): Promise<UserUsage> {
   }
 }
 
+/** The owner gets one email when an account passes this many lessons + prints in a month. */
+export const HEAVY_USE_NOTICE = 20
+async function checkHeavyUse(userId: string, before: number, after: number) {
+  if (before >= HEAVY_USE_NOTICE || after < HEAVY_USE_NOTICE) return // only when it first reaches 20
+  const { notifyHeavyUse } = await import('./heavyUseNotice')
+  await notifyHeavyUse(userId, after).catch(e => console.error('heavy-use notice failed:', e))
+}
+
 export async function incrementLessons(userId: string): Promise<void> {
   const monthKey = getMonthKey()
   const { data } = await getSupabase().from('user_usage').select('*').eq('user_id', userId).single()
   const isSubscribed = data?.is_subscribed ?? false
-  const isNewMonth = (isSubscribed || PAY_WHAT_YOU_CAN) && (!data || data.month_key !== monthKey)
+  const isNewMonth = !data || data.month_key !== monthKey // the 1st of the month starts fresh, for every account
   await getSupabase().from('user_usage').upsert({
     user_id: userId,
     lessons_this_month: isNewMonth ? 1 : (data?.lessons_this_month ?? 0) + 1,
@@ -54,13 +61,15 @@ export async function incrementLessons(userId: string): Promise<void> {
     month_key: monthKey,
     is_subscribed: isSubscribed,
   })
+  const before = isNewMonth ? 0 : (data?.lessons_this_month ?? 0) + (data?.prints_this_month ?? 0)
+  await checkHeavyUse(userId, before, before + 1)
 }
 
 export async function incrementPrints(userId: string): Promise<void> {
   const monthKey = getMonthKey()
   const { data } = await getSupabase().from('user_usage').select('*').eq('user_id', userId).single()
   const isSubscribed = data?.is_subscribed ?? false
-  const isNewMonth = (isSubscribed || PAY_WHAT_YOU_CAN) && (!data || data.month_key !== monthKey)
+  const isNewMonth = !data || data.month_key !== monthKey // the 1st of the month starts fresh, for every account
   await getSupabase().from('user_usage').upsert({
     user_id: userId,
     lessons_this_month: isNewMonth ? 0 : (data?.lessons_this_month ?? 0),
@@ -68,6 +77,8 @@ export async function incrementPrints(userId: string): Promise<void> {
     month_key: monthKey,
     is_subscribed: isSubscribed,
   })
+  const before = isNewMonth ? 0 : (data?.lessons_this_month ?? 0) + (data?.prints_this_month ?? 0)
+  await checkHeavyUse(userId, before, before + 1)
 }
 
 /** Turns a family subscription on or off. Throws if the database save fails,
