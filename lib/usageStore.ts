@@ -41,7 +41,7 @@ export async function getUserUsage(userId: string): Promise<UserUsage> {
   }
 }
 
-/** The owner gets one email when an account passes this many lessons + prints in a month. */
+/** The owner gets one email when an account reaches this many new lessons in a month (the limit). */
 export const HEAVY_USE_NOTICE = 20
 async function checkHeavyUse(userId: string, before: number, after: number) {
   if (before >= HEAVY_USE_NOTICE || after < HEAVY_USE_NOTICE) return // only when it first reaches 20
@@ -61,7 +61,7 @@ export async function incrementLessons(userId: string): Promise<void> {
     month_key: monthKey,
     is_subscribed: isSubscribed,
   })
-  const before = isNewMonth ? 0 : (data?.lessons_this_month ?? 0) + (data?.prints_this_month ?? 0)
+  const before = isNewMonth ? 0 : (data?.lessons_this_month ?? 0)
   await checkHeavyUse(userId, before, before + 1)
 }
 
@@ -77,8 +77,6 @@ export async function incrementPrints(userId: string): Promise<void> {
     month_key: monthKey,
     is_subscribed: isSubscribed,
   })
-  const before = isNewMonth ? 0 : (data?.lessons_this_month ?? 0) + (data?.prints_this_month ?? 0)
-  await checkHeavyUse(userId, before, before + 1)
 }
 
 /** Turns a family subscription on or off. Throws if the database save fails,
@@ -134,4 +132,6 @@ export async function incrementVerifiedEmailLesson(email: string): Promise<void>
 }
 
 export const MONTHLY_LIMIT = 20
+/** New lessons each account can make per month (prints don't count). */
+export const MONTHLY_LESSON_LIMIT = 20
 export const FREE_LESSON_LIMIT = 2

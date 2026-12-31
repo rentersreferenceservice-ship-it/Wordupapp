@@ -8,6 +8,7 @@ import {
   incrementLessons,
   FREE_LESSON_LIMIT,
   getFreeActionsUsed,
+  MONTHLY_LESSON_LIMIT,
 } from '@/lib/usageStore'
 import { getSupabase } from '@/lib/supabase'
 import { PAY_WHAT_YOU_CAN } from '@/lib/payWhatYouCan'
@@ -71,7 +72,12 @@ export async function POST(request: NextRequest) {
         return Response.json({ error: 'SUBSCRIBE_REQUIRED' }, { status: 403 })
       }
     }
-    // Free accounts make as many lessons as they like (no monthly limit) — Dec 31, 2026.
+    // 20 new lessons a month per account (printing is unlimited). Counts start
+    // fresh on the 1st for everyone; the limit begins with January 2027, since
+    // December's counts were wrong (old lifetime totals).
+    if (!isAdmin && full && usage.monthKey >= '2027-01' && usage.lessonsThisMonth >= MONTHLY_LESSON_LIMIT) {
+      return Response.json({ error: 'LESSON_LIMIT_REACHED' }, { status: 403 })
+    }
 
     const lesson = await generateLesson(topic, ageGroup, style, genre, storyOpts)
     await saveLesson(lesson)

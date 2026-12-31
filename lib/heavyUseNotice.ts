@@ -3,7 +3,7 @@ import { Resend } from 'resend'
 
 const OWNER = 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p'
 
-/** Emails the owner (once, when it happens) that an account passed 20 lessons + prints this month. */
+/** Emails the owner (once, when it happens) that an account reached the 20-lesson monthly limit. */
 export async function notifyHeavyUse(userId: string, total: number): Promise<void> {
   if (!process.env.RESEND_API_KEY || userId === OWNER) return
   const clerk = await clerkClient()
@@ -16,15 +16,15 @@ export async function notifyHeavyUse(userId: string, total: number): Promise<voi
   const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
     from: 'Word Up <noreply@worduplessongenerator.com>',
     to: [to],
-    subject: `Word Up: ${who} has made ${total} lessons and prints in ${month}`,
+    subject: `Word Up: ${who} reached the ${total}-lesson limit for ${month}`,
     text: `Hi Melody,
 
-Just letting you know: this account has now made ${total} lessons and prints in ${month}.
+Just letting you know: this account has made ${total} new lessons in ${month}, which is the monthly limit.
 
 Name: ${who}
 Email: ${email}
 
-Nothing has been blocked — there's no limit right now. You'll get this note once per person per month. Counts start fresh on the 1st.
+They can still open and print every lesson, but can't make new ones until the 1st, when everyone's count starts fresh. You'll get this note once per person per month.
 
 Word Up`,
   })
