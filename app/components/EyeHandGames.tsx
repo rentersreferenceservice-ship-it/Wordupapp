@@ -930,7 +930,7 @@ export default function EyeHandGameView({ game }: { game: EyeHandGame }) {
     case 'reachpoke': return <ReachPoke layout={game.layout} count={game.count} />
     case 'balloons': return <BalloonFloat count={game.count} speed={game.speed} size={game.size} style={game.style} />
     case 'fireflies': return <Fireflies spots={game.spots} length={game.length} glowMs={game.glowMs} rounds={game.rounds} />
-    case 'lettertrail': return <LetterTrail length={game.length} decoys={game.decoys} rounds={game.rounds} />
+    case 'lettertrail': return <LetterTrail length={game.length} decoys={game.decoys} rounds={game.rounds} hide={game.hide} />
     case 'trackball': return <TrackBall rounds={game.rounds} speed={game.speed} size={game.size} style={game.style} />
     case 'shrink': return <BigToSmall count={game.count} minPx={game.minPx} style={game.style} />
     case 'copytaps': return <CopyTaps pads={game.pads} length={game.length} rounds={game.rounds} />

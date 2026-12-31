@@ -219,7 +219,7 @@ export default function GeneratePage() {
         {showSubscribe && (
           <div className="bg-[#fbf5e3] border border-[#e8d79f] rounded-xl p-5 mb-4">
             <p className="font-semibold text-gray-800 mb-1 text-center">Create a free account to keep making lessons</p>
-            <p className="text-sm text-gray-600 mb-4 text-center">It&apos;s free, with up to 20 lessons a month. Word Up runs on donations, so if it helps you, <a href="/donate" className="underline font-semibold">give what you can</a> 💛</p>
+            <p className="text-sm text-gray-600 mb-4 text-center">It&apos;s free, with as many lessons as you like. Word Up runs on donations, so if it helps you, <a href="/donate" className="underline font-semibold">give what you can</a> 💛</p>
             <div className="mb-4">
               <label className="block text-xs font-medium text-gray-600 mb-1">How did you hear about us? <span className="text-gray-400">(optional)</span></label>
               <input

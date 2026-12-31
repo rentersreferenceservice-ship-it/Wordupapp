@@ -1,7 +1,7 @@
 import { getLesson } from '@/lib/lessonStore'
 import { PAY_WHAT_YOU_CAN } from '@/lib/payWhatYouCan'
 import { auth } from '@clerk/nextjs/server'
-import { getUserUsage, incrementPrints, MONTHLY_LIMIT, FREE_LESSON_LIMIT, getFreeActionsUsed } from '@/lib/usageStore'
+import { getUserUsage, incrementPrints, FREE_LESSON_LIMIT, getFreeActionsUsed } from '@/lib/usageStore'
 import { getPractitionerSubscription } from '@/lib/practitionerStore'
 import { redirect } from 'next/navigation'
 import { type Metadata } from 'next'
@@ -41,7 +41,6 @@ export default async function PrintPage({ params }: { params: Promise<{ id: stri
     const isPractitioner = practSub?.isActive ?? false
     if (!isPractitioner) {
       const full = (usage?.isSubscribed ?? false) || PAY_WHAT_YOU_CAN
-      if (full && (usage!.lessonsThisMonth + usage!.printsThisMonth) >= MONTHLY_LIMIT) redirect(`/lessons/${id}`)
       if (!full && getFreeActionsUsed(usage?.lessonsThisMonth ?? 0, usage?.printsThisMonth ?? 0) >= FREE_LESSON_LIMIT) redirect(`/lessons/${id}`)
     }
     await incrementPrints(userId)

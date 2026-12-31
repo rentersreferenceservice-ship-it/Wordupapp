@@ -166,26 +166,33 @@ export function Fireflies({ spots, length, glowMs, rounds }: { spots: number; le
 
 // ── Letter Trail: the word's letters are scattered — tap them in order ───
 const TRAIL_WORDS: Record<number, string[]> = {
-  3: ['CAT', 'SUN', 'DOG', 'HAT', 'BUS', 'CUP', 'PIG', 'BED'],
-  4: ['FROG', 'LAMP', 'KITE', 'MOON', 'STAR', 'FISH', 'BIRD', 'CAKE'],
-  5: ['PLANT', 'TRAIN', 'BEACH', 'CLOUD', 'TIGER', 'APPLE', 'HOUSE', 'MUSIC'],
-  6: ['GARDEN', 'ROCKET', 'PLANET', 'BASKET', 'CASTLE', 'FOREST', 'TURTLE', 'WINTER'],
-  7: ['BLANKET', 'RAINBOW', 'DOLPHIN', 'PENGUIN', 'KITCHEN', 'PICTURE', 'MORNING', 'THUNDER'],
+  3: ['CAT', 'SUN', 'DOG', 'HAT', 'BUS', 'CUP', 'PIG', 'BED', 'FOX', 'JAM', 'MAP', 'OWL'],
+  4: ['FROG', 'LAMP', 'KITE', 'MOON', 'STAR', 'FISH', 'BIRD', 'CAKE', 'DUCK', 'SHIP', 'TREE', 'BOOK'],
+  5: ['PLANT', 'TRAIN', 'BEACH', 'CLOUD', 'TIGER', 'APPLE', 'HOUSE', 'MUSIC', 'HORSE', 'BREAD', 'SNAKE', 'CHAIR'],
+  6: ['GARDEN', 'ROCKET', 'PLANET', 'BASKET', 'CASTLE', 'FOREST', 'TURTLE', 'WINTER', 'MONKEY', 'BRIDGE', 'CANDLE', 'PUZZLE'],
+  7: ['BLANKET', 'RAINBOW', 'DOLPHIN', 'PENGUIN', 'KITCHEN', 'PICTURE', 'MORNING', 'THUNDER', 'LIBRARY', 'VOLCANO', 'BICYCLE', 'PUMPKIN'],
+  8: ['ELEPHANT', 'DINOSAUR', 'SANDWICH', 'MOUNTAIN', 'UMBRELLA', 'BIRTHDAY', 'SUNSHINE', 'FOOTBALL', 'KANGAROO', 'NOTEBOOK', 'SNOWBALL', 'TREASURE'],
+  9: ['BUTTERFLY', 'CHOCOLATE', 'ASTRONAUT', 'BLUEBERRY', 'CROCODILE', 'TELEPHONE', 'SNOWFLAKE', 'WATERFALL', 'PINEAPPLE', 'NEWSPAPER', 'SUNFLOWER', 'CARPENTER'],
+  10: ['WATERMELON', 'TRAMPOLINE', 'STRAWBERRY', 'BASKETBALL', 'HELICOPTER', 'PLAYGROUND', 'SKATEBOARD', 'LIGHTHOUSE', 'MICROPHONE', 'BLACKBOARD', 'FRIENDSHIP', 'TOOTHBRUSH'],
 }
 
-export function LetterTrail({ length, decoys, rounds }: { length: number; decoys: number; rounds: number }) {
+export function LetterTrail({ length, decoys, rounds, hide = false }: { length: number; decoys: number; rounds: number; hide?: boolean }) {
   const words = useMemo(() => shuffle(TRAIL_WORDS[length] ?? TRAIL_WORDS[4]), [length])
   const [round, setRound] = useState(0)
   const word = words[round % words.length]
   const tiles = useMemo(() => {
     const extra = shuffle('ABCDEFGHIJKLMNOPRSTUVWY'.split('').filter(l => !word.includes(l))).slice(0, decoys)
     const letters = [...word.split(''), ...extra]
-    const pos = spread(letters.length, 17)
+    // More tiles on the board → they sit a little closer together.
+    const pos = spread(letters.length, letters.length > 14 ? 12 : letters.length > 10 ? 14 : 17)
     return letters.map((l, i) => ({ id: i, l, ...pos[i] }))
   }, [word, decoys])
   const [step, setStep] = useState(0)
   const [used, setUsed] = useState<number[]>([])
   const [wrong, setWrong] = useState<number | null>(null)
+  // Memory levels: the word shows for a few seconds, then only the spelled letters stay.
+  const [peek, setPeek] = useState(true)
+  useEffect(() => { setPeek(true); if (!hide) return; const t = setTimeout(() => setPeek(false), 2500 + word.length * 300); return () => clearTimeout(t) }, [word, hide])
 
   function tap(t: { id: number; l: string }) {
     if (used.includes(t.id) || step >= word.length) return
@@ -200,16 +207,16 @@ export function LetterTrail({ length, decoys, rounds }: { length: number; decoys
   if (round >= rounds) return <Done text="🎉 You followed every letter trail!" />
   return (
     <div>
-      <Say>Spell the word: tap its letters in order.</Say>
+      <Say>{hide ? (peek ? 'Look at the word… remember it!' : 'Now spell it from memory: tap its letters in order.') : 'Spell the word: tap its letters in order.'}</Say>
       <div className="flex justify-center gap-2 mb-3">
         {word.split('').map((l, i) => (
-          <span key={i} className={`w-11 h-12 rounded-lg text-3xl font-bold flex items-center justify-center border-2 ${i < step ? 'bg-green-100 border-green-400 text-green-700' : i === step ? 'border-blue-500 text-gray-900' : 'border-gray-200 text-gray-400'}`}>{l}</span>
+          <span key={i} className={`${word.length > 8 ? 'w-8 h-10 text-2xl' : 'w-11 h-12 text-3xl'} rounded-lg font-bold flex items-center justify-center border-2 ${i < step ? 'bg-green-100 border-green-400 text-green-700' : i === step ? 'border-blue-500 text-gray-900' : 'border-gray-200 text-gray-400'}`}>{hide && !peek && i >= step ? '' : l}</span>
         ))}
       </div>
       <div className={`${area} bg-amber-50 border-amber-100`}>
         {tiles.map(t => (
           <button key={t.id} type="button" onClick={() => tap(t)}
-            className={`absolute w-16 h-16 rounded-full text-3xl font-bold border-4 flex items-center justify-center transition-colors ${used.includes(t.id) ? 'bg-green-500 text-white border-green-500 opacity-40' : wrong === t.id ? 'bg-red-100 border-red-300' : 'bg-white border-gray-300 text-gray-900'}`}
+            className={`absolute ${tiles.length > 14 ? 'w-14 h-14 text-2xl' : 'w-16 h-16 text-3xl'} rounded-full font-bold border-4 flex items-center justify-center transition-colors ${used.includes(t.id) ? 'bg-green-500 text-white border-green-500 opacity-40' : wrong === t.id ? 'bg-red-100 border-red-300' : 'bg-white border-gray-300 text-gray-900'}`}
             style={{ left: `${t.x}%`, top: `${t.y}%`, transform: 'translate(-50%, -50%)' }}>
             {t.l}
           </button>

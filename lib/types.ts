@@ -68,7 +68,7 @@ export type EyeHandGame =
   // Chase It (motor planning): keep a finger on a crawling bug along a path
   | { type: 'balloons'; count: number; speed: GameSpeed; size: TargetSize; style?: GameStyle }
   | { type: 'fireflies'; spots: number; length: number; glowMs: number; rounds: number }
-  | { type: 'lettertrail'; length: number; decoys: number; rounds: number }
+  | { type: 'lettertrail'; length: number; decoys: number; rounds: number; hide?: boolean }
   | { type: 'trackball'; rounds: number; speed: GameSpeed; size: TargetSize; style?: GameStyle }
   | { type: 'shrink'; count: number; minPx: number; style?: GameStyle }
   | { type: 'copytaps'; pads: number; length: number; rounds: number }

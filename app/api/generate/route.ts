@@ -6,7 +6,6 @@ import { auth } from '@clerk/nextjs/server'
 import {
   getUserUsage,
   incrementLessons,
-  MONTHLY_LIMIT,
   FREE_LESSON_LIMIT,
   getFreeActionsUsed,
 } from '@/lib/usageStore'
@@ -72,9 +71,7 @@ export async function POST(request: NextRequest) {
         return Response.json({ error: 'SUBSCRIBE_REQUIRED' }, { status: 403 })
       }
     }
-    if (!isAdmin && full && usage.lessonsThisMonth + usage.printsThisMonth >= MONTHLY_LIMIT) {
-      return Response.json({ error: 'LESSON_LIMIT_REACHED' }, { status: 403 })
-    }
+    // Free accounts make as many lessons as they like (no monthly limit) — Dec 31, 2026.
 
     const lesson = await generateLesson(topic, ageGroup, style, genre, storyOpts)
     await saveLesson(lesson)

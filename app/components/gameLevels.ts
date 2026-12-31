@@ -37,8 +37,12 @@ export function levelsFor(game: string, style: GameStyle = 'playful'): BrainBrea
       return [[4, 1, 1200], [5, 1, 1000], [6, 2, 1000], [6, 2, 800], [7, 3, 900], [8, 3, 700], [9, 4, 700], [10, 4, 600]]
         .map(([spots, length, glowMs]) => ({ type: 'fireflies', spots, length, glowMs, rounds: 3 }))
     case 'lettertrail':
-      return [[3, 0], [3, 2], [4, 0], [4, 3], [5, 2], [5, 4], [6, 3], [6, 5], [7, 4], [7, 6]]
-        .map(([length, decoys]) => ({ type: 'lettertrail', length, decoys, rounds: 3 }))
+      // 30 levels: longer words and more extra letters, then memory levels
+      // (the word shows for a moment, then you spell it from memory).
+      return ([[3, 0], [3, 2], [4, 0], [4, 2], [4, 4], [5, 0], [5, 2], [5, 4], [6, 2], [6, 4], [6, 6], [7, 2], [7, 4], [7, 6], [8, 2],
+        [8, 4], [8, 6], [9, 3], [9, 5], [9, 7], [10, 3], [10, 5], [10, 8],
+        [5, 4, 1], [6, 5, 1], [7, 6, 1], [8, 6, 1], [9, 7, 1], [10, 8, 1], [10, 10, 1]] as const)
+        .map(([length, decoys, hide]) => ({ type: 'lettertrail', length, decoys, rounds: 3, hide: !!hide }))
     case 'trackball':
       return ([['slow', 'large'], ['slow', 'medium'], ['medium', 'large'], ['medium', 'medium'], ['medium', 'small'], ['fast', 'medium'], ['fast', 'small']] as const)
         .map(([speed, size]) => ({ type: 'trackball', rounds: 5, speed, size, style }))

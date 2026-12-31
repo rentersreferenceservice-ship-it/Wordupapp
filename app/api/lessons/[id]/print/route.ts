@@ -5,7 +5,7 @@ import fs from 'fs'
 import path from 'path'
 import type { QuestionType } from '@/lib/types'
 import { auth } from '@clerk/nextjs/server'
-import { getUserUsage, incrementPrints, MONTHLY_LIMIT, FREE_LESSON_LIMIT, getFreeActionsUsed, getVerifiedEmailUsage } from '@/lib/usageStore'
+import { getUserUsage, incrementPrints, FREE_LESSON_LIMIT, getFreeActionsUsed, getVerifiedEmailUsage } from '@/lib/usageStore'
 
 const ADMIN_USER_ID = 'user_3CDvdqpvQ2gtVYzPEzJZuleRX9p'
 
@@ -33,7 +33,6 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     const full = usage.isSubscribed || PAY_WHAT_YOU_CAN
     const isAdmin = userId === ADMIN_USER_ID
     if (!isAdmin && !full && getFreeActionsUsed(usage.lessonsThisMonth, usage.printsThisMonth) >= FREE_LESSON_LIMIT) return new Response('Subscription required', { status: 403 })
-    if (!isAdmin && full && usage.lessonsThisMonth + usage.printsThisMonth >= MONTHLY_LIMIT) return new Response('Monthly print limit reached', { status: 403 })
     if (!isAdmin) await incrementPrints(userId)
   }
 
