@@ -57,6 +57,8 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ ses
 
   const sessionStateRecord = responses.find(r => r.questionType === 'SESSION_STATE')
   const sessionNotesRecord = responses.find(r => r.questionType === 'SESSION_NOTES')
+  const { getSessionGames } = await import('@/lib/gameProgress')
+  const gamesPlayed = await getSessionGames(session.student_id, session.session_date).catch(() => [])
   const sessionVideoRecord = responses.find(r => r.questionType === 'SESSION_VIDEO')
   const sessionInvoiceRecord = responses.find(r => r.questionType === 'SESSION_INVOICE')
 
@@ -114,6 +116,10 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ ses
       sessionNotesRecord?.capturedAnswer || 'None',
       { size: 22, italic: !sessionNotesRecord?.capturedAnswer, color: sessionNotesRecord?.capturedAnswer ? '111111' : 'aaaaaa', spacing: sessionVideoRecord?.capturedAnswer || sessionInvoiceRecord?.capturedAnswer ? 80 : 160 }
     ),
+    ...(gamesPlayed.length ? [
+      para('Games Played', { bold: true, size: 22, spacing: 40 }),
+      ...gamesPlayed.map((g, i) => para(g.line, { size: 22, spacing: i === gamesPlayed.length - 1 ? 120 : 20 })),
+    ] : []),
     ...(sessionVideoRecord?.capturedAnswer ? [
       para('Session Video', { bold: true, size: 22, spacing: 40 }),
       para(sessionVideoRecord.capturedAnswer, { size: 22, color: '2563eb', spacing: 80 }),

@@ -42,6 +42,7 @@ export const GAME_CATALOG: { key: string; emoji: string; name: string; group: 'e
 
 const EXTRA_NAMES: Record<string, string> = {
   hangman: 'Word Guess', wordsearch: 'Word Search', tictactoe: 'Tic-Tac-Toe', reachpoke: 'Reach & Poke', followstar: 'Follow the Star',
+  paint: 'Coloring Page (finger painting)', calm: 'Calm Corner',
 }
 
 export function gameName(key: string): string {

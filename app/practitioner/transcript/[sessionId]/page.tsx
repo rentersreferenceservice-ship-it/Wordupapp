@@ -4,6 +4,7 @@ import { contextSummary } from '@/lib/sessionContext'
 import { redirect } from 'next/navigation'
 import { getSessionResponses, getStudentAccuracyHistory } from '@/lib/practitionerStore'
 import { getSupabase } from '@/lib/supabase'
+import { getSessionGames } from '@/lib/gameProgress'
 import Link from 'next/link'
 import type { QuestionType, Hunk } from '@/lib/types'
 import PrintTranscriptButton from './PrintTranscriptButton'
@@ -68,6 +69,7 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
   const isOpenSession = !session.lesson_id
 
   // Extract session-level records
+  const gamesPlayed = await getSessionGames(session.student_id, session.session_date).catch(() => [])
   const sessionStateRecord = responses.find(r => r.questionType === 'SESSION_STATE')
   const sessionNotesRecord = responses.find(r => r.questionType === 'SESSION_NOTES')
   const sessionVideoRecord = responses.find(r => r.questionType === 'SESSION_VIDEO')
@@ -234,6 +236,12 @@ export default async function TranscriptPage({ params }: { params: Promise<{ ses
                 initialImages={session.notes_images ?? []}
               />
             </div>
+            {gamesPlayed.length > 0 && (
+              <div>
+                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1">🎮 Games played</p>
+                <ul className="text-sm text-gray-700 space-y-0.5">{gamesPlayed.map(g => <li key={g.game}>{g.line}</li>)}</ul>
+              </div>
+            )}
             {(sessionVideoRecord?.capturedAnswer || sessionInvoiceRecord?.capturedAnswer) && (
               <div className="space-y-3 pt-1">
                 {sessionVideoRecord?.capturedAnswer && (() => {

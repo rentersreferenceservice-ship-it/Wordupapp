@@ -74,3 +74,31 @@ export async function setGamesToken(studentId: string, practitionerId: string, a
   const { error } = await supabase.from('students').update({ games_token: token }).eq('id', studentId)
   return error ? { error: error.message } : { token }
 }
+
+/** Games the speller finished on a session's day (in the session or on their
+ *  paired tablet), one plain line per game — for the transcript. */
+export async function getSessionGames(studentId: string, sessionDate: string): Promise<{ game: string; line: string }[]> {
+  const { gameName } = await import('@/app/components/gameCatalog')
+  // The whole session day in New Hampshire time (a day either side, then trimmed).
+  const from = new Date(Date.parse(sessionDate + 'T00:00:00Z') - 864e5).toISOString()
+  const to = new Date(Date.parse(sessionDate + 'T00:00:00Z') + 2 * 864e5).toISOString()
+  const { data } = await getSupabase().from('game_results').select('game, level, score, total, source, played_at')
+    .eq('student_id', studentId).in('source', ['session', 'tablet']).gte('played_at', from).lt('played_at', to).order('played_at')
+  const nhDay = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+  const rows = (data ?? []).filter(r => nhDay(r.played_at as string) === sessionDate)
+  const byGame = new Map<string, { levels: Set<number>; plays: number; best: string | null }>()
+  for (const r of rows) {
+    const g = byGame.get(r.game) ?? { levels: new Set<number>(), plays: 0, best: null }
+    g.plays++
+    if (typeof r.level === 'number') g.levels.add(r.level)
+    if (typeof r.score === 'number' && typeof r.total === 'number' && r.total > 0) g.best = `${r.score} of ${r.total}`
+    byGame.set(r.game, g)
+  }
+  return [...byGame.entries()].map(([game, g]) => {
+    const lv = [...g.levels].sort((a, b) => a - b)
+    const detail = lv.length
+      ? `finished level${lv.length > 1 ? 's' : ''} ${lv.length > 4 ? `${lv[0]}–${lv[lv.length - 1]}` : lv.join(', ')} (highest: level ${lv[lv.length - 1]})`
+      : `finished${g.plays > 1 ? ` ${g.plays} times` : ''}${g.best ? ` — ${g.best}` : ''}`
+    return { game, line: `${gameName(game)}: ${detail}` }
+  })
+}
